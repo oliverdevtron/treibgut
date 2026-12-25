@@ -42,6 +42,19 @@ p('Szenen passen zum Ort: Morgen am Steg, Deck, Höhle, gelöster Knoten', () =>
   szene('stube', am, {}, /nichts, was sich lösen/, 'löse knoten', 'löse'); szene('deck', { ragna: 0 }, {}, /auf das Deck/, 'klopfe'); szene('winterlager', { fackel: 'an' }, { fackel: 'inv' }, /Fels/, 'klopfe');
   szene('feuerkeller', {}, {}, /ohne Licht/, 'runter'); szene('kajuete', { ragna: 2 }, {}, /mein Boot/, 'frage nach der Lumme'); szene('stube', {}, { bleistift: 'inv', wachbuch: 'inv' }, /freie Zeile/, 'schreibe');
 });
+p('Offene Rückfragen überleben Rückgängig, Laden und Hilfe', () => {
+  const stell = (ort, f) => { T.neu(); Object.assign(T.G.s.f, { ofen: 'an', tuer: true, tide: 'niedrig', nass: false, ...f }); T.G.s.ort = ort; T.G.s.zug = 70; T.befehl('schau'); T.G.rueck = []; }, t = (b) => text(T.befehl(b));
+  for (const [ort, f, frage, ja, wie] of [['deck', { ragna: 0, riffseil: true }, 'runter', 'ja', /Ragna\. Ich heiße Ragna/], ['stube', { ragna: 6 }, 'warte bis morgen', 'ja', /Ihr ruft niemanden/], ['stube', { ragna: 1 }, 'schlafe', 'nein', /wieder auf/], ['anleger', { ragna: 6, dingi: 'wasser' }, 'rudere', 'nein', /lässt das Boot/], ['laterne', { ragna: 6, brennerDrin: true, tank: true, signalFeuer: true }, 'bewege das Blech', 'dreimal', /Noch dreimal/]]) {
+    if (ort === 'anleger') { stell(ort, f); T.G.s.o.riemen = 'inv'; } else stell(ort, f);
+    t(frage); if (!T.G.frage) throw new Error('keine Frage: ' + frage); const s = T.stand(); const prob = (n) => { const a = t(ja); if (!wie.test(a)) throw new Error(`${n}, ${frage}: ${a.slice(0, 200)}`); };
+    prob('direkt'); t('rückgängig'); gleich(T.stand(), s); prob('Rückgängig'); T.neu(); T.setze(s); prob('Laden'); T.setze(s); t('hilfe'); prob('Hilfe');
+  }
+  const alt = JSON.parse(T.stand()); delete alt.frage; T.setze(JSON.stringify(alt)); if (T.G.frage) throw new Error('alter Stand'); T.setze({ ...alt, frage: { typ: 'janein', id: 'constructor' } }); if (T.G.frage) throw new Error('fremde Frage angenommen');
+});
+p('Einzahl und Mehrzahl, Kessel, Klopfen im Haus', () => {
+  T.neu(); Object.assign(T.G.s.f, { ofen: 'an', tuer: true, nass: false }); T.G.s.ort = 'stube'; T.G.s.o.riemen = T.G.s.o.talg = 'inv'; const t = (b) => text(T.befehl(b));
+  for (const [b, w] of [['benutze den Kessel', /brühst dir Tee/], ['klopfe an den Tisch', /an den Tisch\. Niemand/], ['wirf die Riemen', /Sie landen/]]) { const a = t(b); if (!w.test(a)) throw new Error(b + ': ' + a.slice(0, 200)); }
+});
 p('Jedes Ding hat Name, Geschlecht und Text', () => { T.neu(); for (const id in T.DINGE) { const d = T.DINGE[id]; if (!d.name || !'mfnp'.includes(d.g) || d.text === undefined && !d.tu.untersuchen) throw new Error(id); } });
 p('index.html ist aktuell, eine einzige Datei, ohne Netzzugriff', () => { const h = readFileSync(new URL('../index.html', import.meta.url), 'utf8'); if (!h.includes(quellen())) throw new Error('npm run build vergessen'); const ohne = h.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, ''); if (/https?:\/\/|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|<link[^>]+href="(?!data:)|<script[^>]+src=|@import|@font-face/.test(ohne)) throw new Error('Netzzugriff'); });
 p('Logo unverändert', () => { const v = readFileSync(new URL('./ws-logo.txt', import.meta.url), 'utf8').replace(/\r\n/g, '\n').trim(); if (!quellen().includes(v)) throw new Error('verändert'); });

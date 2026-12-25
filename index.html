@@ -737,8 +737,13 @@ function neu(opt = {}) {
   G.aus = []; G.rueck = []; G.frage = null; G.halt = false; beginn(); return ausgabe();
 }
 const ausgabe = () => { const a = G.aus; G.aus = []; return a; };
-const stand = () => JSON.stringify(G.s);
-function setze(json) { G.s = typeof json === 'string' ? JSON.parse(json) : json; G.frage = null; G.aus = []; }
+// Offene Ja/Nein- und Zahlenfragen gehören zum Stand, damit Rückgängig und Laden sie nicht verschlucken. Die Antworten stehen in JANEIN und ZAHLFRAGE.
+const JANEIN = {}, ZAHLFRAGE = {};
+const stand = () => JSON.stringify(G.frage && (G.frage.typ === 'janein' || G.frage.typ === 'zahl') ? { ...G.s, frage: G.frage } : G.s);
+function setze(json) {
+  const { frage: f, ...s } = JSON.parse(typeof json === 'string' ? json : JSON.stringify(json)); G.s = s; G.aus = [];
+  G.frage = f && (f.typ === 'janein' && Object.hasOwn(JANEIN, f.id) || f.typ === 'zahl' && Object.hasOwn(ZAHLFRAGE, f.id)) ? f : null;
+}
 
 function befehl(text) {
   ROH = text; G.meta = null; G.aus = [];
@@ -750,9 +755,9 @@ function befehl(text) {
   for (const w of saetze) {
     let p = null;
     if (G.beantworte) { const r = G.beantworte(w); if (r !== undefined) { if (r) zugEnde(); if (!gemerkt) { G.rueck.push(vorher); gemerkt = true; } continue; } }
-    if (G.frage) p = antwort(w);
-    G.frage = p ? null : G.frage && null;
-    p ??= lies(w);
+    const offen = G.frage; if (offen) p = antwort(w);
+    G.frage = null; p ??= lies(w);
+    if (p.meta && offen && (offen.typ === 'janein' || offen.typ === 'zahl')) G.frage = offen;   // HILFE oder SPEICHERN beantwortet keine Frage
     if (p.meta === 'rueck') { G.meta = 'rueck'; G.spur = 'meta rueck'; G.aus = []; if (gemerkt) G.rueck.pop(); rueckgaengig(); return ausgabe(); }
     if (G.s.ende && !p.meta) { sag('Die Geschichte ist zu Ende. Mit RÜCKGÄNGIG nimmst du den letzten Zug zurück, mit NEUSTART beginnst du noch einmal.'); return ausgabe(); }
     if (p.wiederhole) { if (!G.letzter) { sag('Es gibt noch nichts zu wiederholen.'); return ausgabe(); } p = lies(G.letzter); } else if (!p.meta) G.letzter = w;
@@ -765,8 +770,8 @@ function befehl(text) {
 }
 function antwort(w) {   // Antwort auf eine Rückfrage, oder null, wenn es ein neuer Satz ist
   const f = G.frage, t = w.filter((x) => !FUELL.has(x) && x !== 'meine' && x !== 'ich'); if (!t.length && f.typ !== 'janein' && f.typ !== 'zahl') return null;
-  if (f.typ === 'janein') { let s = w.join(' '); if (f.wer && /ragna|\br\b/.test(s)) s = 'ja'; if (f.wer && /weiss|keine ahnung|nicht/.test(s)) s = 'nein'; s = s.replace(/^(sag|sage|antworte) /, ''); if (/^(ja|j|jawohl|klar|sicher|gern|doch|natuerlich|yes|y|jep|unbedingt|mach)\b/.test(s)) { G.frage = null; return { a: 'intern', o: [], fn: f.ja, tu: 1 }; } if (/^(nein|n|nee|ne|niemals|lieber nicht|nicht|no|noch nicht)\b/.test(s)) return { a: 'intern', o: [], fn: f.nein || (() => 'Gut. Dann nicht.') }; return null; }
-  if (f.typ === 'zahl') { const s = w.join(' '), z = { ein: 1, eins: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6 }; const k = +(s.match(/\d+/) || [0])[0] || t.map((x) => z[x]).find(Boolean); return k ? { a: 'intern', o: [], fn: () => f.weiter(k) } : null; }
+  if (f.typ === 'janein') { let s = w.join(' '); if (f.id === 'wer' && /ragna|\br\b/.test(s)) s = 'ja'; if (f.id === 'wer' && /weiss|keine ahnung|nicht/.test(s)) s = 'nein'; s = s.replace(/^(sag|sage|antworte) /, ''); if (/^(ja|j|jawohl|klar|sicher|gern|doch|natuerlich|yes|y|jep|unbedingt|mach)\b/.test(s)) { G.frage = null; return { a: 'intern', o: [], fn: JANEIN[f.id].ja, tu: 1 }; } if (/^(nein|n|nee|ne|niemals|lieber nicht|nicht|no|noch nicht)\b/.test(s)) return { a: 'intern', o: [], fn: JANEIN[f.id].nein }; return null; }
+  if (f.typ === 'zahl') { const s = w.join(' '), z = { ein: 1, eins: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6 }; const k = +(s.match(/\d+/) || [0])[0] || t.map((x) => z[x]).find(Boolean); return k ? { a: 'intern', o: [], fn: () => ZAHLFRAGE[f.id](k, f.ich) } : null; }
   if (istVerb(t[0]) && !istNomen(t[0]) || feste(w.join(' '))) return null;
   if (RI[t[0]] && t.length === 1 && f.typ !== 'ding') return null;
   const p = { ...f.p, g: { ...(f.p.g || { teile: [] }), gruppen: [...((f.p.g || {}).gruppen || [])] }, o: undefined };
@@ -785,7 +790,7 @@ function antwort(w) {   // Antwort auf eine Rückfrage, oder null, wenn es ein n
   g[0].prep = f.p.g && f.p.g.gruppen.length ? g[0].prep : null; p.g.gruppen.push(...g); return p;
 }
 STANDARD.intern = (p) => p.fn();
-function rueckgaengig() { if (!G.rueck.length) { sag('Weiter zurück geht es nicht.'); return; } setze(G.rueck.pop()); sag('Einen Zug zurück.'); beschreibe(true); }
+function rueckgaengig() { if (!G.rueck.length) { sag('Weiter zurück geht es nicht.'); return; } setze(G.rueck.pop()); sag('Einen Zug zurück.'); beschreibe(true); if (G.frage) sag(G.frage.typ === 'zahl' ? 'Wie oft?' : JANEIN[G.frage.id].noch); }
 
 // ── Feste Wendungen, Antworten ohne besondere Regel, Spielbefehle ──
 const SPERRIG = new Set('bohle sturmlaterne tuch teer netz mantel kanister riemen stange axt seil wachbuch latte ast kleider talg fackel stiefel'.split(' '));   // steckt man nicht ein
@@ -880,9 +885,9 @@ Object.assign(STANDARD, {
     if (q.ablage) { lege(p.o, ABLAGE()); return `Du legst ${den(p.o)} auf ${den(p.q)}.`; }
     return waehle([`${gross(der(p.o))} und ${der(p.q)}, das passt nicht zusammen.`, 'Das hält dort nicht und nützt auch nichts.', 'Dort hat das keinen Zweck.']);
   },
-  geben: (p) => !p.q ? (da('ragna') ? tuEs('geben', p.o, 'ragna', p) : da('moewe') ? tuEs('geben', p.o, 'moewe', p) : (sag('Hier ist niemand, dem du etwas geben könntest.'), false)) : DINGE[p.q].lebt ? 'Daran besteht kein Interesse.' : `${gross(der(p.q))} nimmt nichts entgegen.`,
+  geben: (p) => !p.q ? (da('ragna') ? tuEs('geben', p.o, 'ragna', p) : da('moewe') ? tuEs('geben', p.o, 'moewe', p) : (sag('Hier ist niemand, dem du etwas geben könntest.'), false)) : DINGE[p.q].lebt ? 'Daran besteht kein Interesse.' : `${gross(der(p.q))} ${DINGE[p.q].g === 'p' ? 'nehmen' : 'nimmt'} nichts entgegen.`,
   zeigen: (p) => !p.q && da('ragna') ? tuEs('zeigen', p.o, 'ragna', p) : p.q ? 'Keine Reaktion.' : 'Es ist niemand da, der hinsieht.',
-  werfen(p) { if (!hab(p.o)) { if (!DINGE[p.o].nimm) { sag('Das lässt sich nicht werfen.'); return false; } lege(p.o, 'inv'); } if (p.q === 'meer' || (!p.q && ORTE[G.s.ort].kueste)) { return `Du holst aus und lässt es dann. Was man hier ins Meer wirft, bringt es zurück, nur nicht heute.`; } lege(p.o, ABLAGE()); return `Du wirfst ${den(p.o)}. ${gross(er(p.o))} landet nicht weit von dir.`; },
+  werfen(p) { if (!hab(p.o)) { if (!DINGE[p.o].nimm) { sag('Das lässt sich nicht werfen.'); return false; } lege(p.o, 'inv'); } if (p.q === 'meer' || (!p.q && ORTE[G.s.ort].kueste)) { return `Du holst aus und lässt es dann. Was man hier ins Meer wirft, bringt es zurück, nur nicht heute.`; } lege(p.o, ABLAGE()); return `Du wirfst ${den(p.o)}. ${gross(er(p.o))} ${DINGE[p.o].g === 'p' ? 'landen' : 'landet'} nicht weit von dir.`; },
   oeffnen: (p) => `${gross(den(p.o))} kann man nicht öffnen.`, schliessen: () => 'Da gibt es nichts zu schließen.',
   anziehen(p) { const d = DINGE[p.o]; if (!d.kleidung) return `${gross(den(p.o))} kann man nicht anziehen.`; if (wo(p.o) === 'an') { sag(`${gross(den(p.o))} trägst du schon.`); return false; } lege(p.o, 'an'); return wert(d.angezogen) || `Du ziehst ${den(p.o)} an.`; },
   ausziehen(p) { const d = DINGE[p.o]; if (wo(p.o) !== 'an') { sag(`${gross(den(p.o))} trägst du gar nicht.`); return false; } if (d.kleidung && !drin()) return 'Hier draußen? Es ist auch so schon kalt genug.'; lege(p.o, 'inv'); return `Du ziehst ${den(p.o)} aus.`; },
@@ -1364,7 +1369,7 @@ S('stube', 'funk', 'Funkgerät', 'n', 'funk radio funke geraet mikrofon', 'Ein g
 S('stube', 'fensterlampe', 'Lampe', 'f', 'petroleumlampe lampe tischlampe fensterlampe docht', () => `Eine Petroleumlampe mit blankem Zylinder. Sie steht genau in der Mitte der Fensterbank, und unter ihr ist ein heller Kreis im Holz. ${F().lampe === 'an' ? 'Sie brennt.' : F().lampe === 'voll' ? 'Der Tank ist gefüllt.' : 'Der Tank ist leer, bis auf den Geruch.'}`, { nimmNicht: 'Du hebst sie an und stellst sie wieder hin, genau auf den hellen Kreis. Sie gehört ins Fenster. Woher du das weißt, ist eine andere Frage.', tu: { anzuenden: () => LAMPE_AN(), loeschen: () => F().lampe === 'an' ? (F().lampe = 'voll', 'Du drehst den Docht herunter. Es wird dunkler, als du erwartet hast.') : 'Sie brennt nicht.', fuellen: () => hab('kanister') ? LAMPE_FUELLEN() : 'Womit? Der Tank braucht Petroleum.' } });
 S('stube', 'fensterbank', 'Fenster', 'n', 'fensterbank fensterscheibe scheibe', () => morgen() ? 'Es wird hell. Zwischen Nebel und Himmel liegt ein Streifen Meer.' : 'Das Fenster mit der Lampe geht nach Osten. Bei klarer Sicht müsste man von hier aus weit über das Wasser sehen. Jetzt siehst du dich, undeutlich, mit einer Stube im Rücken, die dir steht.');
 S('stube', 'leiter', 'Leiter', 'f', 'dachluke sprossen', 'Sie führt unters Dach.', { fuehrt: 'hoch', tu: { klettern: () => geh('hoch') } }); S('stube', 'kammertuer', 'Kammertür', 'f', 'kammer schlafkammer', 'Sie steht einen Spalt offen.', { fuehrt: 'n', tu: { oeffnen: () => geh('n') } });
-S('stube', 'kessel', 'Kessel', 'm', 'teekessel wasserkessel teedose', 'Ein verbeulter Kessel, halb voll Wasser. Daneben eine Dose Tee.', { tu: { waermen: () => TEEKOCHEN(), legen: () => TEEKOCHEN(), nutz: () => TEEKOCHEN() } });
+S('stube', 'kessel', 'Kessel', 'm', 'teekessel wasserkessel teedose', 'Ein verbeulter Kessel, halb voll Wasser. Daneben eine Dose Tee.', { tu: { waermen: () => TEEKOCHEN(), legen: () => TEEKOCHEN(), benutzen: () => TEEKOCHEN() } });
 const LAMPE_FUELLEN = () => F().lampe ? 'Der Tank ist voll.' : (F().lampe = 'voll', 'Du füllst den Tank, ohne einen Tropfen zu verschütten.');
 const LAMPE_AN = () => { if (F().lampe === 'an') return 'Sie brennt schon.'; if (!F().lampe) return 'Der Docht ist trocken. Der Tank ist leer.'; if (!flamme()) return OHNE_FLAMME; F().lampe = 'an'; return `Du zündest den Docht ${flamme()} an und setzt den Zylinder auf. Ein warmer, runder Schein. Im schwarzen Fenster steht er ein zweites Mal. ${F().ragna >= 6 ? 'Ragna sagt nichts. Sie sieht nur hin.' : `${(G.s.lese || {}).wachbuch >= 2 ? 'Ein Licht heißt: alles ist gut. Du bist nicht sicher, ob das stimmt.' : 'Du stehst davor und wartest und weißt nicht, worauf.'}`}`; };
 const TEEKOCHEN = () => { if (G.s.ort !== 'stube') return 'Dafür bräuchtest du einen Ofen und einen Kessel. In der Hütte gibt es beides.'; if (F().ofen !== 'an') return 'Der Ofen ist fast aus. Erst Feuer, dann Tee.'; F().tee = (F().tee || 0) + 1; F().kalt = 0; if (F().ragna >= 6) return F().tee > 1 && F().teeZuZweit ? 'Du gießt nach. Es ist die Sorte Nacht, in der man nachgießt.' : (F().teeZuZweit = true, 'Du setzt den Kessel auf. Als er singt, spülst du die beiden Tassen aus und stellst sie nebeneinander, die eine mit dem Henkel nach links. Ragna trinkt mit beiden Händen. „Zu wenig Zucker“, sagt sie. „Wie immer.“ Es klingt wie ein Lob.'); F().tasse = true; return 'Du setzt den Kessel auf und brühst dir Tee. Er ist heiß, mehr muss er nicht sein. Du trinkst im Stehen. Eine zweite Tasse steht daneben und bleibt leer.'; };
@@ -1620,7 +1625,8 @@ takt((s) => {
   sag(s.ort === 'deck' ? 'Unter deinen Füßen klopft es wieder. Dreimal.' : s.ort === 'riff' ? 'Es klopft. Dreimal, ganz deutlich, drüben im Boot.' : NAH[s.ort] > 1 ? waehle(['Es klopft. Dreimal, ganz deutlich, draußen im Süden.', 'Wieder das Klopfen. Es ist nicht weit weg.', 'Dreimal Holz auf Holz. Du könntest schwören, dass es ungeduldig klingt.']) : f.klopfN === 2 ? 'Wieder dieses Klopfen, weit unten, im Südwesten. Dreimal. Treibholz klopft nicht dreimal.' : waehle(['Weit unten klopft es. Dreimal, wie vorhin.', 'Im Nebel klopft es. Eine Pause. Dann noch einmal, schwächer.', 'Holz auf Holz, dreimal, fern. Es kommt von Südwesten, vom Wasser her.']));
 });
 function KLOPFEN(p) {
-  const o = G.s.ort, f = F(); if (p && p.o && p.o.length === undefined && p.a === 'klopfen' && DINGE[p.o] && !['boden', 'wrack', 'latte', 'kiesel', 'feuerstein', 'treibholz', 'felsnase', 'kies', 'axt', 'stange'].includes(p.o)) return f.ragna < 2 && NAH[o] >= 2 ? undefined ?? KL() : `Du klopfst an ${den(p.o)}. Niemand ruft „Herein“.`;
+  const o = G.s.ort, f = F(); const d = p && DINGE[p.o];
+  if (d && !NAH[o] && !da('ragna') && !d.lebt && d.orte !== '*' && p.o !== 'boden') return `Du klopfst an ${den(p.o)}. Niemand ruft „Herein“.`;
   return KL();
 }
 function KL() {
@@ -1721,15 +1727,16 @@ function VERGLEICH(a, b) {
 const p2 = () => 'Du siehst vom einen zum anderen. Eine Ähnlichkeit fällt dir nicht auf.';
 
 // ── Zeichen geben ──
-function wieOft(p, weiter, feuer) { const n = LETZTE_ZAHL.n; if (n) return n; if (F().zeichen) return 3; G.frage = { typ: 'zahl', weiter }; sag(feuer ? 'Wie oft? Irgendwo auf der Insel müsste stehen, welche Zeichen hier gelten.' : 'Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.'); return 0; }
+ZAHLFRAGE.glocke = (k, ich) => ZEICHEN(k, 'glocke', ich); ZAHLFRAGE.feuer = (k) => ZEICHEN(k, 'feuer', '');
+function wieOft(id, ich) { const n = LETZTE_ZAHL.n; if (n) return n; if (F().zeichen) return 3; G.frage = { typ: 'zahl', id, ich }; sag(id === 'feuer' ? 'Wie oft? Irgendwo auf der Insel müsste stehen, welche Zeichen hier gelten.' : 'Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.'); return 0; }
 const LAEUTEN = (mit) => {
   if (G.s.ort !== 'kap') return 'Hier ist nichts zum Läuten.'; if (!F().glockenseil && mit !== 'riemen' && !hab('riemen')) return 'Du kommst nicht an die Glocke heran. Sie hängt am Ende des Gestells, über dem Abgrund.';
   const ich = F().glockenseil ? 'Du ziehst am Seil.' : 'Du schiebst einen Riemen über das Geländer, so weit deine Arme reichen, und stößt gegen den Klöppel.';
-  const n = wieOft({}, (k) => ZEICHEN(k, 'glocke', ich)); return n ? ZEICHEN(n, 'glocke', ich) : false;
+  const n = wieOft('glocke', ich); return n ? ZEICHEN(n, 'glocke', ich) : false;
 };
 regel('laeuten', null, undefined, () => G.s.ort === 'kap' ? LAEUTEN() : undefined);
 const STEINWURF = () => { if (G.s.ort !== 'kap') return 'Von hier triffst du nichts.'; const n = LETZTE_ZAHL.n || (F().zeichen ? 3 : 1); if (n >= 3) return ZEICHEN(3, 'glocke', 'Du suchst dir einen Haufen handlicher Brocken zusammen. Die ersten zwei gehen daneben, dann hast du den Bogen heraus.'); F().wuerfe = (F().wuerfe || 0) + 1; if (F().wuerfe < 3) { ton('glocke1'); return 'Du wirfst. Der Stein trifft, und die Glocke sagt etwas Tiefes, das lange nachklingt. Ein einzelner Schlag. (Mehrmals ginge auch: WIRF DREIMAL EINEN STEIN AUF DIE GLOCKE.)'; } return ZEICHEN(3, 'glocke', 'Du wirfst noch einmal, und jetzt hast du den Bogen heraus.'); };
-const BLECHZEICHEN = () => { if (!F().signalFeuer) return 'Ohne Licht gibt es nichts abzudecken.'; const n = wieOft({}, (k) => ZEICHEN(k, 'feuer', ''), true); return n ? ZEICHEN(n, 'feuer', '') : false; };
+const BLECHZEICHEN = () => { if (!F().signalFeuer) return 'Ohne Licht gibt es nichts abzudecken.'; const n = wieOft('feuer', ''); return n ? ZEICHEN(n, 'feuer', '') : false; };
 regel('zeigen machen benutzen', null, undefined, () => G.s.ort === 'laterne' && F().signalFeuer ? BLECHZEICHEN() : undefined);
 function ZEICHEN(n, art, ich) {
   ton(art === 'glocke' ? 'glocke' + Math.min(n, 3) : 'nichts');
@@ -1753,7 +1760,7 @@ function RUDERN() {
   if (o !== 'anleger' || f.dingi !== 'wasser') return 'Ein Boot, das schwimmt, hast du hier nicht.';
   if (!hab('riemen')) return wo('riemen') === 'anleger' ? (lege('riemen', 'inv'), RUDERN()) : 'Womit? Ohne Riemen treibst du nur. Mit den Händen kommst du bis zum Ende des Stegs, und das kennst du schon.';
   if (f.morgen) return f.bootDa ? 'Enno liegt mit laufendem Motor am Steg. Du brauchst heute nicht zu rudern.' : 'Jetzt nicht mehr. Draußen sucht schon jemand nach euch.';
-  if (f.ragna >= 6) { if (f.signal) return 'Sie kommen beim ersten Licht, du hast sie ja gerufen. Es wäre unhöflich, nicht da zu sein.'; G.frage = { typ: 'janein', ja: () => UEBERFAHRT(), nein: () => 'Du lässt das Boot, wo es ist.' }; sag('Vier Seemeilen bis Hallvik. Im Dunkeln wäre es Wahnsinn, beim ersten Licht nur anstrengend. Willst du die Nacht abwarten, Ragna holen und mit ihr hinüberrudern, ohne jemanden zu rufen?'); return false; }
+  if (f.ragna >= 6) { if (f.signal) return 'Sie kommen beim ersten Licht, du hast sie ja gerufen. Es wäre unhöflich, nicht da zu sein.'; G.frage = { typ: 'janein', id: 'ueberfahrt' }; sag('Vier Seemeilen bis Hallvik. Im Dunkeln wäre es Wahnsinn, beim ersten Licht nur anstrengend. Willst du die Nacht abwarten, Ragna holen und mit ihr hinüberrudern, ohne jemanden zu rufen?'); return false; }
   if (f.ragna >= 5) return 'Ragna hat für heute genug Boot gehabt.';
   G.s.vorher = null; f.dingi = 'wrack'; G.s.ort = 'deck'; if (f.ragna < 2) { ton('klopf'); f.ragna = Math.max(1, f.ragna); }
   sag(`Du setzt dich mit dem Rücken zur Fahrt, wie man das beim Rudern tut, und siehst zu, wie der Steg im Nebel verschwindet. Danach siehst du nichts mehr. ${f.ragna < 2 ? 'Aber du hörst etwas. Es klopft. Du ruderst dem Klopfen nach, um die Südspitze herum, und immer wenn du zweifelst, klopft es wieder.' : 'Den Weg kennst du.'}
@@ -1782,7 +1789,7 @@ ORTE.kajuete.ankunft = () => {
 };
 ORTE.kajuete.nach = () => {
   if (!G.nachher) return ''; G.nachher = false;
-  G.frage = { typ: 'janein', ja: () => WER(true), nein: () => WER(false), wer: true };
+  G.frage = { typ: 'janein', id: 'wer' };
   sag(`Sie lässt den Hammer sinken.
 
   „Das hat gedauert“, sagt sie. Ihre Stimme ist heiser. Sie sieht auf dein Handgelenk, auf den Knoten, und nickt, als wäre damit etwas bewiesen. Dann sieht sie dir ins Gesicht, länger.
@@ -1934,10 +1941,10 @@ function MORGEN_ABWARTEN(schlaf) {
   if (o !== 'stube' && o !== 'kammer') return drin() ? 'Hier nicht. In der Hütte gibt es einen Ofen und ein Bett.' : 'Hier draußen wartest du nicht bis zum Morgen. Dafür ist es zu kalt.';
   if (f.ragna >= 6) {
     if (f.signal) return MORGEN();
-    G.frage = { typ: 'janein', ja: () => ENDE('tassen'), nein: () => 'Du bleibst noch wach. Die Nacht ist lang genug.' }; sag(`Gerufen hast du niemanden. „Von mir aus muss das nicht sein“, sagt Ragna. „Das Bein hält bis Mittag, und hier ist es warm.“ Willst du einfach mit ihr den Morgen abwarten?`); return false;
+    G.frage = { typ: 'janein', id: 'tassen' }; sag(`Gerufen hast du niemanden. „Von mir aus muss das nicht sein“, sagt Ragna. „Das Bein hält bis Mittag, und hier ist es warm.“ Willst du einfach mit ihr den Morgen abwarten?`); return false;
   }
   if (f.ofen !== 'an') return 'Es ist zu kalt zum Schlafen. Der Ofen ist fast aus.';
-  ton('klopf'); G.frage = { typ: 'janein', ja: () => ENDE('allein'), nein: () => 'Du stehst wieder auf. Das Klopfen hat aufgehört, als wollte es dir Zeit lassen.' };
+  ton('klopf'); G.frage = { typ: 'janein', id: 'allein' };
   sag(`${o === 'kammer' ? 'Du legst dich hin. Das Bett kennt dich besser, als du es kennst.' : 'Du setzt dich an den Ofen und lässt die Augen zufallen.'} Es wäre leicht, jetzt einfach zu schlafen, bis es hell wird.
 
   Draußen, weit unten, klopft es. Dreimal. Es ist leiser geworden. Willst du trotzdem bis zum Morgen warten?`); return false;
@@ -1977,7 +1984,7 @@ function BOOT_KOMMT() {
   (STEIG EIN oder BLEIB. Beides ist richtig.)`;
 }
 const amBoot = () => G.s.ort === 'anleger' && F().bootDa;
-regel('einsteigen ja rudern', null, undefined, () => amBoot() ? ENDE('hinueber') : undefined); regel('bleiben nein warten warteMorgen', null, undefined, (p) => amBoot() ? (p.a === 'warten' ? '„Ich kann auch warten“, sagt Enno. „Aber nicht bis Weihnachten.“' : ENDE('bleiben')) : undefined);
+regel('einsteigen ja rudern', null, undefined, () => amBoot() ? ENDE('hinueber') : undefined); regel('bleiben nein warten', null, undefined, (p) => amBoot() ? (p.a === 'warten' ? '„Ich kann auch warten“, sagt Enno. „Aber nicht bis Weihnachten.“' : ENDE('bleiben')) : undefined);
 S('anleger', 'kutter', 'Kutter', 'm', 'boot schiff bug motor ennos kahn', () => 'Breit, blau, zuverlässig. Er heißt „Geduld“. Enno hat ihn gebraucht gekauft, der Name war schon dran.', { wenn: () => F().bootDa, tu: { einsteigen: () => ENDE('hinueber'), klettern: () => ENDE('hinueber'), betreten: () => ENDE('hinueber') } });
 S('anleger', 'enno', 'Enno', 'm', 'mann fischer kapitaen', 'Ein großer Mann mit einer kleinen Mütze. Er sieht dich an, wie man jemanden ansieht, den man beinahe hätte suchen müssen.', { eigen: true, lebt: true, wenn: () => F().bootDa, tu: { gruessen: '„Moin“, sagt er.' } });
 regel('sprechen fragen gruessen sagen danken', 'enno', undefined, () => '„Moin“, sagt Enno. „Erzähl es mir unterwegs. Oder erzähl es mir im Frühjahr. Aber sag mir, was von beiden.“');
@@ -2098,6 +2105,14 @@ wortschatz();
 
 ORTE.kajuete.riech = 'Salz, Diesel, nasses Holz.';
 
+// ── Antworten auf Ja/Nein-Fragen. „noch“ wiederholt die Frage nach einem Rückgängig. ──
+Object.assign(JANEIN, {
+  wer: { ja: () => WER(true), nein: () => WER(false), noch: '„Weißt du, wer ich bin?“, fragt sie.' },
+  ueberfahrt: { ja: () => UEBERFAHRT(), nein: () => 'Du lässt das Boot, wo es ist.', noch: 'Willst du die Nacht abwarten, Ragna holen und mit ihr hinüberrudern?' },
+  tassen: { ja: () => ENDE('tassen'), nein: () => 'Du bleibst noch wach. Die Nacht ist lang genug.', noch: 'Willst du einfach mit ihr den Morgen abwarten?' },
+  allein: { ja: () => ENDE('allein'), nein: () => 'Du stehst wieder auf. Das Klopfen hat aufgehört, als wollte es dir Zeit lassen.', noch: 'Draußen klopft es. Willst du trotzdem bis zum Morgen warten?' },
+});
+
 // ── Gestufte Hinweise. Jeder Eintrag: wann er gilt, dann drei Stufen von leise bis deutlich. ──
 const war = (o) => !!G.s.gesehen[o];
 const HINWEISE = [
@@ -2152,7 +2167,7 @@ function pruefe(antwort, a) {
 }
 G.beantworte = (w) => {
   if (!G.aufgabe) return undefined; const a = G.aufgabe, roh = ROH.trim(), s = w.join(' ');
-  if (/^(weiter|ueberspringen|skip|naechste|weiss nicht|keine ahnung|ich weiss (es )?nicht)$/.test(s)) { G.aufgabe = null; sag(`Auch gut. Die Antwort wäre gewesen: ${a.zeig || a.l[0]}.`); hinweis(); return false; }
+  if (/^(weiter|ueberspringen|skip|naechste|weiss nicht|keine ahnung|ich weiss (es )?nicht)$/.test(s)) { G.aufgabe = null; sag(`Auch gut. Die Antwort wäre gewesen: ${String(a.zeig || a.l[0]).replace(/(\d)\.(\d)/g, '$1,$2')}.`); hinweis(); return false; }
   if (pruefe(roh, a)) { G.aufgabe = null; sag(waehle(['Stimmt.', 'Richtig.', 'Genau.'])); hinweis(); return false; }
   const m = feste(s); if (m && m.meta) { G.aufgabe = null; return undefined; }
   const p = lies(w); if (p.a && w.length > 1 && VERB_FORM.has(w[0]) || p.dir) { G.aufgabe = null; return undefined; }   // ein Befehl: die Aufgabe ist vergessen
@@ -2447,7 +2462,7 @@ function sende(text) {
   const aus = befehl(text), m = G.meta; merkeText(aus);
   if (aus.length) { mitschrift.push({ b: text, l: aus.filter((x) => x.a !== 'ton') }); zeige(text, aus); }
   umgebung(); tipphilfen(); sichere();
-  const tu = { speichern: () => plaetze('speichern'), laden: () => plaetze('laden'), karte: zeigeKarte, protokoll: zeigeProtokoll, einstellungen, neustart: frageNeu, ende: beenden,
+  const tu = { speichern: () => plaetze('speichern'), laden: () => plaetze('laden'), karte: zeigeKarte, protokoll: zeigeProtokoll, einstellungen, neustart: () => frageNeu(), ende: beenden,
     ton: () => { Ein.ton = /\baus\b/.test(norm(text)) ? false : /\ban\b/.test(norm(text)) ? true : !Ein.ton; wende(); melde(Ein.ton ? 'Der Ton ist an.' : 'Der Ton ist aus.', text); } }[m];
   if (tu) tu();
 }
@@ -2484,7 +2499,7 @@ function dingGetippt(id) {   // Verb + Ding schickt sofort ab, „benutze“ und
 // ── Fenster ──
 function fenster(titel, baue) {
   const d = el('dialog'), i = el('div'); d.append(i); const h = el('h2', '', titel); h.id = 'fenstertitel'; d.setAttribute('aria-labelledby', h.id); i.append(h); const u = el('div', 'unten'), z = el('button', 'knopf', 'Schließen'); z.type = 'button'; z.onclick = () => d.close();
-  baue(i, d, u); u.append(z); i.append(u); d.addEventListener('close', () => { d.remove(); if (!$('dialog')) (tippenAn() && matchMedia('(pointer:coarse)').matches ? blatt : feld).focus(); }); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); return d;
+  baue(i, d, u); u.append(z); i.append(u); d.addEventListener('close', () => { d.remove(); if ($('dialog')) return; if ($('#start')) $('#start button').focus(); else (tippenAn() && matchMedia('(pointer:coarse)').matches ? blatt : feld).focus(); }); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); return d;
 }
 const knopfIn = (u, n, fn, k = 'knopf') => { const b = el('button', k, n); b.type = 'button'; b.onclick = fn; u.append(b); return b; };
 function zeigeKarte() {
@@ -2511,23 +2526,28 @@ function plaetze(art) {
     for (let n = 1; n <= 5; n++) {
       const s = Lager.lies('stand' + n), z = el('div', 'zeile'); z.append(el('span', '', `Platz ${n}`), el('span', 'leise', s ? `${s.ort}, Zug ${s.zug}, ${datum(s.wann)}` : 'frei'));
       if (art === 'speichern') knopfIn(z, s ? 'Überschreiben' : 'Speichern', () => { const ok = Lager.leg('stand' + n, packe()); d.close(); melde(ok ? `Gespeichert auf Platz ${n}.` : 'Speichern hat nicht geklappt. Der Browser gibt keinen Platz her.'); });
-      else if (s) knopfIn(z, 'Laden', () => { d.close(); lade(s); }, 'haupt'); if (s) knopfIn(z, 'Löschen', (e) => { const k = e.currentTarget; if (k.dataset.ja) { Lager.weg('stand' + n); d.close(); plaetze(art); } else { k.dataset.ja = 1; k.textContent = 'Wirklich löschen?'; } });
+      else if (s) knopfIn(z, 'Laden', () => { d.close(); ladeGewaehlt(s); }, 'haupt'); if (s) knopfIn(z, 'Löschen', (e) => { const k = e.currentTarget; if (k.dataset.ja) { Lager.weg('stand' + n); d.close(); plaetze(art); } else { k.dataset.ja = 1; k.textContent = 'Wirklich löschen?'; } });
       i.append(z);
     }
     i.append(el('p', 'leise', 'Als Datei kannst du einen Stand auf ein anderes Gerät mitnehmen.')); const z = el('div', 'zeile');
     if (art === 'speichern') knopfIn(z, 'Als Datei sichern', () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(packe())], { type: 'application/json' })); a.download = 'treibgut-spielstand.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
-    else { const f = el('input'); f.type = 'file'; f.accept = '.json,application/json'; f.setAttribute('aria-label', 'Spielstand-Datei öffnen'); f.onchange = async () => { try { const s = JSON.parse(await f.files[0].text()); pruefeStand(s); d.close(); lade(s); } catch { d.close(); melde('Diese Datei ist kein Spielstand von TREIBGUT.'); } }; z.append(f); }
+    else { const f = el('input'); f.type = 'file'; f.accept = '.json,application/json'; f.setAttribute('aria-label', 'Spielstand-Datei öffnen'); f.onchange = async () => { try { const s = JSON.parse(await f.files[0].text()); pruefeStand(s); d.close(); ladeGewaehlt(s); } catch { d.close(); ladefehler('Diese Datei ist kein Spielstand von TREIBGUT.'); } }; z.append(f); }
     i.append(z);
   });
 }
 function pruefeStand(s) { const x = JSON.parse(s.stand); if (x.v !== 1 || !ORTE[x.ort] || typeof x.o !== 'object' || typeof x.f !== 'object' || !Array.isArray(s.mitschrift)) throw new Error('kein Spielstand'); }
+const ladefehler = (t) => $('#start') ? fenster('Laden', (i) => i.append(el('p', '', t))) : melde(t);
+function ladeGewaehlt(s) {   // Von der Startseite aus beginnt das Spiel erst, wenn wirklich ein brauchbarer Stand gewählt ist
+  try { pruefeStand(s); } catch { ladefehler('Dieser Spielstand lässt sich nicht lesen.'); return; }
+  if ($('#start')) insSpiel(() => lade(s)); else lade(s);
+}
 function lade(s, still) {
   try { pruefeStand(s); } catch { melde('Dieser Spielstand lässt sich nicht lesen.'); return false; }
-  setze(s.stand); G.rueck = Array.isArray(s.rueck) ? s.rueck.slice() : []; G.aufgabe = null; G.frage = null; G.letzter = null; mitschrift = s.mitschrift.slice(); gelesen = s.gelesen || '';
+  setze(s.stand); G.rueck = Array.isArray(s.rueck) ? s.rueck.slice() : []; G.aufgabe = null; G.letzter = null; mitschrift = s.mitschrift.slice(); gelesen = s.gelesen || '';
   log.textContent = ''; const alt = mitschrift.slice(-4); log.setAttribute('aria-live', 'off'); alt.forEach((m) => zeige(m.b, m.l)); setTimeout(() => log.setAttribute('aria-live', 'polite'), 300);
   if (!still) melde(`Geladen: ${s.ort}, Zug ${s.zug}. (SCHAU zeigt, wo du bist.)`); umgebung(); tipphilfen(); sichere(); setTimeout(() => { blatt.scrollTop = blatt.scrollHeight; }); return true;
 }
-function frageNeu() { fenster('Neu beginnen?', (i, d, u) => { i.append(el('p', '', 'Der laufende Durchgang geht dabei verloren, gespeicherte Plätze bleiben.')); knopfIn(u, 'Neu beginnen', () => { d.close(); beginneSpiel(); }, 'haupt'); }); }
+function frageNeu(los = beginneSpiel) { fenster('Neu beginnen?', (i, d, u) => { i.append(el('p', '', 'Der laufende Durchgang geht dabei verloren, gespeicherte Plätze bleiben.')); knopfIn(u, 'Neu beginnen', () => { d.close(); los(); }, 'haupt'); }); }
 function beenden() { sichere(); melde('Du kannst das Fenster einfach schließen. Beim nächsten Mal geht es genau hier weiter.'); }
 
 // ── Einstellungen, auch auf der Startseite verwendet ──
@@ -2547,7 +2567,7 @@ function hinweisWahl(wo, jetzt, fn) {
 const aufgabenWahl = () => Ein.fach ? { fach: Ein.fach, stufe: Ein.stufe } : null;
 function einstellungen() {
   fenster('Menü', (i, d, u) => {
-    const z = el('div', 'zeile'); [['Speichern', () => plaetze('speichern')], ['Laden', () => plaetze('laden')], ['Hilfe', () => sende('hilfe')], ['Neu beginnen', frageNeu]].forEach(([n, f]) => knopfIn(z, n, () => { d.close(); f(); })); i.append(z);
+    const z = el('div', 'zeile'); [['Speichern', () => plaetze('speichern')], ['Laden', () => plaetze('laden')], ['Hilfe', () => sende('hilfe')], ['Neu beginnen', () => frageNeu()]].forEach(([n, f]) => knopfIn(z, n, () => { d.close(); f(); })); i.append(z);
     i.append(el('h3', '', 'Darstellung')); darstellung(i); haken(i, 'Tipphilfen unter der Eingabe', tippenAn(), (x) => { Ein.tippen = x; wende(); });
     const h = el('details'); h.append(el('summary', '', 'Hinweise')); hinweisWahl(h, G.s.opt.aufgaben, () => { G.s.opt.aufgaben = aufgabenWahl(); Lager.leg('einstellungen', Ein); sichere(); }); i.append(h);
   });
@@ -2560,9 +2580,10 @@ function startseite() {
   const auto = Lager.lies('auto'), s = el('div'); s.id = 'start'; const i = el('div'); s.append(i); i.append(el('h1', '', 'TREIBGUT'), el('p', 'unter', 'Ein Textadventure. Am besten abends.'));
   const u = el('div', 'unten'); let kann = false; try { if (auto) { pruefeStand(auto); kann = !JSON.parse(auto.stand).ende; } } catch { /* unbrauchbar: neu anfangen */ }
   if (kann) knopfIn(u, `Weiterspielen (${auto.ort})`, () => { Klang.start(); insSpiel(() => lade(auto, true)); }, 'haupt');
-  knopfIn(u, kann ? 'Neu beginnen' : 'Beginnen', () => { Klang.start(); Klang.leiser(.9); s.hidden = true; const los = () => { insSpiel(beginneSpiel); document.body.classList.add('kommt'); setTimeout(() => document.body.classList.remove('kommt'), 5200); };
-    if (ruhig()) los(); else { Klang.vorhang(true); Vorspann.spiele(() => { Klang.vorhang(false); los(); }); } }, kann ? 'knopf' : 'haupt');
-  if ([1, 2, 3, 4, 5].some((n) => Lager.lies('stand' + n))) knopfIn(u, 'Laden', () => { insSpiel(() => { if (!G.s) beginneSpiel(); plaetze('laden'); }); }); i.append(u);
+  const beginne = () => { Klang.start(); Klang.leiser(.9); s.hidden = true; const los = () => { insSpiel(beginneSpiel); document.body.classList.add('kommt'); setTimeout(() => document.body.classList.remove('kommt'), 5200); };
+    if (ruhig()) los(); else { Klang.vorhang(true); Vorspann.spiele(() => { Klang.vorhang(false); los(); }); } };
+  knopfIn(u, kann ? 'Neu beginnen' : 'Beginnen', () => kann ? frageNeu(beginne) : beginne(), kann ? 'knopf' : 'haupt');
+  if ([1, 2, 3, 4, 5].some((n) => Lager.lies('stand' + n))) knopfIn(u, 'Laden', () => plaetze('laden')); i.append(u);
   const d = el('details'); d.append(el('summary', '', 'Klang und Schrift')); darstellung(d); i.append(d);
   const h = el('details'); h.append(el('summary', '', 'Falls du einmal feststeckst')); hinweisWahl(h, aufgabenWahl(), () => Lager.leg('einstellungen', Ein)); i.append(h);
   i.append(el('p', 'leise', 'Du schreibst, was du tun willst, in deinen eigenen Worten. Es gibt keinen plötzlichen Tod und keine Sackgasse. Zwei, drei Stunden darf es dauern, und es merkt sich alles.')); document.body.append(s); u.querySelector('button').focus();

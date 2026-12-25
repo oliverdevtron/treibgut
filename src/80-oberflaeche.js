@@ -46,7 +46,7 @@ function sende(text) {
   const aus = befehl(text), m = G.meta; merkeText(aus);
   if (aus.length) { mitschrift.push({ b: text, l: aus.filter((x) => x.a !== 'ton') }); zeige(text, aus); }
   umgebung(); tipphilfen(); sichere();
-  const tu = { speichern: () => plaetze('speichern'), laden: () => plaetze('laden'), karte: zeigeKarte, protokoll: zeigeProtokoll, einstellungen, neustart: frageNeu, ende: beenden,
+  const tu = { speichern: () => plaetze('speichern'), laden: () => plaetze('laden'), karte: zeigeKarte, protokoll: zeigeProtokoll, einstellungen, neustart: () => frageNeu(), ende: beenden,
     ton: () => { Ein.ton = /\baus\b/.test(norm(text)) ? false : /\ban\b/.test(norm(text)) ? true : !Ein.ton; wende(); melde(Ein.ton ? 'Der Ton ist an.' : 'Der Ton ist aus.', text); } }[m];
   if (tu) tu();
 }
@@ -83,7 +83,7 @@ function dingGetippt(id) {   // Verb + Ding schickt sofort ab, „benutze“ und
 // ── Fenster ──
 function fenster(titel, baue) {
   const d = el('dialog'), i = el('div'); d.append(i); const h = el('h2', '', titel); h.id = 'fenstertitel'; d.setAttribute('aria-labelledby', h.id); i.append(h); const u = el('div', 'unten'), z = el('button', 'knopf', 'Schließen'); z.type = 'button'; z.onclick = () => d.close();
-  baue(i, d, u); u.append(z); i.append(u); d.addEventListener('close', () => { d.remove(); if (!$('dialog')) (tippenAn() && matchMedia('(pointer:coarse)').matches ? blatt : feld).focus(); }); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); return d;
+  baue(i, d, u); u.append(z); i.append(u); d.addEventListener('close', () => { d.remove(); if ($('dialog')) return; if ($('#start')) $('#start button').focus(); else (tippenAn() && matchMedia('(pointer:coarse)').matches ? blatt : feld).focus(); }); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); return d;
 }
 const knopfIn = (u, n, fn, k = 'knopf') => { const b = el('button', k, n); b.type = 'button'; b.onclick = fn; u.append(b); return b; };
 function zeigeKarte() {
@@ -110,23 +110,28 @@ function plaetze(art) {
     for (let n = 1; n <= 5; n++) {
       const s = Lager.lies('stand' + n), z = el('div', 'zeile'); z.append(el('span', '', `Platz ${n}`), el('span', 'leise', s ? `${s.ort}, Zug ${s.zug}, ${datum(s.wann)}` : 'frei'));
       if (art === 'speichern') knopfIn(z, s ? 'Überschreiben' : 'Speichern', () => { const ok = Lager.leg('stand' + n, packe()); d.close(); melde(ok ? `Gespeichert auf Platz ${n}.` : 'Speichern hat nicht geklappt. Der Browser gibt keinen Platz her.'); });
-      else if (s) knopfIn(z, 'Laden', () => { d.close(); lade(s); }, 'haupt'); if (s) knopfIn(z, 'Löschen', (e) => { const k = e.currentTarget; if (k.dataset.ja) { Lager.weg('stand' + n); d.close(); plaetze(art); } else { k.dataset.ja = 1; k.textContent = 'Wirklich löschen?'; } });
+      else if (s) knopfIn(z, 'Laden', () => { d.close(); ladeGewaehlt(s); }, 'haupt'); if (s) knopfIn(z, 'Löschen', (e) => { const k = e.currentTarget; if (k.dataset.ja) { Lager.weg('stand' + n); d.close(); plaetze(art); } else { k.dataset.ja = 1; k.textContent = 'Wirklich löschen?'; } });
       i.append(z);
     }
     i.append(el('p', 'leise', 'Als Datei kannst du einen Stand auf ein anderes Gerät mitnehmen.')); const z = el('div', 'zeile');
     if (art === 'speichern') knopfIn(z, 'Als Datei sichern', () => { const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(packe())], { type: 'application/json' })); a.download = 'treibgut-spielstand.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
-    else { const f = el('input'); f.type = 'file'; f.accept = '.json,application/json'; f.setAttribute('aria-label', 'Spielstand-Datei öffnen'); f.onchange = async () => { try { const s = JSON.parse(await f.files[0].text()); pruefeStand(s); d.close(); lade(s); } catch { d.close(); melde('Diese Datei ist kein Spielstand von TREIBGUT.'); } }; z.append(f); }
+    else { const f = el('input'); f.type = 'file'; f.accept = '.json,application/json'; f.setAttribute('aria-label', 'Spielstand-Datei öffnen'); f.onchange = async () => { try { const s = JSON.parse(await f.files[0].text()); pruefeStand(s); d.close(); ladeGewaehlt(s); } catch { d.close(); ladefehler('Diese Datei ist kein Spielstand von TREIBGUT.'); } }; z.append(f); }
     i.append(z);
   });
 }
 function pruefeStand(s) { const x = JSON.parse(s.stand); if (x.v !== 1 || !ORTE[x.ort] || typeof x.o !== 'object' || typeof x.f !== 'object' || !Array.isArray(s.mitschrift)) throw new Error('kein Spielstand'); }
+const ladefehler = (t) => $('#start') ? fenster('Laden', (i) => i.append(el('p', '', t))) : melde(t);
+function ladeGewaehlt(s) {   // Von der Startseite aus beginnt das Spiel erst, wenn wirklich ein brauchbarer Stand gewählt ist
+  try { pruefeStand(s); } catch { ladefehler('Dieser Spielstand lässt sich nicht lesen.'); return; }
+  if ($('#start')) insSpiel(() => lade(s)); else lade(s);
+}
 function lade(s, still) {
   try { pruefeStand(s); } catch { melde('Dieser Spielstand lässt sich nicht lesen.'); return false; }
-  setze(s.stand); G.rueck = Array.isArray(s.rueck) ? s.rueck.slice() : []; G.aufgabe = null; G.frage = null; G.letzter = null; mitschrift = s.mitschrift.slice(); gelesen = s.gelesen || '';
+  setze(s.stand); G.rueck = Array.isArray(s.rueck) ? s.rueck.slice() : []; G.aufgabe = null; G.letzter = null; mitschrift = s.mitschrift.slice(); gelesen = s.gelesen || '';
   log.textContent = ''; const alt = mitschrift.slice(-4); log.setAttribute('aria-live', 'off'); alt.forEach((m) => zeige(m.b, m.l)); setTimeout(() => log.setAttribute('aria-live', 'polite'), 300);
   if (!still) melde(`Geladen: ${s.ort}, Zug ${s.zug}. (SCHAU zeigt, wo du bist.)`); umgebung(); tipphilfen(); sichere(); setTimeout(() => { blatt.scrollTop = blatt.scrollHeight; }); return true;
 }
-function frageNeu() { fenster('Neu beginnen?', (i, d, u) => { i.append(el('p', '', 'Der laufende Durchgang geht dabei verloren, gespeicherte Plätze bleiben.')); knopfIn(u, 'Neu beginnen', () => { d.close(); beginneSpiel(); }, 'haupt'); }); }
+function frageNeu(los = beginneSpiel) { fenster('Neu beginnen?', (i, d, u) => { i.append(el('p', '', 'Der laufende Durchgang geht dabei verloren, gespeicherte Plätze bleiben.')); knopfIn(u, 'Neu beginnen', () => { d.close(); los(); }, 'haupt'); }); }
 function beenden() { sichere(); melde('Du kannst das Fenster einfach schließen. Beim nächsten Mal geht es genau hier weiter.'); }
 
 // ── Einstellungen, auch auf der Startseite verwendet ──
@@ -146,7 +151,7 @@ function hinweisWahl(wo, jetzt, fn) {
 const aufgabenWahl = () => Ein.fach ? { fach: Ein.fach, stufe: Ein.stufe } : null;
 function einstellungen() {
   fenster('Menü', (i, d, u) => {
-    const z = el('div', 'zeile'); [['Speichern', () => plaetze('speichern')], ['Laden', () => plaetze('laden')], ['Hilfe', () => sende('hilfe')], ['Neu beginnen', frageNeu]].forEach(([n, f]) => knopfIn(z, n, () => { d.close(); f(); })); i.append(z);
+    const z = el('div', 'zeile'); [['Speichern', () => plaetze('speichern')], ['Laden', () => plaetze('laden')], ['Hilfe', () => sende('hilfe')], ['Neu beginnen', () => frageNeu()]].forEach(([n, f]) => knopfIn(z, n, () => { d.close(); f(); })); i.append(z);
     i.append(el('h3', '', 'Darstellung')); darstellung(i); haken(i, 'Tipphilfen unter der Eingabe', tippenAn(), (x) => { Ein.tippen = x; wende(); });
     const h = el('details'); h.append(el('summary', '', 'Hinweise')); hinweisWahl(h, G.s.opt.aufgaben, () => { G.s.opt.aufgaben = aufgabenWahl(); Lager.leg('einstellungen', Ein); sichere(); }); i.append(h);
   });
@@ -159,9 +164,10 @@ function startseite() {
   const auto = Lager.lies('auto'), s = el('div'); s.id = 'start'; const i = el('div'); s.append(i); i.append(el('h1', '', 'TREIBGUT'), el('p', 'unter', 'Ein Textadventure. Am besten abends.'));
   const u = el('div', 'unten'); let kann = false; try { if (auto) { pruefeStand(auto); kann = !JSON.parse(auto.stand).ende; } } catch { /* unbrauchbar: neu anfangen */ }
   if (kann) knopfIn(u, `Weiterspielen (${auto.ort})`, () => { Klang.start(); insSpiel(() => lade(auto, true)); }, 'haupt');
-  knopfIn(u, kann ? 'Neu beginnen' : 'Beginnen', () => { Klang.start(); Klang.leiser(.9); s.hidden = true; const los = () => { insSpiel(beginneSpiel); document.body.classList.add('kommt'); setTimeout(() => document.body.classList.remove('kommt'), 5200); };
-    if (ruhig()) los(); else { Klang.vorhang(true); Vorspann.spiele(() => { Klang.vorhang(false); los(); }); } }, kann ? 'knopf' : 'haupt');
-  if ([1, 2, 3, 4, 5].some((n) => Lager.lies('stand' + n))) knopfIn(u, 'Laden', () => { insSpiel(() => { if (!G.s) beginneSpiel(); plaetze('laden'); }); }); i.append(u);
+  const beginne = () => { Klang.start(); Klang.leiser(.9); s.hidden = true; const los = () => { insSpiel(beginneSpiel); document.body.classList.add('kommt'); setTimeout(() => document.body.classList.remove('kommt'), 5200); };
+    if (ruhig()) los(); else { Klang.vorhang(true); Vorspann.spiele(() => { Klang.vorhang(false); los(); }); } };
+  knopfIn(u, kann ? 'Neu beginnen' : 'Beginnen', () => kann ? frageNeu(beginne) : beginne(), kann ? 'knopf' : 'haupt');
+  if ([1, 2, 3, 4, 5].some((n) => Lager.lies('stand' + n))) knopfIn(u, 'Laden', () => plaetze('laden')); i.append(u);
   const d = el('details'); d.append(el('summary', '', 'Klang und Schrift')); darstellung(d); i.append(d);
   const h = el('details'); h.append(el('summary', '', 'Falls du einmal feststeckst')); hinweisWahl(h, aufgabenWahl(), () => Lager.leg('einstellungen', Ein)); i.append(h);
   i.append(el('p', 'leise', 'Du schreibst, was du tun willst, in deinen eigenen Worten. Es gibt keinen plötzlichen Tod und keine Sackgasse. Zwei, drei Stunden darf es dauern, und es merkt sich alles.')); document.body.append(s); u.querySelector('button').focus();

@@ -26,7 +26,7 @@ Bis Nummer 69 kommt alles ohne Browser aus. Die Tests laden genau diesen Teil in
 
 ## Zustand
 
-Der gesamte Spielstand steht in `G.s` und ist reines JSON. `stand()` schreibt ihn, `setze()` liest ihn. Rückgängig ist deshalb einfach: Vor jedem Zug wird eine Kopie abgelegt, höchstens 300. Zufall gibt es im Kern nicht. Dieselben Eingaben führen immer zu demselben Text.
+Der gesamte Spielstand steht in `G.s` und ist reines JSON. `stand()` schreibt ihn, `setze()` liest ihn. Eine offene Ja/Nein- oder Zahlenfrage wird als `frage` mitgeschrieben; was die Antwort auslöst, steht in `JANEIN` und `ZAHLFRAGE`. Rückgängig ist deshalb einfach: Vor jedem Zug wird eine Kopie abgelegt, höchstens 300. Zufall gibt es im Kern nicht. Dieselben Eingaben führen immer zu demselben Text.
 
 `befehl(text)` liefert eine Liste von Blöcken `{ a, t }`:
 

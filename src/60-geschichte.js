@@ -57,7 +57,8 @@ takt((s) => {
   sag(s.ort === 'deck' ? 'Unter deinen Füßen klopft es wieder. Dreimal.' : s.ort === 'riff' ? 'Es klopft. Dreimal, ganz deutlich, drüben im Boot.' : NAH[s.ort] > 1 ? waehle(['Es klopft. Dreimal, ganz deutlich, draußen im Süden.', 'Wieder das Klopfen. Es ist nicht weit weg.', 'Dreimal Holz auf Holz. Du könntest schwören, dass es ungeduldig klingt.']) : f.klopfN === 2 ? 'Wieder dieses Klopfen, weit unten, im Südwesten. Dreimal. Treibholz klopft nicht dreimal.' : waehle(['Weit unten klopft es. Dreimal, wie vorhin.', 'Im Nebel klopft es. Eine Pause. Dann noch einmal, schwächer.', 'Holz auf Holz, dreimal, fern. Es kommt von Südwesten, vom Wasser her.']));
 });
 function KLOPFEN(p) {
-  const o = G.s.ort, f = F(); if (p && p.o && p.o.length === undefined && p.a === 'klopfen' && DINGE[p.o] && !['boden', 'wrack', 'latte', 'kiesel', 'feuerstein', 'treibholz', 'felsnase', 'kies', 'axt', 'stange'].includes(p.o)) return f.ragna < 2 && NAH[o] >= 2 ? undefined ?? KL() : `Du klopfst an ${den(p.o)}. Niemand ruft „Herein“.`;
+  const o = G.s.ort, f = F(); const d = p && DINGE[p.o];
+  if (d && !NAH[o] && !da('ragna') && !d.lebt && d.orte !== '*' && p.o !== 'boden') return `Du klopfst an ${den(p.o)}. Niemand ruft „Herein“.`;
   return KL();
 }
 function KL() {
@@ -158,15 +159,16 @@ function VERGLEICH(a, b) {
 const p2 = () => 'Du siehst vom einen zum anderen. Eine Ähnlichkeit fällt dir nicht auf.';
 
 // ── Zeichen geben ──
-function wieOft(p, weiter, feuer) { const n = LETZTE_ZAHL.n; if (n) return n; if (F().zeichen) return 3; G.frage = { typ: 'zahl', weiter }; sag(feuer ? 'Wie oft? Irgendwo auf der Insel müsste stehen, welche Zeichen hier gelten.' : 'Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.'); return 0; }
+ZAHLFRAGE.glocke = (k, ich) => ZEICHEN(k, 'glocke', ich); ZAHLFRAGE.feuer = (k) => ZEICHEN(k, 'feuer', '');
+function wieOft(id, ich) { const n = LETZTE_ZAHL.n; if (n) return n; if (F().zeichen) return 3; G.frage = { typ: 'zahl', id, ich }; sag(id === 'feuer' ? 'Wie oft? Irgendwo auf der Insel müsste stehen, welche Zeichen hier gelten.' : 'Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.'); return 0; }
 const LAEUTEN = (mit) => {
   if (G.s.ort !== 'kap') return 'Hier ist nichts zum Läuten.'; if (!F().glockenseil && mit !== 'riemen' && !hab('riemen')) return 'Du kommst nicht an die Glocke heran. Sie hängt am Ende des Gestells, über dem Abgrund.';
   const ich = F().glockenseil ? 'Du ziehst am Seil.' : 'Du schiebst einen Riemen über das Geländer, so weit deine Arme reichen, und stößt gegen den Klöppel.';
-  const n = wieOft({}, (k) => ZEICHEN(k, 'glocke', ich)); return n ? ZEICHEN(n, 'glocke', ich) : false;
+  const n = wieOft('glocke', ich); return n ? ZEICHEN(n, 'glocke', ich) : false;
 };
 regel('laeuten', null, undefined, () => G.s.ort === 'kap' ? LAEUTEN() : undefined);
 const STEINWURF = () => { if (G.s.ort !== 'kap') return 'Von hier triffst du nichts.'; const n = LETZTE_ZAHL.n || (F().zeichen ? 3 : 1); if (n >= 3) return ZEICHEN(3, 'glocke', 'Du suchst dir einen Haufen handlicher Brocken zusammen. Die ersten zwei gehen daneben, dann hast du den Bogen heraus.'); F().wuerfe = (F().wuerfe || 0) + 1; if (F().wuerfe < 3) { ton('glocke1'); return 'Du wirfst. Der Stein trifft, und die Glocke sagt etwas Tiefes, das lange nachklingt. Ein einzelner Schlag. (Mehrmals ginge auch: WIRF DREIMAL EINEN STEIN AUF DIE GLOCKE.)'; } return ZEICHEN(3, 'glocke', 'Du wirfst noch einmal, und jetzt hast du den Bogen heraus.'); };
-const BLECHZEICHEN = () => { if (!F().signalFeuer) return 'Ohne Licht gibt es nichts abzudecken.'; const n = wieOft({}, (k) => ZEICHEN(k, 'feuer', ''), true); return n ? ZEICHEN(n, 'feuer', '') : false; };
+const BLECHZEICHEN = () => { if (!F().signalFeuer) return 'Ohne Licht gibt es nichts abzudecken.'; const n = wieOft('feuer', ''); return n ? ZEICHEN(n, 'feuer', '') : false; };
 regel('zeigen machen benutzen', null, undefined, () => G.s.ort === 'laterne' && F().signalFeuer ? BLECHZEICHEN() : undefined);
 function ZEICHEN(n, art, ich) {
   ton(art === 'glocke' ? 'glocke' + Math.min(n, 3) : 'nichts');
@@ -190,7 +192,7 @@ function RUDERN() {
   if (o !== 'anleger' || f.dingi !== 'wasser') return 'Ein Boot, das schwimmt, hast du hier nicht.';
   if (!hab('riemen')) return wo('riemen') === 'anleger' ? (lege('riemen', 'inv'), RUDERN()) : 'Womit? Ohne Riemen treibst du nur. Mit den Händen kommst du bis zum Ende des Stegs, und das kennst du schon.';
   if (f.morgen) return f.bootDa ? 'Enno liegt mit laufendem Motor am Steg. Du brauchst heute nicht zu rudern.' : 'Jetzt nicht mehr. Draußen sucht schon jemand nach euch.';
-  if (f.ragna >= 6) { if (f.signal) return 'Sie kommen beim ersten Licht, du hast sie ja gerufen. Es wäre unhöflich, nicht da zu sein.'; G.frage = { typ: 'janein', ja: () => UEBERFAHRT(), nein: () => 'Du lässt das Boot, wo es ist.' }; sag('Vier Seemeilen bis Hallvik. Im Dunkeln wäre es Wahnsinn, beim ersten Licht nur anstrengend. Willst du die Nacht abwarten, Ragna holen und mit ihr hinüberrudern, ohne jemanden zu rufen?'); return false; }
+  if (f.ragna >= 6) { if (f.signal) return 'Sie kommen beim ersten Licht, du hast sie ja gerufen. Es wäre unhöflich, nicht da zu sein.'; G.frage = { typ: 'janein', id: 'ueberfahrt' }; sag('Vier Seemeilen bis Hallvik. Im Dunkeln wäre es Wahnsinn, beim ersten Licht nur anstrengend. Willst du die Nacht abwarten, Ragna holen und mit ihr hinüberrudern, ohne jemanden zu rufen?'); return false; }
   if (f.ragna >= 5) return 'Ragna hat für heute genug Boot gehabt.';
   G.s.vorher = null; f.dingi = 'wrack'; G.s.ort = 'deck'; if (f.ragna < 2) { ton('klopf'); f.ragna = Math.max(1, f.ragna); }
   sag(`Du setzt dich mit dem Rücken zur Fahrt, wie man das beim Rudern tut, und siehst zu, wie der Steg im Nebel verschwindet. Danach siehst du nichts mehr. ${f.ragna < 2 ? 'Aber du hörst etwas. Es klopft. Du ruderst dem Klopfen nach, um die Südspitze herum, und immer wenn du zweifelst, klopft es wieder.' : 'Den Weg kennst du.'}
@@ -219,7 +221,7 @@ ORTE.kajuete.ankunft = () => {
 };
 ORTE.kajuete.nach = () => {
   if (!G.nachher) return ''; G.nachher = false;
-  G.frage = { typ: 'janein', ja: () => WER(true), nein: () => WER(false), wer: true };
+  G.frage = { typ: 'janein', id: 'wer' };
   sag(`Sie lässt den Hammer sinken.
 
   „Das hat gedauert“, sagt sie. Ihre Stimme ist heiser. Sie sieht auf dein Handgelenk, auf den Knoten, und nickt, als wäre damit etwas bewiesen. Dann sieht sie dir ins Gesicht, länger.
@@ -371,10 +373,10 @@ function MORGEN_ABWARTEN(schlaf) {
   if (o !== 'stube' && o !== 'kammer') return drin() ? 'Hier nicht. In der Hütte gibt es einen Ofen und ein Bett.' : 'Hier draußen wartest du nicht bis zum Morgen. Dafür ist es zu kalt.';
   if (f.ragna >= 6) {
     if (f.signal) return MORGEN();
-    G.frage = { typ: 'janein', ja: () => ENDE('tassen'), nein: () => 'Du bleibst noch wach. Die Nacht ist lang genug.' }; sag(`Gerufen hast du niemanden. „Von mir aus muss das nicht sein“, sagt Ragna. „Das Bein hält bis Mittag, und hier ist es warm.“ Willst du einfach mit ihr den Morgen abwarten?`); return false;
+    G.frage = { typ: 'janein', id: 'tassen' }; sag(`Gerufen hast du niemanden. „Von mir aus muss das nicht sein“, sagt Ragna. „Das Bein hält bis Mittag, und hier ist es warm.“ Willst du einfach mit ihr den Morgen abwarten?`); return false;
   }
   if (f.ofen !== 'an') return 'Es ist zu kalt zum Schlafen. Der Ofen ist fast aus.';
-  ton('klopf'); G.frage = { typ: 'janein', ja: () => ENDE('allein'), nein: () => 'Du stehst wieder auf. Das Klopfen hat aufgehört, als wollte es dir Zeit lassen.' };
+  ton('klopf'); G.frage = { typ: 'janein', id: 'allein' };
   sag(`${o === 'kammer' ? 'Du legst dich hin. Das Bett kennt dich besser, als du es kennst.' : 'Du setzt dich an den Ofen und lässt die Augen zufallen.'} Es wäre leicht, jetzt einfach zu schlafen, bis es hell wird.
 
   Draußen, weit unten, klopft es. Dreimal. Es ist leiser geworden. Willst du trotzdem bis zum Morgen warten?`); return false;
@@ -414,7 +416,7 @@ function BOOT_KOMMT() {
   (STEIG EIN oder BLEIB. Beides ist richtig.)`;
 }
 const amBoot = () => G.s.ort === 'anleger' && F().bootDa;
-regel('einsteigen ja rudern', null, undefined, () => amBoot() ? ENDE('hinueber') : undefined); regel('bleiben nein warten warteMorgen', null, undefined, (p) => amBoot() ? (p.a === 'warten' ? '„Ich kann auch warten“, sagt Enno. „Aber nicht bis Weihnachten.“' : ENDE('bleiben')) : undefined);
+regel('einsteigen ja rudern', null, undefined, () => amBoot() ? ENDE('hinueber') : undefined); regel('bleiben nein warten', null, undefined, (p) => amBoot() ? (p.a === 'warten' ? '„Ich kann auch warten“, sagt Enno. „Aber nicht bis Weihnachten.“' : ENDE('bleiben')) : undefined);
 S('anleger', 'kutter', 'Kutter', 'm', 'boot schiff bug motor ennos kahn', () => 'Breit, blau, zuverlässig. Er heißt „Geduld“. Enno hat ihn gebraucht gekauft, der Name war schon dran.', { wenn: () => F().bootDa, tu: { einsteigen: () => ENDE('hinueber'), klettern: () => ENDE('hinueber'), betreten: () => ENDE('hinueber') } });
 S('anleger', 'enno', 'Enno', 'm', 'mann fischer kapitaen', 'Ein großer Mann mit einer kleinen Mütze. Er sieht dich an, wie man jemanden ansieht, den man beinahe hätte suchen müssen.', { eigen: true, lebt: true, wenn: () => F().bootDa, tu: { gruessen: '„Moin“, sagt er.' } });
 regel('sprechen fragen gruessen sagen danken', 'enno', undefined, () => '„Moin“, sagt Enno. „Erzähl es mir unterwegs. Oder erzähl es mir im Frühjahr. Aber sag mir, was von beiden.“');
@@ -534,3 +536,11 @@ function GEDANKEN() {
 wortschatz();
 
 ORTE.kajuete.riech = 'Salz, Diesel, nasses Holz.';
+
+// ── Antworten auf Ja/Nein-Fragen. „noch“ wiederholt die Frage nach einem Rückgängig. ──
+Object.assign(JANEIN, {
+  wer: { ja: () => WER(true), nein: () => WER(false), noch: '„Weißt du, wer ich bin?“, fragt sie.' },
+  ueberfahrt: { ja: () => UEBERFAHRT(), nein: () => 'Du lässt das Boot, wo es ist.', noch: 'Willst du die Nacht abwarten, Ragna holen und mit ihr hinüberrudern?' },
+  tassen: { ja: () => ENDE('tassen'), nein: () => 'Du bleibst noch wach. Die Nacht ist lang genug.', noch: 'Willst du einfach mit ihr den Morgen abwarten?' },
+  allein: { ja: () => ENDE('allein'), nein: () => 'Du stehst wieder auf. Das Klopfen hat aufgehört, als wollte es dir Zeit lassen.', noch: 'Draußen klopft es. Willst du trotzdem bis zum Morgen warten?' },
+});

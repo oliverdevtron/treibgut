@@ -263,8 +263,13 @@ function neu(opt = {}) {
   G.aus = []; G.rueck = []; G.frage = null; G.halt = false; beginn(); return ausgabe();
 }
 const ausgabe = () => { const a = G.aus; G.aus = []; return a; };
-const stand = () => JSON.stringify(G.s);
-function setze(json) { G.s = typeof json === 'string' ? JSON.parse(json) : json; G.frage = null; G.aus = []; }
+// Offene Ja/Nein- und Zahlenfragen gehören zum Stand, damit Rückgängig und Laden sie nicht verschlucken. Die Antworten stehen in JANEIN und ZAHLFRAGE.
+const JANEIN = {}, ZAHLFRAGE = {};
+const stand = () => JSON.stringify(G.frage && (G.frage.typ === 'janein' || G.frage.typ === 'zahl') ? { ...G.s, frage: G.frage } : G.s);
+function setze(json) {
+  const { frage: f, ...s } = JSON.parse(typeof json === 'string' ? json : JSON.stringify(json)); G.s = s; G.aus = [];
+  G.frage = f && (f.typ === 'janein' && Object.hasOwn(JANEIN, f.id) || f.typ === 'zahl' && Object.hasOwn(ZAHLFRAGE, f.id)) ? f : null;
+}
 
 function befehl(text) {
   ROH = text; G.meta = null; G.aus = [];
@@ -276,9 +281,9 @@ function befehl(text) {
   for (const w of saetze) {
     let p = null;
     if (G.beantworte) { const r = G.beantworte(w); if (r !== undefined) { if (r) zugEnde(); if (!gemerkt) { G.rueck.push(vorher); gemerkt = true; } continue; } }
-    if (G.frage) p = antwort(w);
-    G.frage = p ? null : G.frage && null;
-    p ??= lies(w);
+    const offen = G.frage; if (offen) p = antwort(w);
+    G.frage = null; p ??= lies(w);
+    if (p.meta && offen && (offen.typ === 'janein' || offen.typ === 'zahl')) G.frage = offen;   // HILFE oder SPEICHERN beantwortet keine Frage
     if (p.meta === 'rueck') { G.meta = 'rueck'; G.spur = 'meta rueck'; G.aus = []; if (gemerkt) G.rueck.pop(); rueckgaengig(); return ausgabe(); }
     if (G.s.ende && !p.meta) { sag('Die Geschichte ist zu Ende. Mit RÜCKGÄNGIG nimmst du den letzten Zug zurück, mit NEUSTART beginnst du noch einmal.'); return ausgabe(); }
     if (p.wiederhole) { if (!G.letzter) { sag('Es gibt noch nichts zu wiederholen.'); return ausgabe(); } p = lies(G.letzter); } else if (!p.meta) G.letzter = w;
@@ -291,8 +296,8 @@ function befehl(text) {
 }
 function antwort(w) {   // Antwort auf eine Rückfrage, oder null, wenn es ein neuer Satz ist
   const f = G.frage, t = w.filter((x) => !FUELL.has(x) && x !== 'meine' && x !== 'ich'); if (!t.length && f.typ !== 'janein' && f.typ !== 'zahl') return null;
-  if (f.typ === 'janein') { let s = w.join(' '); if (f.wer && /ragna|\br\b/.test(s)) s = 'ja'; if (f.wer && /weiss|keine ahnung|nicht/.test(s)) s = 'nein'; s = s.replace(/^(sag|sage|antworte) /, ''); if (/^(ja|j|jawohl|klar|sicher|gern|doch|natuerlich|yes|y|jep|unbedingt|mach)\b/.test(s)) { G.frage = null; return { a: 'intern', o: [], fn: f.ja, tu: 1 }; } if (/^(nein|n|nee|ne|niemals|lieber nicht|nicht|no|noch nicht)\b/.test(s)) return { a: 'intern', o: [], fn: f.nein || (() => 'Gut. Dann nicht.') }; return null; }
-  if (f.typ === 'zahl') { const s = w.join(' '), z = { ein: 1, eins: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6 }; const k = +(s.match(/\d+/) || [0])[0] || t.map((x) => z[x]).find(Boolean); return k ? { a: 'intern', o: [], fn: () => f.weiter(k) } : null; }
+  if (f.typ === 'janein') { let s = w.join(' '); if (f.id === 'wer' && /ragna|\br\b/.test(s)) s = 'ja'; if (f.id === 'wer' && /weiss|keine ahnung|nicht/.test(s)) s = 'nein'; s = s.replace(/^(sag|sage|antworte) /, ''); if (/^(ja|j|jawohl|klar|sicher|gern|doch|natuerlich|yes|y|jep|unbedingt|mach)\b/.test(s)) { G.frage = null; return { a: 'intern', o: [], fn: JANEIN[f.id].ja, tu: 1 }; } if (/^(nein|n|nee|ne|niemals|lieber nicht|nicht|no|noch nicht)\b/.test(s)) return { a: 'intern', o: [], fn: JANEIN[f.id].nein }; return null; }
+  if (f.typ === 'zahl') { const s = w.join(' '), z = { ein: 1, eins: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6 }; const k = +(s.match(/\d+/) || [0])[0] || t.map((x) => z[x]).find(Boolean); return k ? { a: 'intern', o: [], fn: () => ZAHLFRAGE[f.id](k, f.ich) } : null; }
   if (istVerb(t[0]) && !istNomen(t[0]) || feste(w.join(' '))) return null;
   if (RI[t[0]] && t.length === 1 && f.typ !== 'ding') return null;
   const p = { ...f.p, g: { ...(f.p.g || { teile: [] }), gruppen: [...((f.p.g || {}).gruppen || [])] }, o: undefined };
@@ -311,4 +316,4 @@ function antwort(w) {   // Antwort auf eine Rückfrage, oder null, wenn es ein n
   g[0].prep = f.p.g && f.p.g.gruppen.length ? g[0].prep : null; p.g.gruppen.push(...g); return p;
 }
 STANDARD.intern = (p) => p.fn();
-function rueckgaengig() { if (!G.rueck.length) { sag('Weiter zurück geht es nicht.'); return; } setze(G.rueck.pop()); sag('Einen Zug zurück.'); beschreibe(true); }
+function rueckgaengig() { if (!G.rueck.length) { sag('Weiter zurück geht es nicht.'); return; } setze(G.rueck.pop()); sag('Einen Zug zurück.'); beschreibe(true); if (G.frage) sag(G.frage.typ === 'zahl' ? 'Wie oft?' : JANEIN[G.frage.id].noch); }

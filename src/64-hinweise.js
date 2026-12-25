@@ -52,7 +52,7 @@ function pruefe(antwort, a) {
 }
 G.beantworte = (w) => {
   if (!G.aufgabe) return undefined; const a = G.aufgabe, roh = ROH.trim(), s = w.join(' ');
-  if (/^(weiter|ueberspringen|skip|naechste|weiss nicht|keine ahnung|ich weiss (es )?nicht)$/.test(s)) { G.aufgabe = null; sag(`Auch gut. Die Antwort wäre gewesen: ${a.zeig || a.l[0]}.`); hinweis(); return false; }
+  if (/^(weiter|ueberspringen|skip|naechste|weiss nicht|keine ahnung|ich weiss (es )?nicht)$/.test(s)) { G.aufgabe = null; sag(`Auch gut. Die Antwort wäre gewesen: ${String(a.zeig || a.l[0]).replace(/(\d)\.(\d)/g, '$1,$2')}.`); hinweis(); return false; }
   if (pruefe(roh, a)) { G.aufgabe = null; sag(waehle(['Stimmt.', 'Richtig.', 'Genau.'])); hinweis(); return false; }
   const m = feste(s); if (m && m.meta) { G.aufgabe = null; return undefined; }
   const p = lies(w); if (p.a && w.length > 1 && VERB_FORM.has(w[0]) || p.dir) { G.aufgabe = null; return undefined; }   // ein Befehl: die Aufgabe ist vergessen
