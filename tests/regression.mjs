@@ -35,6 +35,13 @@ p('Abgelegtes wird genannt, und beim Wiederaufheben kommt nicht der Text vom Fun
   }
   if (n < 12) throw new Error('nur ' + n + ' Dinge geprüft');
 });
+p('Szenen passen zum Ort: Morgen am Steg, Deck, Höhle, gelöster Knoten', () => {
+  const szene = (ort, f, o, soll, ...b) => { T.neu(); const s = T.G.s; s.ort = ort; s.zug = 70; Object.assign(s.f, { ofen: 'an', tuer: true, tide: 'niedrig', nass: false, ...f }); Object.assign(s.o, o); let t = ''; for (const x of b) t = T.befehl(x).map((y) => y.t).join(' '); if (!soll.test(t)) throw new Error(b.join('; ') + ': ' + t.slice(0, 200)); };
+  const am = { ragna: 6, morgen: true };
+  szene('anleger', am, {}, /Ich stehe/, 'hilf Ragna'); szene('anleger', am, { brief: 'inv' }, /in den Nebel/, 'gib Ragna den Umschlag'); szene('anleger', { ...am, bootDa: true }, {}, /Kiste/, 'untersuche Ragna');
+  szene('stube', am, {}, /nichts, was sich lösen/, 'löse knoten', 'löse'); szene('deck', { ragna: 0 }, {}, /auf das Deck/, 'klopfe'); szene('winterlager', { fackel: 'an' }, { fackel: 'inv' }, /Fels/, 'klopfe');
+  szene('feuerkeller', {}, {}, /ohne Licht/, 'runter'); szene('kajuete', { ragna: 2 }, {}, /mein Boot/, 'frage nach der Lumme'); szene('stube', {}, { bleistift: 'inv', wachbuch: 'inv' }, /freie Zeile/, 'schreibe');
+});
 p('Jedes Ding hat Name, Geschlecht und Text', () => { T.neu(); for (const id in T.DINGE) { const d = T.DINGE[id]; if (!d.name || !'mfnp'.includes(d.g) || d.text === undefined && !d.tu.untersuchen) throw new Error(id); } });
 p('index.html ist aktuell, eine einzige Datei, ohne Netzzugriff', () => { const h = readFileSync(new URL('../index.html', import.meta.url), 'utf8'); if (!h.includes(quellen())) throw new Error('npm run build vergessen'); const ohne = h.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, ''); if (/https?:\/\/|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|<link[^>]+href="(?!data:)|<script[^>]+src=|@import|@font-face/.test(ohne)) throw new Error('Netzzugriff'); });
 p('Logo unverändert', () => { const v = readFileSync(new URL('./ws-logo.txt', import.meta.url), 'utf8').replace(/\r\n/g, '\n').trim(); if (!quellen().includes(v)) throw new Error('verändert'); });

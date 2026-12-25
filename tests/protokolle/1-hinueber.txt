@@ -127,7 +127,7 @@ In der Ecke liegt ein Stück Segeltuch, zusammengefaltet und trocken.
 Neben den Böcken steht ein Topf mit Teer.
 
 > nimm das Segeltuch
-Du steckst das Segeltuch ein.
+Du hebst das Segeltuch auf.
 
 > n
 
@@ -156,7 +156,7 @@ Du reißt das Tuch der Länge nach in zwei Bahnen. Du wickelst das Tuch fest um 
 Du reibst den Talg tief in das Tuch, bis alles glänzt und nach Schaf riecht.
 
 > zünde die Fackel an
-Du zündest die Fackel an der Glut im Ofen an. Es rußt, es stinkt, und es wird hell. Zum ersten Mal in dieser Nacht hast du einen Schatten.
+Du zündest die Fackel an der Glut im Ofen an. Es rußt, es stinkt, und es wird hell. Auf einmal hast du einen Schatten.
 
 > warte auf Ebbe
 Du wartest. Du zählst Wellen, verlierst die Zahl, fängst von vorn an.
@@ -204,7 +204,7 @@ Nach Norden wird die Höhle eng. Im Süden ist der Ausgang, ein Fleck, der etwas
 Im Sand liegt eine Bohle, die das Meer hereingetragen hat.
 
 > nimm die Bohle
-Du nimmst die Bohle an dich.
+Du wuchtest dir die Bohle auf die Schulter.
 
 > n
 
@@ -229,14 +229,14 @@ Ein trockener Raum im Fels, hoch genug zum Stehen. Hier hat jemand aufgeräumt: 
 Im Norden steigen Eisen in einen Schacht. Im Süden liegt Wasser.
 An einem Haken hängt ein aufgeschossenes Seil.
 An der Wand lehnt eine Eisenstange.
-Daneben stehen zwei Riemen aus Eschenholz.
+In der Ecke stehen zwei Riemen aus Eschenholz.
 Auf dem untersten Brett steht ein Kanister mit Petroleum.
 
 > nimm das Seil
 Du nimmst das Seil vom Haken und hängst es dir quer über die Schulter. Es liegt dort, als hätte es seinen Platz.
 
 > nimm die Stange
-Du nimmst die Eisenstange.
+Du nimmst die Eisenstange an dich.
 
 > s
 Du gehst über die Bohle, einen Fuß vor den anderen. Sie wippt. Unter dir geht dein Licht noch einmal, kopfüber.
@@ -263,7 +263,7 @@ Vor der Höhle. Hinein nach Norden, zurück nach Westen.
 
 == Auf den Felsplatten ==
 Die Felsplatten. Im Westen die Kiesbucht, im Osten der Weg zur Höhle.
-Im Nebel klopft es. Eine Pause. Dann noch einmal, schwächer.
+Weit unten klopft es. Dreimal, wie vorhin.
 
 > w
 
@@ -284,7 +284,7 @@ Im Tang hängt ein einzelner Stiefel.
 
 == Auf den Zähnen ==
 Schwarze Zacken, einer hinter dem anderen, wie ein Unterkiefer. Das Wasser zieht zwischen ihnen hin und her und kann sich nicht entscheiden. Vorn ragt eine Felsnase auf, glatt gescheuert, als hätte dort oft eine Leine gelegen.
-Und dahinter, zwanzig Schritte weiter westlich: ein Boot. Es sitzt schief auf dem Fels, der Bug zeigt in den Himmel. Aus seinem Inneren klopft es. Zurück geht es nach Norden.
+Und dahinter, zehn Schritte weiter westlich: ein Boot. Es sitzt schief auf dem Fels, der Bug zeigt in den Himmel. Aus seinem Inneren klopft es. Zurück geht es nach Norden.
 
 > binde das Seil an die Felsnase
 Du schneidest das Seil in der Mitte durch. Du legst eine Bucht um die Felsnase und machst einen Knoten. Er wird hässlich, aber er hält. Das andere Ende bindest du dir um den Bauch. Eine Länge Seil bleibt dir noch.
@@ -310,7 +310,7 @@ Sie lässt den Hammer sinken.
 „Nein“, sagst du.
 Sie nickt langsam. „Du hast dir den Kopf gestoßen“, sagt sie. „Ich hab es gehört, bis hierher.“ Dann hält sie dir die Hand hin, förmlich, über den Balken hinweg. „Ragna. Angenehm. Zum zweiten Mal.“
 Du nimmst die Hand. Sie ist kälter als deine.
-„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“
+„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann geht die Lumme unter. Bis dahin wäre ich gern woanders.“
 
 > heble den Balken mit der Stange hoch
 Du setzt die Eisenstange unter den Balken, ein Barren als Drehpunkt, und legst dich darauf. Das Holz stöhnt. Dann kommt er hoch, eine Handbreit, und Ragna zieht das Bein heraus, mit beiden Händen, als gehörte es jemand anderem.
@@ -406,7 +406,7 @@ Vor dir auf dem Grat geht die Möwe, zu Fuß, in der Mitte des Weges, als hätte
 > n
 
 == Am Kap ==
-Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+Die Nordspitze. Hier hört die Insel auf, ohne Übergang. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
 Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.
 
 > wirf das Seil über die Glocke
@@ -474,10 +474,10 @@ Dann legt sie es hin. Eine kleine, blanke Bootsmannspfeife. Sie schiebt sie mit 
 „Ich sage nicht, dass sie es mit Absicht macht“, sagt Ragna sehr leise.
 
 > warte
-Der Motor wird leiser. Die Möwe tippt mit dem Schnabel gegen die Pfeife.
+Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
 
 > warte
-Der Motor wird leiser. Die Möwe tippt mit dem Schnabel gegen die Pfeife.
+Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
 
 > blas in die Pfeife
 Du setzt die Pfeife an die Lippen. Der Ton ist hoch und dünn und geht durch den Nebel wie eine Nadel durch Stoff. Noch einmal. Noch einmal.
@@ -488,10 +488,10 @@ Enno hilft ihr über die Bordwand, setzt sie auf eine Kiste und legt ihr seine J
 (STEIG EIN oder BLEIB. Beides ist richtig.)
 
 > steig ein
-Du steigst ein. Enno sagt: „Na also“, und legt den Rückwärtsgang ein. Der Steg löst sich vom Boot, dann vom Nebel. Einen Augenblick lang siehst du die Insel noch: das Dach, den Steinmann, den krummen Baum. Dann ist sie fort, und du weißt noch immer, wo sie ist.
+Du steigst ein. Enno sagt: „Na also“, und legt den Rückwärtsgang ein. Der Steg bleibt zurück und löst sich im Nebel auf. Einen Augenblick lang siehst du die Insel noch: das Dach, den Steinmann, den krummen Baum. Dann ist sie fort, und du weißt noch immer, wo sie ist.
 Die Möwe fliegt ein Stück mit. Auf halber Strecke dreht sie um. Sie hat zu tun.
 An deinem Handgelenk ist ein heller Streifen, wo die Leine war. Du reibst ihn mit dem Daumen, dem mit der Narbe.
-Am Abend steht ihr auf dem Kai von Hallvik, sie auf Krücken, du mit einer geliehenen Jacke. Es hat aufgeklart. Um acht seht ihr beide hinaus. Drüben ist es dunkel, und es dauert eine Weile, bis man aufhört, darauf zu warten.
+Am Abend steht ihr auf dem Kai von Hallvik, sie auf Krücken, du in deinem Mantel. Es hat aufgeklart. Um acht seht ihr beide hinaus. Drüben ist es dunkel, und es dauert eine Weile, bis man aufhört, darauf zu warten.
 „Morgen früh beim Bäcker“, sagt Ragna. „Wir müssen nicht über das Wetter reden.“
 *** Hinüber ***
 ENDE. RÜCKGÄNGIG bringt dich einen Zug zurück, NEUSTART an den Anfang. Die Nacht kann auch anders ausgehen.

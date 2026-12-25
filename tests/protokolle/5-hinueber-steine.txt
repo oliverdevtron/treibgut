@@ -37,7 +37,7 @@ Du steckst den Türstift ein.
 Da ist etwas. Unter dem Geräusch der Wellen klopft es. Holz auf Holz, dreimal. Dann nichts mehr. Als du genauer hinhörst, ist da nur noch das Meer.
 
 > öffne die Tür
-Der Stift passt in das viereckige Loch. Eine halbe Drehung, innen hebt sich der Riegel.
+Der Stift passt in das viereckige Loch. Eine halbe Drehung, innen hebt sich der Riegel. Du legst einen Stein in die Tür, sicher ist sicher.
 
 > rein
 
@@ -100,10 +100,10 @@ Die Leiter führt hinunter in die Stube.
 Auf einer Kiste steht eine alte Sturmlaterne.
 
 > nimm die Laterne
-Du steckst die Sturmlaterne ein.
+Du hebst die Sturmlaterne auf.
 
 > steck die Kerze in die Laterne
-Du drückst den Kerzenstummel auf den Dorn. Er sitzt. Jetzt fehlt nur noch eine Flamme. Die ist ja da. Du zündest die Kerze mit einem Streichholz an und lässt das Glas herunter. Ein kleines, gelbes, verlässliches Licht.
+Du drückst den Kerzenstummel auf den Dorn. Er sitzt. Du zündest die Kerze mit einem Streichholz an und lässt das Glas herunter. Ein kleines, gelbes, verlässliches Licht.
 
 > runter
 
@@ -211,7 +211,7 @@ Nach Norden wird die Höhle eng. Im Süden ist der Ausgang, ein Fleck, der etwas
 Im Sand liegt eine Bohle, die das Meer hereingetragen hat.
 
 > nimm die Bohle
-Du steckst die Bohle ein.
+Du wuchtest dir die Bohle auf die Schulter.
 
 > n
 
@@ -236,14 +236,14 @@ Ein trockener Raum im Fels, hoch genug zum Stehen. Hier hat jemand aufgeräumt: 
 Im Norden steigen Eisen in einen Schacht. Im Süden liegt Wasser.
 An einem Haken hängt ein aufgeschossenes Seil.
 An der Wand lehnt eine Eisenstange.
-Daneben stehen zwei Riemen aus Eschenholz.
+In der Ecke stehen zwei Riemen aus Eschenholz.
 Auf dem untersten Brett steht ein Kanister mit Petroleum.
 
 > nimm die Riemen
 Du klemmst dir die Riemen unter den Arm. In der Enge wird das eine Freude.
 
 > nimm die Stange
-Du nimmst die Eisenstange an dich.
+Du hebst die Eisenstange auf.
 
 > s
 Du gehst über die Bohle, einen Fuß vor den anderen. Sie wippt. Unter dir geht dein Licht noch einmal, kopfüber.
@@ -270,7 +270,7 @@ Vor der Höhle. Hinein nach Norden, zurück nach Westen.
 
 == Auf den Felsplatten ==
 Die Felsplatten. Im Westen die Kiesbucht, im Osten der Weg zur Höhle.
-Weit unten klopft es. Dreimal, wie vorhin.
+Holz auf Holz, dreimal, fern. Es kommt von Südwesten, vom Wasser her.
 
 > w
 
@@ -310,7 +310,7 @@ Der Bootsschuppen. Auf den Böcken liegt das Dingi. Nach Norden zum Anleger.
 Neben den Böcken steht ein Topf mit Teer.
 
 > nimm den Teertopf
-Du nimmst den Teertopf an dich.
+Du hebst den Teertopf auf.
 
 > n
 
@@ -351,7 +351,7 @@ Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, 
 
 == Klippenpfad ==
 Der Klippenpfad. Hinauf nach Norden, hinunter nach Süden zur Bucht.
-Weit unten klopft es. Dreimal, wie vorhin.
+Holz auf Holz, dreimal, fern. Es kommt von Südwesten, vom Wasser her.
 
 > s
 
@@ -370,7 +370,7 @@ Du ziehst den Bindfaden herunter und hebst den Deckel. Darin ist alles in Wachst
 Kaum ist die Kiste offen, landet die Möwe auf dem Rand und sieht hinein. Sie zählt. Du bist sicher, dass sie zählt.
 
 > nimm den Blechdeckel
-Du steckst den Blechdeckel ein.
+Du nimmst den Blechdeckel.
 
 > o
 
@@ -422,7 +422,7 @@ Etwas Großes, Schräges taucht auf. Du bindest das Dingi an die Klampe und zieh
 == An Deck der „Lumme“ ==
 Das Deck steht so schräg, dass du dich an allem festhältst, was angeschraubt ist. Ein kleines, breites Arbeitsboot. LUMME steht am Steuerhaus, darunter die Nummer. Am kurzen Mast baumelt ein Block mit eiserner Rolle. Eine Leine ist an der Klampe belegt und endet nach zwei Metern, ausgefranst. Unter deinen Füßen klopft es, dreimal, ganz nah.
 Ein Niedergang führt hinunter in die Kajüte. Das Dingi liegt längsseits. (RUDERE ZUM ANLEGER)
-Wieder das Klopfen. Es ist nicht weit weg.
+Unter deinen Füßen klopft es wieder. Dreimal.
 
 > geh hinunter
 
@@ -437,7 +437,7 @@ Sie lässt den Hammer sinken.
 „Nein“, sagst du.
 Sie nickt langsam. „Du hast dir den Kopf gestoßen“, sagt sie. „Ich hab es gehört, bis hierher.“ Dann hält sie dir die Hand hin, förmlich, über den Balken hinweg. „Ragna. Angenehm. Zum zweiten Mal.“
 Du nimmst die Hand. Sie ist kälter als deine.
-„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“
+„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann geht die Lumme unter. Bis dahin wäre ich gern woanders.“
 
 > heble den Balken mit der Stange hoch
 Du setzt die Eisenstange unter den Balken, ein Barren als Drehpunkt, und legst dich darauf. Das Holz stöhnt. Dann kommt er hoch, eine Handbreit, und Ragna zieht das Bein heraus, mit beiden Händen, als gehörte es jemand anderem.
@@ -516,19 +516,19 @@ Vor dir auf dem Grat geht die Möwe, zu Fuß, in der Mitte des Weges, als hätte
 > n
 
 == Am Kap ==
-Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+Die Nordspitze. Hier hört die Insel auf, ohne Übergang. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
 Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.
 
 > wirf einen Stein auf die Glocke
-Du wirfst. Der Stein trifft, und die Glocke sagt etwas Tiefes, das lange nachklingt. Ein einzelner Schlag. (Mehrmals ginge auch: WIRF DREIMAL EINEN STEIN AUF DIE GLOCKE.)
-
-> wirf einen Stein auf die Glocke
-Du wirfst. Der Stein trifft, und die Glocke sagt etwas Tiefes, das lange nachklingt. Ein einzelner Schlag. (Mehrmals ginge auch: WIRF DREIMAL EINEN STEIN AUF DIE GLOCKE.)
-
-> wirf einen Stein auf die Glocke
-Du wirfst noch einmal, und jetzt hast du den Bogen heraus. Drei Schläge. Du zählst bis zehn. Noch drei. Der Ton geht hinaus, tief und langsam, und du stellst dir vor, wie er über das Wasser läuft.
+Du suchst dir einen Haufen handlicher Brocken zusammen. Die ersten zwei gehen daneben, dann hast du den Bogen heraus. Drei Schläge. Du zählst bis zehn. Noch drei. Der Ton geht hinaus, tief und langsam, und du stellst dir vor, wie er über das Wasser läuft.
 Lange nichts. Dann, von weit drüben, so leise, dass du es dir auch einbilden könntest, ein Ton. Dreimal. Pause. Dreimal.
 Jemand hat dich gehört. Im Nebel fährt heute Nacht keiner mehr hinaus. Aber sobald es hell wird, kommen sie.
+
+> wirf einen Stein auf die Glocke
+Du wiederholst das Zeichen. Weit drüben antwortet es noch einmal, ein wenig ungeduldig. Sie haben dich verstanden.
+
+> wirf einen Stein auf die Glocke
+Du wiederholst das Zeichen. Weit drüben antwortet es noch einmal, ein wenig ungeduldig. Sie haben dich verstanden.
 
 > s
 
@@ -587,10 +587,10 @@ Enno hilft ihr über die Bordwand, setzt sie auf eine Kiste und legt ihr seine J
 (STEIG EIN oder BLEIB. Beides ist richtig.)
 
 > steig ein
-Du steigst ein. Enno sagt: „Na also“, und legt den Rückwärtsgang ein. Der Steg löst sich vom Boot, dann vom Nebel. Einen Augenblick lang siehst du die Insel noch: das Dach, den Steinmann, den krummen Baum. Dann ist sie fort, und du weißt noch immer, wo sie ist.
+Du steigst ein. Enno sagt: „Na also“, und legt den Rückwärtsgang ein. Der Steg bleibt zurück und löst sich im Nebel auf. Einen Augenblick lang siehst du die Insel noch: das Dach, den Steinmann, den krummen Baum. Dann ist sie fort, und du weißt noch immer, wo sie ist.
 Die Möwe fliegt ein Stück mit. Auf halber Strecke dreht sie um. Sie hat zu tun.
 Ragna greift nach deinem Handgelenk und prüft den Knoten, wie man eine Tür noch einmal prüft, obwohl man sie abgeschlossen hat. „Soll ich?“, fragt sie. „Später“, sagst du.
-Am Abend steht ihr auf dem Kai von Hallvik, sie auf Krücken, du mit einer geliehenen Jacke. Es hat aufgeklart. Um acht seht ihr beide hinaus. Drüben ist es dunkel, und es dauert eine Weile, bis man aufhört, darauf zu warten.
+Am Abend steht ihr auf dem Kai von Hallvik, sie auf Krücken, du in deinem Mantel. Es hat aufgeklart. Um acht seht ihr beide hinaus. Drüben ist es dunkel, und es dauert eine Weile, bis man aufhört, darauf zu warten.
 „Und?“, fragt Ragna. „Was machen die Vögel so, im Winter?“
 „Die sind nicht da“, sagst du.
 „Ich weiß“, sagt sie.

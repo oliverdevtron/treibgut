@@ -33,7 +33,7 @@ ort('huettenplatz', { name: 'Vor der Hütte', w: 'huettenplatz vorplatz hof', x:
 ort('stube', { name: 'In der Stube', w: 'stube huette haus hut zimmer', x: 1, y: 2.4, e: 2, drin: true, laut: 'haus',
   text: () => `Ein einziger niedriger Raum, in dem alles seinen Platz hat. ${F().ofen === 'an' ? 'Im Ofen brennt Torf, und die Wärme steht im Zimmer wie jemand, der auf dich gewartet hat.' : 'Aus dem eisernen Ofen kommt noch ein Rest Wärme. Jemand hat hier heute geheizt.'} ${F().morgen ? 'Vor dem Fenster wird es grau.' : ''}
 
-    Auf dem Tisch stehen zwei Tassen${F().ragna >= 6 ? '' : ', eine davon umgekippt'}.${bewegtJa('wachbuch') ? '' : ' Daneben liegt ein dickes Buch.'} Ein Regal, eine Wanduhr, ein totes Funkgerät. Auf der Fensterbank steht eine Lampe. ${F().ragna >= 6 ? 'Ragna sitzt auf dem Stuhl am Ofen, das Bein auf einem Holzklotz.' : ''}
+    Auf dem Tisch stehen zwei Tassen${F().ragna >= 6 ? '' : F().tasse ? '' : ', eine davon umgekippt'}.${bewegtJa('wachbuch') ? '' : ' Daneben liegt ein dickes Buch.'} Ein Regal, eine Wanduhr, ein totes Funkgerät. Auf der Fensterbank steht eine Lampe. ${F().ragna >= 6 ? 'Ragna sitzt auf dem Stuhl am Ofen, das Bein auf einem Holzklotz.' : ''}
 
     Eine Tür führt nach Norden in eine Kammer, eine Leiter unters Dach. Hinaus geht es nach Süden.`,
   kurz: () => `Die Stube. ${F().ragna >= 6 ? 'Ragna sitzt am Ofen.' : F().ofen === 'an' ? 'Der Ofen brennt.' : 'Der Ofen ist fast kalt.'} Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.`,
@@ -101,7 +101,7 @@ ort('grat', { name: 'Auf dem Grat', w: 'grat ruecken', x: 0, y: 1, laut: 'wind',
   kurz: 'Der Grat. Im Norden das Kap, im Süden der Baum.', wege: { s: 'baum', n: 'kap' } });
 
 ort('kap', { name: 'Am Kap', w: 'kap glocke nordspitze', x: 0, y: 0, kueste: true, laut: 'wind',
-  text: () => `Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+  text: () => `Die Nordspitze. Hier hört die Insel auf, ohne Übergang. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
 
     ${F().glockenseil ? 'Vom Klöppel führt dein Seil herüber bis an das Geländer. ' : ''}Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.`,
   kurz: () => `Das Kap mit der Nebelglocke${F().glockenseil ? ', am Klöppel dein Seil' : ''}. Im Osten das Feuerhaus, im Süden der Grat.`, wege: { s: 'grat', o: 'feuerhaus' }, rein: 'o' });
@@ -114,7 +114,7 @@ ort('feuerhaus', { name: 'Im Feuerhaus', w: 'feuerhaus turm leuchtturm', x: 1, y
   wege: { w: 'kap', hoch: 'laterne', runter: () => F().klappe ? 'feuerkeller' : { zu: 'Die Klappe im Boden ist zu.' } }, raus: 'w' });
 
 ort('laterne', { name: 'In der Laterne', w: 'laterne laternenraum lampenraum leuchtfeuer', x: 1.7, y: -.6, e: 2, drin: true, laut: 'haus',
-  text: () => `Rundum Glas, davor der Nebel. Du stehst wie in einer Taucherglocke. In der Mitte thront die Linse, ein Bienenkorb aus geschliffenen Ringen, höher als dein Arm lang ist. ${F().signalFeuer ? 'In ihrem Inneren brennt die Flamme, und draußen liegt der Nebel offen wie ein Buch.' : 'In ihrem Inneren sitzt die Lampe' + (F().brennerDrin ? '.' : ', oder was von ihr übrig ist: Der Brenner fehlt.')} An der Wand hängt ein Blech an einer Kette, zum Abdecken.
+  text: () => `Rundum Glas, davor der Nebel. Du stehst wie in einer Taucherglocke. In der Mitte thront die Linse, ein Bienenkorb aus geschliffenen Ringen, höher, als dein Arm lang ist. ${F().signalFeuer ? 'In ihrem Inneren brennt die Flamme, und draußen liegt der Nebel offen wie ein Buch.' : 'In ihrem Inneren sitzt die Lampe' + (F().brennerDrin ? '.' : ', oder was von ihr übrig ist: Der Brenner fehlt.')} An der Wand hängt ein Blech an einer Kette, zum Abdecken.
 
     Die Treppe führt hinunter.`,
   kurz: () => `Der Laternenraum mit der großen Linse.${F().signalFeuer ? ' Das Feuer brennt.' : ''} Die Treppe führt hinunter.`, wege: { runter: 'feuerhaus' } });
@@ -124,7 +124,7 @@ ort('feuerkeller', { name: 'Im Keller des Feuerhauses', w: 'keller', x: 1, y: 0,
 
     Eine Stiege führt hinauf.`,
   kurz: () => `Der Keller des Feuerhauses mit dem Schacht. ${F().netz ? 'Das Netz hängt.' : ''} Die Stiege führt hinauf.`,
-  wege: { hoch: 'feuerhaus', runter: () => F().netz ? 'schacht' : { zu: 'Du leuchtest hinunter. Die ersten drei Meter sind blanke Wand, erst darunter kommen gesunde Eisen. Hinunter kämst du vielleicht. Aber nur auf die schnelle Art. Es müsste etwas herunterhängen, woran man klettern kann.' } } });
+  wege: { hoch: 'feuerhaus', runter: () => F().netz ? 'schacht' : { zu: !licht() ? 'Nicht ohne Licht. Irgendwo vor dir ist der Boden zu Ende.' : 'Du leuchtest hinunter. Die ersten drei Meter sind blanke Wand, erst darunter kommen gesunde Eisen. Hinunter kämst du vielleicht. Aber nur auf die schnelle Art. Es müsste etwas herunterhängen, woran man klettern kann.' } } });
 
 ort('schacht', { name: 'Im Schacht', w: 'schacht kamin', x: 1, y: 1, e: 1, dunkel: true, drin: true, laut: 'hoehle',
   text: () => `Du hängst zwischen oben und unten, die Füße auf einem Klettereisen, den Rücken am nassen Fels. Irgendwo tropft es, in großen Abständen, als müsste jemand nachdenken.
@@ -151,7 +151,7 @@ ort('enge', { name: 'In der Enge', w: 'enge gang spalt', x: 2, y: 4, e: 1, dunke
   kurz: 'Die Enge. Nach Norden zum See, nach Süden zum Eingang.', wege: { n: 'wassersaal', s: 'vorhoehle' } });
 
 ort('vorhoehle', { name: 'In der Höhle', w: 'hoehle vorhoehle grotte', x: 2, y: 5, e: 1, dunkel: true, drin: true, laut: 'hoehle',
-  text: () => `Eine Halle, vom Meer ausgeräumt und liegen gelassen. An der Wand klebt Seepocke an Seepocke. Der Boden ist Sand, glatt wie ein frisches Laken, und quer darüber führt keine einzige Spur. Alles, was hier hereinkommt, bringt die Flut.
+  text: () => `Eine Halle, vom Meer ausgeräumt und liegen gelassen. An der Wand klebt Seepocke an Seepocke. Der Boden ist Sand, glatt wie ein frisches Laken, und quer darüber führt ${G.s.gesehen.vorhoehle ? 'nur deine eigene' : 'keine einzige'} Spur. Alles, was hier hereinkommt, bringt die Flut.
 
     Nach Norden wird die Höhle eng. Im Süden ist der Ausgang, ein Fleck, der etwas weniger schwarz ist.`,
   dunkelText: 'Nach drei Schritten hört die Welt auf. Vor dir ist nicht Nacht, sondern gar nichts. Es tropft. Ohne Licht gehst du hier nicht weiter. Hinter dir, im Süden, ist der Ausgang.',
@@ -178,10 +178,10 @@ ort('tangfeld', { name: 'Zwischen den Tangfelsen', w: 'tangfeld tangfelsen tang'
   wege: { o: 'kiesbucht', s: () => ebbe() ? 'riff' : { zu: F().tide === 'steigend' ? 'Das Riff ist schon wieder unter Wasser. Dorthin geht heute niemand mehr zu Fuß.' : 'Dort draußen ist noch Wasser über dem Riff. Aber es fällt. Mit jeder Welle bleibt etwas mehr Fels stehen.' } } });
 
 ort('riff', { name: 'Auf den Zähnen', w: 'riff zaehne', x: -1.5, y: 6, kueste: true, laut: 'wasser',
-  text: () => `Schwarze Zacken, einer hinter dem anderen, wie ein Unterkiefer. Das Wasser zieht zwischen ihnen hin und her und kann sich nicht entscheiden. Vorn ragt eine Felsnase auf, glatt gescheuert, als hätte dort oft eine Leine gelegen.${F().riffseil ? ' Dein Seil ist darum geschlungen und führt straff nach Westen.' : ''}
+  text: () => `Schwarze Zacken, einer hinter dem anderen, wie ein Unterkiefer. Das Wasser zieht zwischen ihnen hin und her und kann sich nicht entscheiden. Vorn ragt eine Felsnase auf, glatt gescheuert, als hätte dort oft eine Leine gelegen.${F().riffseil ? F().ueber ? ' Dein Seil ist darum geschlungen und führt straff nach Westen.' : ' Dein Seil liegt darum, das andere Ende hast du um den Bauch.' : ''}
 
-    Und dahinter, zwanzig Schritte weiter westlich: ein Boot. Es sitzt schief auf dem Fels, der Bug zeigt in den Himmel. ${F().ragna < 2 ? 'Aus seinem Inneren klopft es.' : ''} Zurück geht es nach Norden.`,
-  kurz: () => `Das Riff. Im Westen das Wrack${F().riffseil ? ', dein Seil führt hinüber' : ''}, im Norden die Tangfelsen.`,
+    Und dahinter, zehn Schritte weiter westlich: ein Boot. Es sitzt schief auf dem Fels, der Bug zeigt in den Himmel. ${F().ragna < 2 ? 'Aus seinem Inneren klopft es.' : ''} Zurück geht es nach Norden.`,
+  kurz: () => `Das Riff. Im Westen das Wrack${F().ueber && F().riffseil ? ', dein Seil führt hinüber' : ''}, im Norden die Tangfelsen.`,
   wege: { n: 'tangfeld', w: () => F().riffseil ? 'deck' : { zu: RIFF_OHNE_LEINE() } } });
 
 ort('deck', { name: 'An Deck der „Lumme“', w: 'deck wrack boot lumme schiff', x: -2.5, y: 6, kueste: true, laut: 'wasser',
@@ -192,7 +192,7 @@ ort('deck', { name: 'An Deck der „Lumme“', w: 'deck wrack boot lumme schiff'
   wege: { runter: 'kajuete', o: () => F().riffseil ? 'riff' : { zu: 'Zwischen dem Boot und dem Riff geht die See durch. Ohne Leine nicht. Aber du hast ja das Dingi.' } }, rein: 'runter' });
 
 ort('kajuete', { name: 'In der Kajüte', w: 'kajuete kabine', x: -2.5, y: 6.8, e: 2, drin: true, laut: 'haus',
-  text: () => `Ein Raum, kaum größer als ein Bett, und alles darin liegt in der tieferen Ecke. Ein Bullauge, schwarz. Wasser schwappt um deine Knöchel und klopft gegen die Bordwand. ${F().ragna < 3 ? 'Die Bodenbretter sind aufgebrochen, ein Balken liegt quer, darauf ein Haufen Ballasteisen. Und darunter ein Bein. Das Bein gehört zu einer Frau in Ölzeug, die auf der Kante der Koje sitzt, einen Hammer in der Hand hält und dich ansieht.' : F().ragna < 5 ? 'Ragna sitzt auf der Kante der Koje, das Bein ausgestreckt.' : 'Der Balken liegt beiseite. Auf der Koje ist noch eine Mulde.'}
+  text: () => `Ein Raum, kaum größer als ein Bett, und alles darin liegt in der tieferen Ecke. Ein Bullauge, schwarz. Wasser schwappt um deine Knöchel und klopft gegen die Bordwand. ${F().ragna < 3 ? 'Die Bodenbretter sind aufgebrochen, ein Balken liegt quer, darauf ein Haufen Ballasteisen. Und darunter ein Bein. Das Bein gehört zu einer Frau in Ölzeug, die auf der Kante der Koje sitzt, einen Hammer in der Hand hält und dich ansieht.' : F().ragna < 5 ? 'Ragna sitzt auf der Kante der Koje, das Bein ausgestreckt.' : (F().balkenSeil ? 'Der Balken hängt noch am Seil.' : 'Der Balken liegt beiseite.') + ' Auf der Koje ist noch eine Mulde.'}
 
     Der Niedergang führt hinauf an Deck.`,
   kurz: () => `Die Kajüte der „Lumme“. ${F().ragna < 5 ? 'Ragna sitzt auf der Koje. ' : ''}Hinauf geht es an Deck.`, wege: { hoch: 'deck' }, raus: 'hoch' });

@@ -144,7 +144,7 @@ Du reißt das Tuch der Länge nach in zwei Bahnen. Du wickelst das Tuch fest um 
 Du drückst das Tuch in den Teer und drehst, bis es schwarz und schwer ist.
 
 > zünde sie mit dem Feuerstein an
-Du zündest die Fackel mit Feuerstein und Axtblatt, beim sechsten Funken an. Es rußt, es stinkt, und es wird hell. Zum ersten Mal in dieser Nacht hast du einen Schatten.
+Du zündest die Fackel nach dem sechsten Funken mit Feuerstein und Axtblatt an. Es rußt, es stinkt, und es wird hell. Auf einmal hast du einen Schatten.
 
 > n
 
@@ -276,14 +276,14 @@ Im Süden ist der enge Gang. Im Norden, auf der anderen Seite, eine Öffnung.
 Du prüfst das Wasser mit der Hand. Es ist so kalt, dass es brennt. Hindurchwaten geht, aber dann bist du wieder nass. Wenn du es so machen willst, geh einfach noch einmal. Etwas Langes, Breites zum Drüberlegen wäre angenehmer.
 
 > n
-Du hältst dein Licht hoch und watest hindurch. Das Wasser geht dir bis zur Hüfte und nimmt dir den Atem. Drüben stehst du auf und tropfst.
+Du hältst dein Licht hoch und watest hindurch. Das Wasser geht dir bis zur Hüfte und nimmt dir den Atem. Drüben steigst du heraus und tropfst.
 
 == Im Winterlager ==
 Ein trockener Raum im Fels, hoch genug zum Stehen. Hier hat jemand aufgeräumt: Bretter als Regale, alles beschriftet, in einer Schrift, die nach links kippt. An der Wand sind Haken mit Kreideumrissen, dieselben wie im Schuppen.
 Im Norden steigen Eisen in einen Schacht. Im Süden liegt Wasser.
 An einem Haken hängt ein aufgeschossenes Seil.
 An der Wand lehnt eine Eisenstange.
-Daneben stehen zwei Riemen aus Eschenholz.
+In der Ecke stehen zwei Riemen aus Eschenholz.
 Auf dem untersten Brett steht ein Kanister mit Petroleum.
 
 > nimm die Riemen
@@ -293,7 +293,7 @@ Du klemmst dir die Riemen unter den Arm. In der Enge wird das eine Freude.
 Du nimmst den Petroleumkanister.
 
 > s
-Du hältst dein Licht hoch und watest hindurch. Das Wasser geht dir bis zur Hüfte und nimmt dir den Atem. Drüben stehst du auf und tropfst.
+Du hältst dein Licht hoch und watest hindurch. Das Wasser geht dir bis zur Hüfte und nimmt dir den Atem. Drüben steigst du heraus und tropfst.
 
 == Im Wassersaal ==
 Der Wassersaal. Hüfttiefes Wasser vor dem nördlichen Ufer. Im Süden der enge Gang.
@@ -382,7 +382,7 @@ Etwas Großes, Schräges taucht auf. Du bindest das Dingi an die Klampe und zieh
 == An Deck der „Lumme“ ==
 Das Deck steht so schräg, dass du dich an allem festhältst, was angeschraubt ist. Ein kleines, breites Arbeitsboot. LUMME steht am Steuerhaus, darunter die Nummer. Am kurzen Mast baumelt ein Block mit eiserner Rolle. Eine Leine ist an der Klampe belegt und endet nach zwei Metern, ausgefranst. Unter deinen Füßen klopft es, dreimal, ganz nah.
 Ein Niedergang führt hinunter in die Kajüte. Das Dingi liegt längsseits. (RUDERE ZUM ANLEGER)
-Es klopft. Dreimal, ganz deutlich, draußen im Süden.
+Unter deinen Füßen klopft es wieder. Dreimal.
 
 > geh hinunter
 
@@ -397,7 +397,7 @@ Sie lässt den Hammer sinken.
 „Nein“, sagst du.
 Sie nickt langsam. „Du hast dir den Kopf gestoßen“, sagt sie. „Ich hab es gehört, bis hierher.“ Dann hält sie dir die Hand hin, förmlich, über den Balken hinweg. „Ragna. Angenehm. Zum zweiten Mal.“
 Du nimmst die Hand. Sie ist kälter als deine.
-„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“
+„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann geht die Lumme unter. Bis dahin wäre ich gern woanders.“
 
 > zerschlage den Balken mit der Axt
 „Ziel gut“, sagt sie und macht die Augen zu. Du schlägst nicht fest, aber oft, zwei Handbreit neben ihrem Knie. Beim zwölften Schlag bricht der Balken durch, und die Barren rutschen zur Seite. Sie macht ein Auge auf. „Alles noch da“, sagt sie.
@@ -467,7 +467,7 @@ Der Klippenpfad. Hinauf nach Norden, hinunter nach Süden zur Bucht.
 
 == Kiesbucht ==
 Die Kiesbucht. Stufen nach Norden, Tangfelsen im Westen, helle Felsplatten im Osten.
-Im Sand liegt eine Bohle, die das Meer hereingetragen hat.
+Am Spülsaum liegt eine dicke Bohle, die die Flut gebracht hat.
 
 > w
 
@@ -481,13 +481,13 @@ Du ziehst den Bindfaden herunter und hebst den Deckel. Darin ist alles in Wachst
 Kaum ist die Kiste offen, landet die Möwe auf dem Rand und sieht hinein. Sie zählt. Du bist sicher, dass sie zählt.
 
 > nimm den Zwieback
-Du nimmst den Zwieback an dich.
+Du steckst den Zwieback ein.
 
 > o
 
 == Kiesbucht ==
 Die Kiesbucht. Stufen nach Norden, Tangfelsen im Westen, helle Felsplatten im Osten.
-Im Sand liegt eine Bohle, die das Meer hereingetragen hat.
+Am Spülsaum liegt eine dicke Bohle, die die Flut gebracht hat.
 
 > n
 
@@ -544,7 +544,7 @@ Vor dir auf dem Grat geht die Möwe, zu Fuß, in der Mitte des Weges, als hätte
 > n
 
 == Am Kap ==
-Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+Die Nordspitze. Hier hört die Insel auf, ohne Übergang. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
 Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.
 
 > o
@@ -563,7 +563,7 @@ Wer ohne Not läutet, spaltet einen Winter lang Holz.
 > hoch
 
 == In der Laterne ==
-Rundum Glas, davor der Nebel. Du stehst wie in einer Taucherglocke. In der Mitte thront die Linse, ein Bienenkorb aus geschliffenen Ringen, höher als dein Arm lang ist. In ihrem Inneren sitzt die Lampe, oder was von ihr übrig ist: Der Brenner fehlt. An der Wand hängt ein Blech an einer Kette, zum Abdecken.
+Rundum Glas, davor der Nebel. Du stehst wie in einer Taucherglocke. In der Mitte thront die Linse, ein Bienenkorb aus geschliffenen Ringen, höher, als dein Arm lang ist. In ihrem Inneren sitzt die Lampe, oder was von ihr übrig ist: Der Brenner fehlt. An der Wand hängt ein Blech an einer Kette, zum Abdecken.
 Die Treppe führt hinunter.
 
 > setz den Brenner in die Lampe
@@ -580,7 +580,7 @@ Ein stehendes Licht. Um ein Zeichen daraus zu machen, müsste man es abdecken un
 > benutze das Blech
 Du ziehst das Blech vor die Linse, zählst, gibst sie frei. Dreimal. Du zählst bis zehn. Noch dreimal. Der Balken im Nebel geht aus und an wie ein großes, langsames Auge.
 Lange nichts. Dann, von weit drüben, so leise, dass du es dir auch einbilden könntest, ein Ton. Dreimal. Pause. Dreimal.
-Jemand hat dich gehört. Im Nebel fährt heute Nacht keiner mehr hinaus. Aber sobald es hell wird, kommen sie.
+Jemand hat dich gesehen. Im Nebel fährt heute Nacht keiner mehr hinaus. Aber sobald es hell wird, kommen sie.
 
 > runter
 
@@ -626,7 +626,7 @@ Sie liest langsam. Einmal hält sie das Blatt näher ans Feuer. Als sie fertig i
 „Vögel“, sagt sie schließlich. „Du hast gesagt: Vögel.“ Sie faltet das Blatt und steckt es ein, dorthin, wo es trocken bleibt.
 
 > frage Ragna nach dem Winter
-„Du hast die Kiste gefunden“, sagt sie und sieht in die Glut. „Die war für den Fall, dass du mir einen besseren Grund sagst als die Vögel.“ „Und wenn ich keinen gesagt hätte?“ „Dann hätte ich sie dir auch dagelassen. Aber ich hätte geschimpft.“
+„Du hast die Kiste gefunden“, sagt sie und sieht an dir vorbei. „Die war für den Fall, dass du mir einen besseren Grund sagst als die Vögel.“ „Und wenn ich keinen gesagt hätte?“ „Dann hätte ich sie dir auch dagelassen. Aber ich hätte geschimpft.“
 
 > löse den Knoten
 Du drehst Ragna das Handgelenk hin. Sie braucht drei Sekunden. „Bitte“, sagt sie und wickelt die Leine auf, bis sie in eine Hand passt. Die Haut darunter ist heller.
@@ -647,13 +647,13 @@ Dann legt sie es hin. Eine kleine, blanke Bootsmannspfeife. Sie schiebt sie mit 
 „Ich sage nicht, dass sie es mit Absicht macht“, sagt Ragna sehr leise.
 
 > warte
-Der Motor wird leiser. Die Möwe tippt mit dem Schnabel gegen die Pfeife.
+Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
 
 > warte
-Der Motor wird leiser. Die Möwe tippt mit dem Schnabel gegen die Pfeife.
+Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
 
 > nimm die Pfeife
-Du nimmst die Pfeife.
+Du nimmst die Pfeife an dich.
 
 > pfeife
 Du setzt die Pfeife an die Lippen. Der Ton ist hoch und dünn und geht durch den Nebel wie eine Nadel durch Stoff. Noch einmal. Noch einmal.

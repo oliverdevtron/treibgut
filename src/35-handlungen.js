@@ -1,4 +1,5 @@
 // ── Feste Wendungen, Antworten ohne besondere Regel, Spielbefehle ──
+const SPERRIG = new Set('bohle sturmlaterne tuch teer netz mantel kanister riemen stange axt seil wachbuch latte ast kleider talg fackel stiefel'.split(' '));   // steckt man nicht ein
 
 const FESTE = [
   [/^(i|inv|inventar|inventory|inventur|taschen?|besitz|was (habe|hab|trage|besitze) ich( alles)?( bei mir| dabei| an)?|(schau|sieh|guck|greif)e? in (die|meine|deine) (hosen)?taschen?|(durch)?such(e)? (die|meine|deine) (hosen)?taschen?|leere? (die|meine|deine) (hosen)?taschen?|untersuche? (die|meine|deine)? ?(hosen)?taschen?)$/, { a: 'inventar' }],
@@ -31,7 +32,7 @@ const FESTE = [
   [/^(geh|gehe|steig|steige|komm) (mit )?(an bord|aufs boot|auf das boot|ins boot|in das boot)( ein)?$|^einsteigen$|^mitfahren$|^mitgehen$|^mitkommen$|^(steig|steige) ein$|^(fahr|fahre|geh|gehe|komm|komme) mit$/, { a: 'einsteigen' }],
   [/^(streiche?l|kraul)e? (die )?zoellnerin$/, { a: 'streicheln', nurDingFest: 'moewe' }],
   [/^verdammt.*|^scheisse.*|^mist.*|^verflucht.*|^so ein mist.*$/, { a: 'fluchen' }],
-  [/^(lies |lese )?(die )?(naechste|folgende) seite$|^(weiter ?lesen|umblaettern)$/, { a: 'weiterlesen' }], [/^funke?n?( um hilfe| nach hilfe)?$/, { a: 'funken' }],
+  [/^(lies |lese )?(die )?(naechste|folgende) seite$|^(weiter ?lesen|umblaettern)$|^blaetter[en]?( weiter| um)?$/, { a: 'weiterlesen' }], [/^blaetter[en]?( weiter| um)? im (wach)?buch( weiter| um)?$/, { a: 'weiterlesen', buch: true }], [/^funke?n?( um hilfe| nach hilfe)?$/, { a: 'funken' }],
   [/^klopf(e|en|t)?$/, { a: 'klopfen' }], [/^schreib(e|en)?$/, { a: 'schreiben' }],
   [/^(untersuche?|folge?|such(e)?( nach)?|geh(e)?( zu)?|finde) (dem|das|den|die) (klopfen|geraeusch|klopfgeraeusch|klopfzeichen|laut|pochen)( nach)?$|^was (klopft|ist das fuer ein (klopfen|geraeusch))( da)?$|^wer klopft( da)?$/, { a: 'horchen' }],
   [/^(untersuche?|betrachte?|schau|schaue|sieh|pruefe?|x) (mich|dich)( selbst| selber)?( an)?$/, { a: 'selbst' }],
@@ -73,12 +74,12 @@ Object.assign(STANDARD, {
     if (d.behaelter && wert(d.offen)) { const l = Object.keys(G.s.o).filter((x) => wo(x) === p.o); if (l.length) sag(`Darin ${l.length > 1 || DINGE[l[0]].g === 'p' ? 'sind' : 'ist'} ${reihe(l.map(ein))}.`); }
     return true;
   },
-  durchsuchen(p) { const d = DINGE[p.o]; if (d.tu.untersuchen !== undefined || d.such) return d.such ? (wert(d.such)) : tuEs('untersuchen', p.o, null, p); sag(wert(d.text)); if (d.behaelter && wert(d.offen)) return STANDARD.untersuchen(p); return sag(waehle(['Sonst findest du nichts.', 'Mehr ist da nicht.', 'Weiter ist dort nichts versteckt.'])); },
+  durchsuchen(p) { const d = DINGE[p.o]; if (d.tu.untersuchen !== undefined || d.such) return d.such ? (wert(d.such)) : tuEs('untersuchen', p.o, null, p); if (d.behaelter && wert(d.offen)) return STANDARD.untersuchen(p); sag(wert(d.text)); return sag(waehle(['Sonst findest du nichts.', 'Mehr ist da nicht.', 'Weiter ist dort nichts versteckt.'])); },
   nehmen(p) {
     const d = DINGE[p.o]; if (hab(p.o)) { sag(`${gross(den(p.o))} hast du schon.`); return false; }
     if (d.lebt) return `${gross(ihn(p.o))} nimmt man nicht einfach mit.`;
     if (!d.nimm) return wert(d.nimmNicht) || waehle([`${gross(der(p.o))} ${d.g === 'p' ? 'bleiben' : 'bleibt'} besser, wo ${er(p.o)} ${ist(p.o)}.`, 'Das kannst du nicht mitnehmen.', `Was willst du mit ${dem(p.o)}? Du lässt es bleiben.`]);
-    const neu1 = !G.s.bewegt[p.o]; lege(p.o, 'inv'); return neu1 && wert(d.genommen) || waehle([`Du nimmst ${den(p.o)}.`, `Du steckst ${den(p.o)} ein.`, `Du nimmst ${den(p.o)} an dich.`]);
+    const neu1 = !G.s.bewegt[p.o]; lege(p.o, 'inv'); return neu1 && wert(d.genommen) || waehle([`Du nimmst ${den(p.o)}.`, SPERRIG.has(p.o) ? `Du hebst ${den(p.o)} auf.` : `Du steckst ${den(p.o)} ein.`, `Du nimmst ${den(p.o)} an dich.`]);
   },
   heben: (p) => DINGE[p.o].nimm ? tuEs('nehmen', p.o, null, p) : 'Du hebst an, so fest du kannst. Es rührt sich nichts.',
   hebeln: (p) => p.q ? `Mit ${dem(p.q)} richtest du da nichts aus.` : 'Womit? Mit den Fingern geht es nicht.',
@@ -102,22 +103,22 @@ Object.assign(STANDARD, {
   reissen: () => 'Das hält. Oder es ist zu schade dafür.',
   schlagen: (p) => DINGE[p.o] && DINGE[p.o].lebt ? 'Nein. So jemand bist du nicht. Das weißt du sicherer als deinen Namen.' : waehle(['Es tut nur in den Fingern weh.', 'Gewalt hilft hier nicht weiter.', 'Du holst aus und lässt es dann.']),
   binden: (p) => !p.o ? (sag('Was möchtest du festbinden?'), false) : !hab('seil') ? 'Dafür brauchst du etwas zum Binden.' : p.q ? 'Das würde halten, aber es hilft niemandem.' : 'Woran?',
-  loesen: (p) => !p.o ? tuEs('loesen', da('knoten') ? 'knoten' : 'gurt', null, p) : 'Da ist nichts, was sich lösen ließe.', ziehen: () => waehle(['Du ziehst. Nichts gibt nach.', 'Es sitzt fest.']), druecken: () => waehle(['Es rührt sich nicht.', 'Du stemmst dich dagegen. Nichts.']), drehen: () => 'Das dreht sich nicht.',
+  loesen: (p) => !p.o && da('knoten') ? tuEs('loesen', 'knoten', null, p) : 'Da ist nichts, was sich lösen ließe.', ziehen: () => waehle(['Du ziehst. Nichts gibt nach.', 'Es sitzt fest.']), druecken: () => waehle(['Es rührt sich nicht.', 'Du stemmst dich dagegen. Nichts.']), drehen: () => 'Das dreht sich nicht.',
   klettern: (p) => { const o = ORTE[G.s.ort]; if (!p.o && (o.hoch || o.wege.hoch)) return geh('hoch'); return p.o ? 'Da kommst du nicht hinauf, und du wüsstest auch nicht, wozu.' : (sag('Hier gibt es nichts zu erklettern.'), false); },
   einsteigen: () => 'Hier ist nichts, in das du einsteigen könntest.', aussteigen: () => geh('raus'),
   betreten(p) { const d = DINGE[p.o]; if (d.fuehrt) { const r = wert(d.fuehrt); if (r) return geh(r); } const z = ortVon(d.W.slice(0, 1)); if (z && z !== G.s.ort) return geheZu(z); sag(waehle([`Bei ${dem(p.o)} bist du schon, näher geht es nicht.`, 'Dafür brauchst du nur hinzusehen. Weiter weg führen die Wege.'])); return false; },
   verlassen: () => geh('raus'),
   zurueckgehen() { const v = G.s.vorher; const r = v && wege().find((x) => x[1] === v); return r ? geh(r[0]) : (sag('Der Weg zurück ist von hier aus nicht mehr derselbe. ' + wegText()), false); },
   lesen: (p) => DINGE[p.o].lies ? leseBuch(p.o, 0) : 'Da steht nichts geschrieben.',
-  weiterlesen: () => G.s.lies && da(G.s.lies[0]) ? leseBuch(G.s.lies[0], G.s.lies[1] + 1) : (sag('Du liest gerade nichts.'), false),
+  weiterlesen: (p) => G.s.lies && !(p.buch && G.s.lies[0] !== 'wachbuch') && da(G.s.lies[0]) ? leseBuch(G.s.lies[0], G.s.lies[1] + 1) : da('wachbuch') ? tuEs('lesen', 'wachbuch', null, {}) : (sag('Du liest gerade nichts.'), false),
   schreiben: () => 'Du hast nichts, worauf du schreiben könntest. Oder nichts, womit.',
   essen: (p) => p.o ? `${gross(den(p.o))} essen? So schlimm steht es noch nicht.` : 'Du hast keinen richtigen Hunger. Nur ein Loch, wo er sein müsste.', trinken: (p) => p.o ? 'Das trinkt man nicht.' : 'Durst hast du kaum. Auf den Lippen liegt Salz.',
   fuellen: () => 'Das lässt sich nicht füllen.', giessen: () => 'Da ist nichts zum Ausgießen.', putzen: () => waehle(['Danach ist es ein wenig sauberer. Die Nacht bleibt, wie sie ist.', 'Du wischst darüber. Besser wird es kaum.']),
   trocknen: (p) => p.o ? 'Das ist trocken genug, oder es wird es heute nicht mehr.' : tuEs('waermen', null, null, p), waermen: (p) => p.o ? 'Das muss nicht warm werden.' : WAERMEN(), fuehlen: (p) => p.o ? (wert(DINGE[p.o].fuehl) || waehle(['Kalt und ein wenig feucht. Wie alles hier.', 'Du fährst mit den Fingern darüber. Es fühlt sich an, wie es aussieht.'])) : 'Kälte, vor allem.',
-  streicheln: (p) => DINGE[p.o].lebt ? 'Lieber nicht.' : 'Das hat keine Streicheleinheiten nötig.', umarmen: () => 'Das ist keine Umarmung wert.', riechen: (p) => p.o ? (wert(DINGE[p.o].riech) || 'Es riecht nach Salz und Nässe.') : (wert(ORTE[G.s.ort].riech) || (drin() ? 'Holz, Staub, ein wenig Rauch.' : 'Salz, Tang, nasser Stein.')),
+  streicheln: (p) => DINGE[p.o].lebt ? 'Lieber nicht.' : 'Das hat keine Streicheleinheiten nötig.', umarmen: () => 'Das ist keine Umarmung wert.', riechen: (p) => p.o ? (wert(DINGE[p.o].riech) || 'Es riecht nach Salz und Nässe.') : (wert(ORTE[G.s.ort].riech) || (ORTE[G.s.ort].laut === 'hoehle' ? 'Nasser Stein, Salz, kalte Luft.' : drin() ? 'Holz, Staub, ein wenig Rauch.' : 'Salz, Tang, nasser Stein.')),
   horchen: (p) => HORCHEN(p), klopfen: (p) => KLOPFEN(p), rufen: (p) => RUFEN(p), pfeifen: (p) => PFEIFEN(p), laeuten: () => 'Hier ist nichts, was man läuten könnte.',
   antworten: (p) => KLOPFEN(p), ja: () => (sag('Es hat niemand etwas gefragt. Aber gut, dass du dir sicher bist.'), false), nein: () => (sag('Gut. Dann nicht.'), false),
-  warten() { for (let i = 0; i < 4 && !G.s.ende; i++) { const n = G.aus.length; zugEnde(); if (G.aus.length > n) return false; } return waehle(drin() ? ['Du wartest. Das Haus knackt, als hätte es sich hingesetzt.', 'Eine Weile vergeht. Draußen atmet das Meer.', 'Du sitzt still und lässt die Zeit vorbei.'] : ['Du wartest. Der Nebel wartet auch.', 'Die Zeit vergeht, ohne dass man sieht, wohin.', 'Du stehst still. Wellen, eine Pause, Wellen.']); },
+  warten() { for (let i = 0; i < 4 && !G.s.ende; i++) { const n = G.aus.length; zugEnde(); if (G.aus.length > n) return false; } return waehle(ORTE[G.s.ort].laut === 'hoehle' ? ['Du wartest. Irgendwo tropft es.', 'Eine Weile vergeht. Hier unten merkt man es nicht.'] : G.s.ort === 'kajuete' ? ['Du wartest. Das Wasser klopft an die Bordwand.', 'Eine Weile vergeht. Das Boot knarrt auf dem Fels.'] : drin() ? ['Du wartest. Das Haus knackt, als hätte es sich hingesetzt.', 'Eine Weile vergeht. Draußen atmet das Meer.', 'Du sitzt still und lässt die Zeit vorbei.'] : ['Du wartest. Der Nebel wartet auch.', 'Die Zeit vergeht, ohne dass man sieht, wohin.', 'Du stehst still. Wellen, eine Pause, Wellen.']); },
   wartenEbbe: () => WARTEN_EBBE(), wartenMorgen: () => MORGEN_ABWARTEN(), schlafen: () => MORGEN_ABWARTEN(true), bleiben: () => 'Du bleibst, wo du bist. Fürs Erste.',
   setzen: (p) => { if (G.s.setzt) return 'Du sitzt schon.'; G.s.setzt = true; return p.o && DINGE[p.o].sitz ? wert(DINGE[p.o].sitz) : drin() ? 'Du setzt dich. Erst jetzt merkst du, wie müde die Beine sind.' : 'Du setzt dich auf einen Stein. Er ist kalt und hat Zeit.'; },
   aufstehen: () => { if (!G.s.setzt) return 'Du stehst schon. Das ist mehr, als vor ein paar Stunden sicher war.'; G.s.setzt = false; return 'Du stehst auf.'; },
@@ -148,7 +149,7 @@ function leseBuch(id, n) {
 const META = {
   hilfe() {
     sag('Du liest, was geschieht, und schreibst, was du tun willst. Ganze Sätze gehen so gut wie kurze Befehle.');
-    sag('Zum Beispiel: SCHAU · UNTERSUCHE DEN KNOTEN · NIMM DEN STEIN · SCHAU UNTER DAS BETT · ZIEH DEN MANTEL AN · BINDE DAS SEIL AN DEN RING · KLOPFE · RUFE · FRAGE … NACH … · LIES DAS BUCH · WARTE');
+    sag('Zum Beispiel: SCHAU · UNTERSUCHE DEN KNOTEN · NIMM DEN STEIN · SCHAU UNTER DAS BETT · ZIEH DEN MANTEL AN · LEGE DEN STEIN AUF DEN TISCH · KLOPFE · RUFE · FRAGE … NACH … · LIES DAS BUCH · WARTE');
     sag('Wege: N, S, O, W, HOCH, RUNTER, REIN, RAUS. An Orte, die du kennst, kommst du auch mit GEH ZUR HÜTTE. I zeigt, was du bei dir hast. GEDANKEN sammelt, was du weißt.');
     sag('Außerdem: HINWEIS · KARTE · PROTOKOLL · SPEICHERN · LADEN · RÜCKGÄNGIG · EINSTELLUNGEN · NEUSTART');
     sag('Du kannst hier nichts so falsch machen, dass es nicht mehr weitergeht. Dinge haben oft mehr als eine Verwendung, und die meisten Aufgaben mehr als eine Lösung.'); return false;

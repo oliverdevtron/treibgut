@@ -24,12 +24,12 @@ schlagen: schlag zerschlag hau zerbrech zerbrich brech brich knick knick+ab brec
 binden: bind knot verknot befestig bind+an bind+fest mach+fest knuepf knot+an knuepf+an vertaeu vertaeu+an schling wickel wickl umwickel umwickl wickel+ein wickel+auf wickel+herum bind+zusammen sicher verschnuer
 loesen: loes bind+los mach+los mach+ab bind+auf loes+ab knot+auf entknot entwirr entfern mach+weg wickel+ab klopf+ab kratz+ab kratz trenn+los befrei hak+aus haeng+ab
 ziehen: zieh zerr schlepp schleif zieh+hoch zieh+weg zieh+runter zieh+hinunter zieh+hinter zerr+weg ruck ruettel ruettl schuettel schuettl
-druecken: drueck schieb press schieb+weg schieb+an schieb+hin drueck+runter drueck+weg stoss+um stoss+weg stoss+ab schieb+runter schieb+hinunter schieb+beiseite rueck roll roll+weg verschieb kipp kipp+um wasser+n
+druecken: bewege beweg drueck schieb press schieb+weg schieb+an schieb+hin drueck+runter drueck+weg stoss+um stoss+weg stoss+ab schieb+runter schieb+hinunter schieb+beiseite rueck roll roll+weg verschieb kipp kipp+um wasser+n
 drehen: dreh kurbel kurbl dreh+um wend dreh+auf schwenk
 klettern: kletter klettr steig kraxel erklimm besteig klimm kletter+hoch klettr+hoch steig+hoch kletter+rauf steig+rauf steig+runter kletter+runter steig+hinauf steig+hinunter steig+hinab kletter+hinauf kletter+hinunter kletter+hinab steig+ab seil+ab steig+auf steig+ueber kletter+ueber
 einsteigen: steig+ein steig+zu komm+mit fahr+mit geh+mit board
 aussteigen: steig+aus steig+raus
-gehen: geh lauf renn wander marschier begib spazier kriech krabbel robb tapp schleich kehr kehr+um kehr+zurueck geh+zurueck lauf+zurueck geh+rein geh+hinein geh+raus geh+hinaus geh+hoch geh+rauf geh+runter geh+hinauf geh+hinunter geh+weiter lauf+weiter geh+hin geh+los folg komm komm+rein komm+raus reis bewege beweg zwaeng quetsch zwaeng+durch quetsch+durch wat wat+durch durchquer durchwat ueberquer balancier balancier+ueber geh+ueber geh+durch fluecht
+gehen: geh lauf renn wander marschier begib spazier kriech krabbel robb tapp schleich kehr kehr+um kehr+zurueck geh+zurueck lauf+zurueck geh+rein geh+hinein geh+raus geh+hinaus geh+hoch geh+rauf geh+runter geh+hinauf geh+hinunter geh+weiter lauf+weiter geh+hin geh+los folg komm komm+rein komm+raus reis zwaeng quetsch zwaeng+durch quetsch+durch wat wat+durch durchquer durchwat ueberquer balancier balancier+ueber geh+ueber geh+durch fluecht
 betreten: betret betritt
 verlassen: verlass
 lesen: lies les vorles lies+vor les+vor entziffer blaetter blaettr blaetter+um studier+text lies+durch les+durch schmoeker lies+nach blaetter+durch

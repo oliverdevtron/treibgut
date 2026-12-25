@@ -180,7 +180,7 @@ function handle(p) {   // p aus lies(); liefert true, wenn Zeit vergeht
   if (['ablegen', 'legen'].includes(p.a) && p.o[0] === 'dingi' && (!p.q || p.q === 'meer')) p.a = 'druecken';
   if (p.a === 'gehen' && p.dir && p.o.length) { if (ausgang(p.dir)) p.o = []; else p.a = 'betreten'; }
   if (p.a === 'gehen' && !p.dir && p.o.length) p.a = 'betreten';
-  if (p.a === 'klettern' && p.dir && !p.o.length) p.a = 'gehen';
+  if (['klettern', 'druecken'].includes(p.a) && p.dir && !p.o.length) p.a = 'gehen';
   if (p.a === 'horchen' && prep === 'an') p.o = p.o || [];
   if (p.a === 'machen') p.a = p.o.length ? 'benutzen' : 'machen';
   p.prep = prep || null;
@@ -208,7 +208,7 @@ const EINZIG = {
 
 const unverstanden = (w) => { const z = zeigeWort(w); return waehle([
   `„${gross(z)}“ habe ich nicht verstanden. Sätze wie „nimm den Stein“, „schau unter das Bett“ oder „geh nach Norden“ gehen immer.`,
-  `Das war mir zu verschlungen. Versuch es kürzer: ein Verb, ein Ding, vielleicht ein zweites. Etwa „binde das Seil an den Ring“.`,
+  `Das war mir zu verschlungen. Versuch es kürzer: ein Verb, ein Ding, vielleicht ein zweites. Etwa „lege den Stein auf den Tisch“.`,
   `„${gross(z)}“ kenne ich nicht. Vielleicht geht es mit einem anderen Wort?`,
   `Ich bin nicht sicher, was du vorhast. SCHAU zeigt dir die Umgebung, GEDANKEN sammelt, was du weißt.`]); };
 

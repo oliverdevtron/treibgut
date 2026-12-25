@@ -127,7 +127,7 @@ In der Ecke liegt ein Stück Segeltuch, zusammengefaltet und trocken.
 Neben den Böcken steht ein Topf mit Teer.
 
 > nimm das Segeltuch
-Du steckst das Segeltuch ein.
+Du hebst das Segeltuch auf.
 
 > n
 
@@ -156,7 +156,7 @@ Du reißt das Tuch der Länge nach in zwei Bahnen. Du wickelst das Tuch fest um 
 Du reibst den Talg tief in das Tuch, bis alles glänzt und nach Schaf riecht.
 
 > zünde die Fackel an
-Du zündest die Fackel an der Glut im Ofen an. Es rußt, es stinkt, und es wird hell. Zum ersten Mal in dieser Nacht hast du einen Schatten.
+Du zündest die Fackel an der Glut im Ofen an. Es rußt, es stinkt, und es wird hell. Auf einmal hast du einen Schatten.
 
 > n
 
@@ -252,7 +252,7 @@ Vor dir auf dem Grat geht die Möwe, zu Fuß, in der Mitte des Weges, als hätte
 > n
 
 == Am Kap ==
-Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+Die Nordspitze. Hier hört die Insel auf, ohne Übergang. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
 Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.
 
 > o
@@ -286,11 +286,11 @@ Ein trockener Raum im Fels, hoch genug zum Stehen. Hier hat jemand aufgeräumt: 
 Im Norden steigen Eisen in einen Schacht. Im Süden liegt Wasser.
 An einem Haken hängt ein aufgeschossenes Seil.
 An der Wand lehnt eine Eisenstange.
-Daneben stehen zwei Riemen aus Eschenholz.
+In der Ecke stehen zwei Riemen aus Eschenholz.
 Auf dem untersten Brett steht ein Kanister mit Petroleum.
 
 > nimm die Riemen
-Du klemmst dir die Riemen unter den Arm. In der Enge wird das eine Freude.
+Du klemmst dir die Riemen unter den Arm. Handlich ist anders.
 
 > n
 
@@ -413,7 +413,7 @@ Etwas Großes, Schräges taucht auf. Du bindest das Dingi an die Klampe und zieh
 == An Deck der „Lumme“ ==
 Das Deck steht so schräg, dass du dich an allem festhältst, was angeschraubt ist. Ein kleines, breites Arbeitsboot. LUMME steht am Steuerhaus, darunter die Nummer. Am kurzen Mast baumelt ein Block mit eiserner Rolle. Eine Leine ist an der Klampe belegt und endet nach zwei Metern, ausgefranst. Unter deinen Füßen klopft es, dreimal, ganz nah.
 Ein Niedergang führt hinunter in die Kajüte. Das Dingi liegt längsseits. (RUDERE ZUM ANLEGER)
-Dreimal Holz auf Holz. Du könntest schwören, dass es ungeduldig klingt.
+Unter deinen Füßen klopft es wieder. Dreimal.
 
 > geh hinunter
 
@@ -428,7 +428,7 @@ Sie lässt den Hammer sinken.
 „Nein“, sagst du.
 Sie nickt langsam. „Du hast dir den Kopf gestoßen“, sagt sie. „Ich hab es gehört, bis hierher.“ Dann hält sie dir die Hand hin, förmlich, über den Balken hinweg. „Ragna. Angenehm. Zum zweiten Mal.“
 Du nimmst die Hand. Sie ist kälter als deine.
-„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“
+„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann geht die Lumme unter. Bis dahin wäre ich gern woanders.“
 
 > stemm den Balken mit dem Riemen hoch
 Du schiebst einen Riemen unter den Balken und stemmst die Schulter darunter. Er biegt sich, er knackt, er hält. Ragna zieht das Bein heraus. Danach betrachtet ihr beide den Riemen mit Hochachtung.
@@ -507,12 +507,12 @@ Der Grat. Im Norden das Kap, im Süden der Baum.
 Das Kap mit der Nebelglocke. Im Osten das Feuerhaus, im Süden der Grat.
 
 > läute die Glocke mit dem Riemen
-Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.
-
-> 3
 Du schiebst einen Riemen über das Geländer, so weit deine Arme reichen, und stößt gegen den Klöppel. Drei Schläge. Du zählst bis zehn. Noch drei. Der Ton geht hinaus, tief und langsam, und du stellst dir vor, wie er über das Wasser läuft.
 Lange nichts. Dann, von weit drüben, so leise, dass du es dir auch einbilden könntest, ein Ton. Dreimal. Pause. Dreimal.
 Jemand hat dich gehört. Im Nebel fährt heute Nacht keiner mehr hinaus. Aber sobald es hell wird, kommen sie.
+
+> 3
+Was möchtest du tun?
 
 > s
 
@@ -556,13 +556,13 @@ Dann legt sie es hin. Eine kleine, blanke Bootsmannspfeife. Sie schiebt sie mit 
 „Ich sage nicht, dass sie es mit Absicht macht“, sagt Ragna sehr leise.
 
 > warte
-Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
+Der Motor wird leiser. Die Möwe tippt mit dem Schnabel gegen die Pfeife.
 
 > warte
-Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
+Der Motor wird leiser. Die Möwe tippt mit dem Schnabel gegen die Pfeife.
 
 > nimm die Pfeife
-Du nimmst die Pfeife an dich.
+Du steckst die Pfeife ein.
 
 > pfeife
 Du setzt die Pfeife an die Lippen. Der Ton ist hoch und dünn und geht durch den Nebel wie eine Nadel durch Stoff. Noch einmal. Noch einmal.
@@ -574,7 +574,7 @@ Enno hilft ihr über die Bordwand, setzt sie auf eine Kiste und legt ihr seine J
 
 > ich bleibe hier
 „Ich bleibe“, sagst du.
-Enno öffnet den Mund. Ragna sagt: „Enno“, und er schließt ihn wieder. „In den Tangfelsen müsste eine Kiste liegen“, sagt sie zu dir. „Falls sie noch schwimmt. Da ist alles drin.“ Du fragst nicht, seit wann sie das weiß.
+Enno öffnet den Mund. Ragna sagt: „Enno“, und er schließt ihn wieder. „In den Tangfelsen müsste eine Kiste liegen“, sagt sie zu dir. „Falls sie noch da ist. Da ist alles drin.“ Du fragst nicht, seit wann sie das weiß.
 Sie zeigt auf dein Handgelenk. „Den lässt du dran“, sagt sie. Du lässt ihn dran. Dann wird der Kutter grau und dann ein Geräusch und dann nichts.
 Du räumst auf. Du füllst die Lampe. Am ersten Abend antwortet drüben jemand, der es nicht kann, dreimal zu und einmal auf, das wird Enno sein. Am zweiten Abend regnet es.
 Am dritten Abend ist die Luft klar bis zum Rand. Um acht stellst du die Lampe ins Fenster, genau auf den hellen Kreis, und wartest. Den Grund hast du ihr nicht gesagt. Vielleicht muss man ihn auch nicht sagen, vielleicht sieht man ihn von drüben.

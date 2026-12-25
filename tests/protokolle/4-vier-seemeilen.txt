@@ -101,7 +101,7 @@ Auf einer Kiste steht eine alte Sturmlaterne.
 Du nimmst die Sturmlaterne an dich.
 
 > steck die Kerze in die Laterne
-Du drückst den Kerzenstummel auf den Dorn. Er sitzt. Jetzt fehlt nur noch eine Flamme. Die ist ja da. Du zündest die Kerze mit einem Streichholz an und lässt das Glas herunter. Ein kleines, gelbes, verlässliches Licht.
+Du drückst den Kerzenstummel auf den Dorn. Er sitzt. Du zündest die Kerze mit einem Streichholz an und lässt das Glas herunter. Ein kleines, gelbes, verlässliches Licht.
 
 > runter
 
@@ -200,7 +200,7 @@ Vor dir auf dem Grat geht die Möwe, zu Fuß, in der Mitte des Weges, als hätte
 > n
 
 == Am Kap ==
-Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+Die Nordspitze. Hier hört die Insel auf, ohne Übergang. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
 Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.
 
 > o
@@ -234,11 +234,11 @@ Ein trockener Raum im Fels, hoch genug zum Stehen. Hier hat jemand aufgeräumt: 
 Im Norden steigen Eisen in einen Schacht. Im Süden liegt Wasser.
 An einem Haken hängt ein aufgeschossenes Seil.
 An der Wand lehnt eine Eisenstange.
-Daneben stehen zwei Riemen aus Eschenholz.
+In der Ecke stehen zwei Riemen aus Eschenholz.
 Auf dem untersten Brett steht ein Kanister mit Petroleum.
 
 > nimm die Riemen
-Du klemmst dir die Riemen unter den Arm. In der Enge wird das eine Freude.
+Du klemmst dir die Riemen unter den Arm. Handlich ist anders.
 
 > n
 
@@ -418,7 +418,7 @@ Etwas Großes, Schräges taucht auf. Du bindest das Dingi an die Klampe und zieh
 == An Deck der „Lumme“ ==
 Das Deck steht so schräg, dass du dich an allem festhältst, was angeschraubt ist. Ein kleines, breites Arbeitsboot. LUMME steht am Steuerhaus, darunter die Nummer. Am kurzen Mast baumelt ein Block mit eiserner Rolle. Eine Leine ist an der Klampe belegt und endet nach zwei Metern, ausgefranst. Unter deinen Füßen klopft es, dreimal, ganz nah.
 Ein Niedergang führt hinunter in die Kajüte. Das Dingi liegt längsseits. (RUDERE ZUM ANLEGER)
-Wieder das Klopfen. Es ist nicht weit weg.
+Unter deinen Füßen klopft es wieder. Dreimal.
 
 > geh hinunter
 
@@ -433,7 +433,7 @@ Sie lässt den Hammer sinken.
 „Nein“, sagst du.
 Sie nickt langsam. „Du hast dir den Kopf gestoßen“, sagt sie. „Ich hab es gehört, bis hierher.“ Dann hält sie dir die Hand hin, förmlich, über den Balken hinweg. „Ragna. Angenehm. Zum zweiten Mal.“
 Du nimmst die Hand. Sie ist kälter als deine.
-„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“
+„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann geht die Lumme unter. Bis dahin wäre ich gern woanders.“
 
 > stemm den Balken mit dem Riemen hoch
 Du schiebst einen Riemen unter den Balken und stemmst die Schulter darunter. Er biegt sich, er knackt, er hält. Ragna zieht das Bein heraus. Danach betrachtet ihr beide den Riemen mit Hochachtung.
@@ -494,7 +494,7 @@ Sie liest langsam. Einmal hält sie das Blatt näher ans Feuer. Als sie fertig i
 „Vögel“, sagt sie schließlich. „Du hast gesagt: Vögel.“ Sie faltet das Blatt und steckt es ein, dorthin, wo es trocken bleibt.
 
 > frage Ragna nach dem Winter
-„Du hast die Kiste gefunden“, sagt sie und sieht in die Glut. „Die war für den Fall, dass du mir einen besseren Grund sagst als die Vögel.“ „Und wenn ich keinen gesagt hätte?“ „Dann hätte ich sie dir auch dagelassen. Aber ich hätte geschimpft.“
+„Du hast die Kiste gefunden“, sagt sie und sieht an dir vorbei. „Die war für den Fall, dass du mir einen besseren Grund sagst als die Vögel.“ „Und wenn ich keinen gesagt hätte?“ „Dann hätte ich sie dir auch dagelassen. Aber ich hätte geschimpft.“
 
 > löse den Knoten
 Du drehst Ragna das Handgelenk hin. Sie braucht drei Sekunden. „Bitte“, sagt sie und wickelt die Leine auf, bis sie in eine Hand passt. Die Haut darunter ist heller.

@@ -16,7 +16,7 @@ const ahnung = (was) => { F().ahnung[was] = 1; };
 const ahnungen = () => Object.keys(F().ahnung).filter((x) => ['narbe', 'spuren', 'mantel', 'kleider', 'schluessel', 'foto', 'brief', 'uebergabe', 'stiefel'].includes(x)).length;
 
 function ZEIT() {
-  const m = F().morgen ? 7 * 60 + 25 : F().tide === 'steigend' ? 5 * 60 + 20 + Math.min(80, G.s.zug - (F().tideSeit || G.s.zug)) : Math.min(26 * 60 + 25, 22 * 60 + 10 + Math.floor(G.s.zug * 1.5));
+  const m = F().morgen ? 7 * 60 + 25 : F().tide === 'steigend' ? 5 * 60 + 20 + Math.min(80, G.s.zug - (F().tideSeit || G.s.zug)) : F().tide === 'niedrig' ? 25 * 60 + 40 + Math.min(80, Math.max(0, G.s.zug - 60)) : 22 * 60 + 10 + Math.floor(G.s.zug * 3.4);
   const h = Math.floor(m / 60) % 24, v = Math.floor((m % 60) / 5) * 5, H = ['zwölf', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf'], a = H[h % 12], b = H[(h + 1) % 12];
   const t = { 0: `kurz nach ${a}`, 5: `fünf nach ${a}`, 10: `zehn nach ${a}`, 15: `Viertel nach ${a}`, 20: `zwanzig nach ${a}`, 25: `fünf vor halb ${b}`, 30: `halb ${b}`, 35: `fünf nach halb ${b}`, 40: `zwanzig vor ${b}`, 45: `Viertel vor ${b}`, 50: `zehn vor ${b}`, 55: `fünf vor ${b}` }[v];
   return G.s.ort === 'stube' ? `Es ist ${t}.` : `Eine Uhr hast du nicht. Dem Gefühl nach ist es ungefähr ${t}.`;
@@ -54,7 +54,7 @@ takt((s) => {
   if (f.klopf && s.zug - f.klopf < (NAH[s.ort] > 1 ? 7 : 16)) return;
   f.klopfN = (f.klopfN || 0) + 1; f.klopf = s.zug; ton('klopf');
   if (f.klopfN === 1) return sag('Da ist etwas. Unter dem Geräusch der Wellen klopft es. Holz auf Holz, dreimal. Dann nichts mehr. Als du genauer hinhörst, ist da nur noch das Meer.');
-  sag(NAH[s.ort] > 1 ? waehle(['Es klopft. Dreimal, ganz deutlich, draußen im Süden.', 'Wieder das Klopfen. Es ist nicht weit weg.', 'Dreimal Holz auf Holz. Du könntest schwören, dass es ungeduldig klingt.']) : f.klopfN === 2 ? 'Wieder dieses Klopfen, weit unten, im Südwesten. Dreimal. Treibholz klopft nicht dreimal.' : waehle(['Weit unten klopft es. Dreimal, wie vorhin.', 'Im Nebel klopft es. Eine Pause. Dann noch einmal, schwächer.', 'Holz auf Holz, dreimal, fern. Es kommt von Südwesten, vom Wasser her.']));
+  sag(s.ort === 'deck' ? 'Unter deinen Füßen klopft es wieder. Dreimal.' : s.ort === 'riff' ? 'Es klopft. Dreimal, ganz deutlich, drüben im Boot.' : NAH[s.ort] > 1 ? waehle(['Es klopft. Dreimal, ganz deutlich, draußen im Süden.', 'Wieder das Klopfen. Es ist nicht weit weg.', 'Dreimal Holz auf Holz. Du könntest schwören, dass es ungeduldig klingt.']) : f.klopfN === 2 ? 'Wieder dieses Klopfen, weit unten, im Südwesten. Dreimal. Treibholz klopft nicht dreimal.' : waehle(['Weit unten klopft es. Dreimal, wie vorhin.', 'Im Nebel klopft es. Eine Pause. Dann noch einmal, schwächer.', 'Holz auf Holz, dreimal, fern. Es kommt von Südwesten, vom Wasser her.']));
 });
 function KLOPFEN(p) {
   const o = G.s.ort, f = F(); if (p && p.o && p.o.length === undefined && p.a === 'klopfen' && DINGE[p.o] && !['boden', 'wrack', 'latte', 'kiesel', 'feuerstein', 'treibholz', 'felsnase', 'kies', 'axt', 'stange'].includes(p.o)) return f.ragna < 2 && NAH[o] >= 2 ? undefined ?? KL() : `Du klopfst an ${den(p.o)}. Niemand ruft „Herein“.`;
@@ -62,20 +62,21 @@ function KLOPFEN(p) {
 }
 function KL() {
   const o = G.s.ort, f = F();
-  if (f.ragna >= 2) return da('ragna') ? '„Ich höre dich“, sagt Ragna. „Ich höre dich ja.“' : 'Du klopfst. Diesmal antwortet niemand. Das ist gut so.';
-  if (!NAH[o]) return drin() ? 'Du klopfst gegen die Wand. Das Haus klopft nicht zurück.' : 'Du schlägst zwei Steine aneinander. Hier trägt der Schall nicht weit.';
+  if (f.ragna >= 2) return da('ragna') ? '„Ich höre dich“, sagt Ragna. „Ich höre dich ja.“' : f.ragna < 5 ? 'Niemand antwortet. Sie spart ihre Kraft. Sie weiß ja, dass du kommst.' : 'Du klopfst. Diesmal antwortet niemand. Das ist gut so.';
+  if (!NAH[o]) return ORTE[o].laut === 'hoehle' ? 'Du klopfst gegen die Wand. Der Fels klopft nicht zurück.' : drin() ? 'Du klopfst gegen die Wand. Das Haus klopft nicht zurück.' : 'Du schlägst zwei Steine aneinander. Hier trägt der Schall nicht weit.';
   ton('antwort'); f.klopf = G.s.zug;
+  if (o === 'deck') { f.ragna = 1; return 'Du klopfst dreimal auf das Deck. Es klopft dreimal zurück, so nah, dass du es in den Sohlen spürst.'; }
   if (f.ragna < 1) { f.ragna = 1; return `Du nimmst einen Stein und schlägst dreimal gegen den Fels, eigentlich nur, um dir zu beweisen, dass es Unsinn ist.
 
   Stille. Die Wellen kommen, die Wellen gehen.
 
   Dann klopft es dreimal zurück. Und gleich noch einmal, viel schneller. Da draußen ist jemand.`; }
-  return waehle(['Du klopfst dreimal. Es klopft dreimal zurück, sofort. Wer immer das ist, hat gewartet.', 'Dreimal. Die Antwort kommt aus Südwesten, vom Riff her.']);
+  return waehle(['Du klopfst dreimal. Es klopft dreimal zurück, sofort. Wer immer das ist, hat gewartet.', o === 'riff' ? 'Dreimal. Die Antwort kommt von drüben, aus dem Boot.' : 'Dreimal. Die Antwort kommt aus Südwesten, vom Riff her.']);
 }
 function HORCHEN(p) {
   if (p && p.o && DINGE[p.o].tu && DINGE[p.o].tu.horchen && p.a !== 'horchen') return DINGE[p.o].tu.horchen;
   const o = G.s.ort, f = F();
-  if (p && p.o === 'tuer') return 'Du legst das Ohr an die Tür. Drinnen tickt eine Uhr.';
+  if (p && p.o === 'tuer') return o === 'stube' ? 'Du legst das Ohr an die Tür. Draußen geht der Wind ums Haus.' : 'Du legst das Ohr an die Tür. Drinnen tickt eine Uhr.';
   if (f.ragna < 2 && NAH[o]) { ton('klopf'); f.klopf = G.s.zug; f.klopfN = (f.klopfN || 0) + 1; return NAH[o] > 1 ? 'Du hältst den Atem an. Draußen, ganz nah, klopft es dreimal. Dazwischen etwas wie eine Stimme, die für dieses Wetter nicht gemacht ist.' : 'Du hältst den Atem an. Wellen, Wind. Und dann, sehr leise, von Südwesten: Klopfen. Dreimal. Pause. Dreimal.'; }
   return { hoehle: 'Tropfen. Jeder hat ein Echo, und jedes Echo klingt, als käme es von jemand anderem.', haus: o === 'stube' ? 'Die Uhr. Der Ofen. Das Gebälk, das sich streckt.' : 'Holz, das arbeitet. Weiter weg das Meer.', wind: 'Wind in der Heide. Darunter, überall, das Meer.', wasser: 'Wellen. Sie kommen von weit her und sind müde.' }[ORTE[o].laut];
 }
@@ -84,8 +85,8 @@ function RUFEN() {
   if (f.morgen && !f.bootDa && (o === 'anleger' || o === 'see')) { f.finale = Math.max(f.finale || 0, 2); return 'Du rufst, bis dir die Stimme wegbleibt. Der Nebel schluckt jedes Wort, als hätte er seit Tagen nichts bekommen. So geht es nicht. Es müsste etwas Hohes sein, etwas, das schneidet.'; }
   if (f.bootDa) return '„Ich steh hier“, sagt Enno. „Du brauchst nicht zu schreien.“';
   if (da('ragna')) return '„Leiser“, sagt Ragna. „Ich sitze neben dir.“';
-  if (f.ragna < 2 && NAH[o]) { ton('antwort'); f.klopf = G.s.zug; f.ragna = Math.max(f.ragna, 1); return NAH[o] > 1 ? '„Hallo?“, rufst du. Das Klopfen bricht ab. Dann kommt es wieder, so schnell, dass es fast ein Wirbel ist. Von dort, vom Riff.' : '„Hallo?“, rufst du. Das Wort kommt nicht weit. Aber aus Südwesten, vom Wasser, antwortet ein Klopfen. Dreimal.'; }
-  return waehle(drin() ? ['„Hallo?“ Das Haus hört zu und sagt nichts.', 'Deine Stimme klingt heiser. Es ist das erste Mal, dass du sie hörst. Du hättest sie dir anders vorgestellt.'] : ['„Hallo?“ Der Nebel nimmt das Wort und gibt es nicht zurück.', 'Du rufst. Irgendwo antwortet ein Stein, der hinunterfällt. Sonst nichts.']);
+  if (f.ragna < 2 && NAH[o]) { ton('antwort'); f.klopf = G.s.zug; f.ragna = Math.max(f.ragna, 1); return NAH[o] > 1 ? '„Hallo?“, rufst du. Das Klopfen bricht ab. Dann kommt es wieder, so schnell, dass es fast ein Wirbel ist. ' + ({ deck: 'Es kommt von unten.', riff: 'Es kommt aus dem Boot.' }[o] || 'Von dort, vom Riff.') : '„Hallo?“, rufst du. Das Wort kommt nicht weit. Aber aus Südwesten, vom Wasser, antwortet ein Klopfen. Dreimal.'; }
+  return waehle(ORTE[o].laut === 'hoehle' ? ['„Hallo?“ Der Fels gibt das Wort dreimal zurück.', 'Du rufst. Es antwortet jemand mit deiner Stimme.'] : drin() ? ['„Hallo?“ Das Haus hört zu und sagt nichts.', f.ragna < 2 ? 'Deine Stimme klingt heiser. Du hättest sie dir anders vorgestellt.' : 'Du rufst. Irgendwo knackt ein Balken.'] : ['„Hallo?“ Der Nebel nimmt das Wort und gibt es nicht zurück.', 'Du rufst. Irgendwo antwortet ein Stein, der hinunterfällt. Sonst nichts.']);
 }
 const WINKEN = () => F().bootDa ? 'Enno winkt zurück. Er hält das für Höflichkeit.' : 'Du winkst in den Nebel. Man kann es nicht sehen. Es hilft trotzdem ein wenig.';
 
@@ -119,12 +120,12 @@ function PFEIFEN(p) {
   if (!hab('pfeife')) lege('pfeife', 'inv');
   if (G.s.ort === 'see') return ENDE('rudern');
   if (f.morgen && !f.bootDa && G.s.ort === 'anleger') { f.bootDa = true; lege('pfeife', 'inv'); ton('pfiff'); return BOOT_KOMMT(); }
-  ton('pfiff'); return 'Ein hoher, dünner Ton. Er geht durch den Nebel wie eine Nadel durch Stoff. Die Möwe legt den Kopf schief.';
+  ton('pfiff'); return 'Ein hoher, dünner Ton. Der Nebel macht ihm Platz. Die Möwe legt den Kopf schief.';
 }
 regel('benutzen', 'pfeife', undefined, () => PFEIFEN({}));
 
 // ── Schreiben und Erkennen ──
-regel('schreiben', '*', undefined, (p) => p.o === 'bleistift' ? SCHREIBEN() : ['wachbuch', 'uebergabe', 'zettel', 'boden'].includes(p.o) ? undefined : 'Darauf schreibt es sich nicht gut. Im Wachbuch wäre noch Platz.');
+regel('schreiben', '*', undefined, (p) => !p.o ? undefined : p.o === 'bleistift' ? SCHREIBEN() : ['wachbuch', 'uebergabe', 'zettel', 'boden'].includes(p.o) ? undefined : 'Darauf schreibt es sich nicht gut. Im Wachbuch wäre noch Platz.');
 regel('schreiben', null, undefined, () => da('wachbuch') ? SCHREIBEN() : hab('bleistift') ? 'Ein Stift ist da. Das Wachbuch wäre der richtige Ort.' : undefined); REGELN.schreiben[1].immer = true;
 komb('wachbuch', 'torf', () => 'Du könntest mit einem Stück Kohle schreiben. Es würde ein einziges Geschmier.');
 function SCHREIBEN() {
@@ -157,7 +158,7 @@ function VERGLEICH(a, b) {
 const p2 = () => 'Du siehst vom einen zum anderen. Eine Ähnlichkeit fällt dir nicht auf.';
 
 // ── Zeichen geben ──
-function wieOft(p, weiter) { const n = LETZTE_ZAHL.n; if (n) return n; if (F().zeichen) return 3; G.frage = { typ: 'zahl', weiter }; sag('Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.'); return 0; }
+function wieOft(p, weiter, feuer) { const n = LETZTE_ZAHL.n; if (n) return n; if (F().zeichen) return 3; G.frage = { typ: 'zahl', weiter }; sag(feuer ? 'Wie oft? Irgendwo auf der Insel müsste stehen, welche Zeichen hier gelten.' : 'Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.'); return 0; }
 const LAEUTEN = (mit) => {
   if (G.s.ort !== 'kap') return 'Hier ist nichts zum Läuten.'; if (!F().glockenseil && mit !== 'riemen' && !hab('riemen')) return 'Du kommst nicht an die Glocke heran. Sie hängt am Ende des Gestells, über dem Abgrund.';
   const ich = F().glockenseil ? 'Du ziehst am Seil.' : 'Du schiebst einen Riemen über das Geländer, so weit deine Arme reichen, und stößt gegen den Klöppel.';
@@ -165,7 +166,7 @@ const LAEUTEN = (mit) => {
 };
 regel('laeuten', null, undefined, () => G.s.ort === 'kap' ? LAEUTEN() : undefined);
 const STEINWURF = () => { if (G.s.ort !== 'kap') return 'Von hier triffst du nichts.'; const n = LETZTE_ZAHL.n || (F().zeichen ? 3 : 1); if (n >= 3) return ZEICHEN(3, 'glocke', 'Du suchst dir einen Haufen handlicher Brocken zusammen. Die ersten zwei gehen daneben, dann hast du den Bogen heraus.'); F().wuerfe = (F().wuerfe || 0) + 1; if (F().wuerfe < 3) { ton('glocke1'); return 'Du wirfst. Der Stein trifft, und die Glocke sagt etwas Tiefes, das lange nachklingt. Ein einzelner Schlag. (Mehrmals ginge auch: WIRF DREIMAL EINEN STEIN AUF DIE GLOCKE.)'; } return ZEICHEN(3, 'glocke', 'Du wirfst noch einmal, und jetzt hast du den Bogen heraus.'); };
-const BLECHZEICHEN = () => { if (!F().signalFeuer) return 'Ohne Licht gibt es nichts abzudecken.'; const n = wieOft({}, (k) => ZEICHEN(k, 'feuer', '')); return n ? ZEICHEN(n, 'feuer', '') : false; };
+const BLECHZEICHEN = () => { if (!F().signalFeuer) return 'Ohne Licht gibt es nichts abzudecken.'; const n = wieOft({}, (k) => ZEICHEN(k, 'feuer', ''), true); return n ? ZEICHEN(n, 'feuer', '') : false; };
 regel('zeigen machen benutzen', null, undefined, () => G.s.ort === 'laterne' && F().signalFeuer ? BLECHZEICHEN() : undefined);
 function ZEICHEN(n, art, ich) {
   ton(art === 'glocke' ? 'glocke' + Math.min(n, 3) : 'nichts');
@@ -176,7 +177,7 @@ function ZEICHEN(n, art, ich) {
 
   Lange nichts. Dann, von weit drüben, so leise, dass du es dir auch einbilden könntest, ein Ton. Dreimal. Pause. Dreimal.
 
-  Jemand hat dich gehört. Im Nebel fährt heute Nacht keiner mehr hinaus. Aber sobald es hell wird, kommen sie.${F().ragna < 2 ? ' Bis dahin hast du die Nacht. Und irgendwo im Südwesten klopft es noch immer.' : ''}`;
+  Jemand hat dich ${art === 'feuer' ? 'gesehen' : 'gehört'}. Im Nebel fährt heute Nacht keiner mehr hinaus. Aber sobald es hell wird, kommen sie.${F().ragna < 2 ? ' Bis dahin hast du die Nacht. Und irgendwo im Südwesten klopft es noch immer.' : ''}`;
 }
 
 // ── Rudern ──
@@ -199,14 +200,14 @@ function RUDERN() {
 }
 
 // ── Ragna ──
-S('*', 'ragna', 'Ragna', 'f', 'ragna frau r skipperin freundin schifferin kapitaenin', () => F().bootDa || F().morgen ? G.s.ort === 'see' ? 'Sie sitzt im Heck, das Bein auf der Ruderbank, und sieht an dir vorbei nach vorn. Von euch beiden ist sie die mit der Aussicht.' : 'Sie steht auf einem Bein, einen Arm um deine Schulter, und tut so, als sei das ihre übliche Haltung.' : F().ragna >= 6 ? 'Sie sitzt am Ofen, die Hände um eine Tasse, obwohl die Tasse leer ist. Um die Augen hat sie Falten, wie man sie vom Lachen und vom Gegenlicht bekommt. Sie sieht oft zum Fenster.' : F().ragna >= 5 ? 'Sie beißt die Zähne zusammen und lächelt gleichzeitig. Das muss man können.' : 'Um die fünfzig vielleicht, graues Haar unter einer Mütze, Ölzeug. Ihr Gesicht ist weiß vor Kälte, aber ihre Augen sind sehr wach. Du suchst in dem Gesicht nach etwas, das du kennst. Es ist, als stünde dir ein Wort auf der Zunge.',
+S('*', 'ragna', 'Ragna', 'f', 'ragna frau r skipperin freundin schifferin kapitaenin', () => F().bootDa || F().morgen ? G.s.ort === 'see' ? 'Sie sitzt im Heck, das Bein auf der Ruderbank, und sieht an dir vorbei nach vorn. Von euch beiden ist sie die mit der Aussicht.' : F().bootDa ? 'Sie sitzt auf einer Kiste, Ennos Jacke um die Schultern, und sieht auf ihre Hände.' : 'Sie steht auf einem Bein, einen Arm um deine Schulter, und tut so, als sei das ihre übliche Haltung.' : F().ragna >= 6 ? 'Sie sitzt am Ofen, die Hände um eine Tasse, obwohl die Tasse leer ist. Um die Augen hat sie Falten, wie man sie vom Lachen und vom Gegenlicht bekommt. Sie sieht oft zum Fenster.' : F().ragna >= 5 ? 'Sie beißt die Zähne zusammen und lächelt gleichzeitig. Das muss man können.' : 'Um die fünfzig vielleicht, graues Haar unter einer Mütze, Ölzeug. Ihr Gesicht ist weiß vor Kälte, aber ihre Augen sind sehr wach. Du suchst in dem Gesicht nach etwas, das du kennst. Es ist, als stünde dir ein Wort auf der Zunge.',
   { eigen: true, lebt: true, wenn: () => { const r = F().ragna, o = G.s.ort; return r >= 6 ? (F().morgen || o === 'see' ? ['anleger', 'see'].includes(o) : o === 'stube') : r >= 5 ? true : r >= 2 && o === 'kajuete'; }, tu: { streicheln: () => DINGE.ragna.tu.umarmen(), nehmen: () => tuEs('stuetzen', 'ragna', null, {}), fuehlen: 'Ihre Hand ist eiskalt. Sie drückt deine einmal und lässt sie dann nicht gleich los.', umarmen: () => F().ragna >= 6 ? 'Du beugst dich zu ihr hinunter. Es wird eine schiefe Umarmung, mit einem Ellbogen zu viel. „Na“, sagt sie nach einer Weile in deine Schulter. „Na.“' : 'Du legst den Arm um sie. Sie ist so kalt, dass du erschrickst. „Später“, sagt sie. „Erst das Bein.“',
     verbinden: () => tuEs('verbinden', 'bein', null, {}), fuettern: () => hab('zwieback') ? 'Sie isst einen Zwieback und verzieht das Gesicht. „Den habe ich ausgesucht“, sagt sie. „Meine Schuld.“' : 'Du hast nichts Essbares bei dir.', waermen: () => F().ragna >= 6 ? 'Sie sitzt schon so nah am Ofen, wie man kann.' : 'Du reibst ihr die Hände. „Besser“, sagt sie. Es stimmt nicht.', kuessen: 'Du küsst sie auf die Stirn. Sie schmeckt nach Salz.',
-    stuetzen: () => ({ 2: 'Du fasst sie unter den Armen und ziehst. Sie schreit nicht, aber sie wird so still, dass du sofort aufhörst. Erst muss der Balken weg.', 3: '„So nicht“, sagt sie und sieht auf das Bein. „Erst muss da etwas herum. Sonst fange ich unterwegs an zu schreien, und das willst du nicht hören.“', 4: () => RAGNA_LOS(), 5: '„Geh du nur“, sagt sie. „Ich bin an dir dran.“' }[Math.floor(F().ragna)] ?? 'Sie winkt ab. „Ich sitze. Ich sitze gut.“') } });
+    stuetzen: () => ({ 2: 'Du fasst sie unter den Armen und ziehst. Sie schreit nicht, aber sie wird so still, dass du sofort aufhörst. Erst muss der Balken weg.', 3: '„So nicht“, sagt sie und sieht auf das Bein. „Erst muss da etwas herum. Sonst fange ich unterwegs an zu schreien, und das willst du nicht hören.“', 4: () => RAGNA_LOS(), 5: '„Geh du nur“, sagt sie. „Ich bin an dir dran.“' }[Math.floor(F().ragna)] ?? (F().morgen && G.s.ort === 'anleger' && !F().bootDa ? '„Ich stehe“, sagt sie. „Frag nicht, wie lange.“' : 'Sie winkt ab. „Ich sitze. Ich sitze gut.“')) } });
 DINGE.ragna.tu.stuetzen = ((alt) => () => wert(alt()))(DINGE.ragna.tu.stuetzen);
 S('kajuete', 'bein', 'Bein', 'n', 'bein schienbein unterschenkel knie knoechel wunde verletzung', () => F().ragna < 3 ? 'Das linke. Der Balken liegt quer über dem Unterschenkel, und auf dem Balken liegt ein Zentner Eisen. Sie kann die Zehen bewegen. Sagt sie.' : F().ragna < 4 ? 'Das Hosenbein ist zerrissen, das Schienbein blutig und dick. Vielleicht gebrochen, vielleicht nicht. Es braucht einen festen Verband.' : 'Der Verband sitzt. Ein Stück Bodenbrett hält alles gerade.', { wenn: () => F().ragna >= 2 && F().ragna < 5, tu: { verbinden: () => BEIN(), ziehen: () => tuEs('stuetzen', 'ragna', null, {}), fuehlen: 'Sie zieht die Luft ein. Du nimmst die Hand weg.', loesen: () => tuEs('hebeln', 'balken', null, {}) } });
-S('kajuete', 'balken', 'Balken', 'm', 'balken querbalken ballast eisen ballasteisen barren haufen holz truemmer', () => F().ragna < 3 ? 'Ein Spant, armdick, vom Fels nach innen gedrückt. Darauf der Ballast, Barren an Barren. Mit den Händen bewegt sich da nichts. Man müsste ihn anheben, zersägen, zerschlagen, irgendetwas.' : 'Er liegt beiseite und kann niemandem mehr etwas tun.', { tu: { heben: () => F().ragna >= 3 ? 'Er liegt schon beiseite.' : 'Du stemmst dich darunter, bis dir schwarz vor Augen wird. Er hebt sich um die Dicke eines Fingernagels. „Das haben wir schon probiert“, sagt sie. „Heute Abend. Weißt du nicht mehr?“', nehmen: () => tuEs('heben', 'balken', null, {}), druecken: () => tuEs('heben', 'balken', null, {}), ziehen: () => tuEs('heben', 'balken', null, {}), hebeln: (p) => p.q ? undefined : BALKEN(), schlagen: (p) => hab('axt') ? BALKEN('axt') : 'Mit der Faust? Er würde gewinnen.', schneiden: () => hab('axt') ? BALKEN('axt') : 'Mit einem Messer dauert das bis Weihnachten.', loesen: () => BALKEN(), binden: () => hab('seil') ? SEIL_BLOCK() : 'Womit?' } });
-S('kajuete', 'koje', 'Koje', 'f', 'bett polster decke bullauge fenster', 'Eine schmale Koje, nass bis auf eine Ecke. In der Ecke sitzt sie.', { sitz: 'Du setzt dich neben sie. Eine Weile hört ihr zusammen dem Wasser zu.' });
+S('kajuete', 'balken', 'Balken', 'm', 'balken querbalken ballast eisen ballasteisen barren haufen holz truemmer', () => F().ragna < 3 ? 'Ein Spant, armdick, vom Fels nach innen gedrückt. Darauf der Ballast, Barren an Barren. Mit den Händen bewegt sich da nichts. Man müsste ihn anheben, zersägen, zerschlagen, irgendetwas.' : F().balkenSeil ? 'Er hängt am Seil, eine Handbreit über den Brettern.' : 'Er liegt beiseite und kann niemandem mehr etwas tun.', { tu: { heben: () => F().ragna >= 3 ? 'Er liegt schon beiseite.' : 'Du stemmst dich darunter, bis dir schwarz vor Augen wird. Er hebt sich um die Dicke eines Fingernagels. „Das haben wir schon probiert“, sagt sie. „Heute Abend. Weißt du nicht mehr?“', nehmen: () => tuEs('heben', 'balken', null, {}), druecken: () => tuEs('heben', 'balken', null, {}), ziehen: () => tuEs('heben', 'balken', null, {}), hebeln: (p) => p.q ? undefined : BALKEN(), schlagen: (p) => hab('axt') ? BALKEN('axt') : 'Mit der Faust? Er würde gewinnen.', schneiden: () => hab('axt') ? BALKEN('axt') : 'Mit einem Messer dauert das bis Weihnachten.', loesen: () => BALKEN(), binden: () => hab('seil') ? SEIL_BLOCK() : 'Womit?' } });
+S('kajuete', 'koje', 'Koje', 'f', 'bett polster decke bullauge fenster', () => 'Eine schmale Koje, nass bis auf eine Ecke. ' + (F().ragna < 5 ? 'In der Ecke sitzt sie.' : 'Dort ist noch eine Mulde.'), { sitz: 'Du setzt dich neben sie. Eine Weile hört ihr zusammen dem Wasser zu.' });
 S('kajuete', 'hammer', 'Hammer', 'm', 'werkzeug', 'Ein Kalfathammer aus Holz. Das ist es gewesen, was geklopft hat. Der Stiel ist dunkel von ihrer Hand, und an der Bordwand neben ihr ist eine helle Delle.', { nimmNicht: '„Den behalte ich noch“, sagt sie. „Man weiß nie, wer einen hören muss.“' });
 S('deck', 'mast', 'Mast', 'm', 'block rolle flaschenzug talje umlenkrolle baum', 'Kurz und kräftig, zum Heben von Kisten. Der Block mit der eisernen Rolle hängt genau über dem Niedergang. Mit einem Seil darüber könnte man auch etwas anderes heben als Kisten.', { tu: { klettern: 'Bei der Schräglage? Nein.' } });
 S('deck', 'klampe', 'Leine', 'f', 'klampe leinenende strick schnur', () => { ahnung('leine'); return 'Eine dünne, feste Leine, an der Klampe belegt, nach zwei Metern ausgefranst. Du hältst das Ende an deinem Handgelenk daneben. Dieselbe Leine. Dieselben Fransen.\n\n Du warst auf diesem Boot. Jemand hat dich angebunden, bevor du gegangen bist. Nicht, damit du bleibst.'; });
@@ -228,7 +229,9 @@ ORTE.kajuete.nach = () => {
 };
 function WER(ja) {
   F().ehrlich = !ja; F().kenntRagna = true;
-  return (ja ? (F().erkannt || F().kenntRagnaVorher || (G.s.lese && G.s.lese.wachbuch >= 4) ? `„R.“, sagst du. Mehr hast du nicht.
+  return (ja ? F().brief === 'offen' ? `„Ragna“, sagst du. Mehr hast du nicht.
+
+  „Immerhin“, sagt sie. „Den Rest legen wir später dazu.“` : (F().erkannt || (G.s.lese && G.s.lese.wachbuch >= 4) ? `„R.“, sagst du. Mehr hast du nicht.
 
   „R.“, wiederholt sie. „Immerhin der Anfang. Ragna. Den Rest legen wir später dazu.“` : `„Ja“, sagst du.
 
@@ -238,7 +241,7 @@ function WER(ja) {
 
   Du nimmst die Hand. Sie ist kälter als deine.
 
-  „Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“`;
+  „Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann geht die Lumme unter. Bis dahin wäre ich gern woanders.“`;
 }
 function BALKEN(w) {
   if (F().ragna >= 3) return 'Sie ist frei.'; if (F().ragna < 2) return undefined;
@@ -247,7 +250,7 @@ function BALKEN(w) {
   return ({ stange: 'Du setzt die Eisenstange unter den Balken, ein Barren als Drehpunkt, und legst dich darauf. Das Holz stöhnt. Dann kommt er hoch, eine Handbreit, und Ragna zieht das Bein heraus, mit beiden Händen, als gehörte es jemand anderem.', axt: '„Ziel gut“, sagt sie und macht die Augen zu. Du schlägst nicht fest, aber oft, zwei Handbreit neben ihrem Knie. Beim zwölften Schlag bricht der Balken durch, und die Barren rutschen zur Seite. Sie macht ein Auge auf. „Alles noch da“, sagt sie.', riemen: 'Du schiebst einen Riemen unter den Balken und stemmst die Schulter darunter. Er biegt sich, er knackt, er hält. Ragna zieht das Bein heraus. Danach betrachtet ihr beide den Riemen mit Hochachtung.' })[w] + '\n\n Sie lehnt sich zurück und atmet. Das Schienbein sieht schlimm aus. „Ich will es nicht sehen“, sagt sie. „Mach etwas darum. Dann sehen wir weiter.“';
 }
 function SEIL_BLOCK() {
-  if (F().ragna >= 3) return 'Das ist nicht mehr nötig.'; if (F().ragna < 2) return G.s.ort === 'deck' ? 'Du könntest hier etwas heben. Du weißt nur noch nicht, was.' : undefined; const r = seilNehmen(); if (r !== true) return r; const v = seilWeg(); F().ragna = 3;
+  if (F().ragna >= 3) return 'Das ist nicht mehr nötig.'; if (F().ragna < 2) return G.s.ort === 'deck' ? 'Du könntest hier etwas heben. Du weißt nur noch nicht, was.' : undefined; const r = seilNehmen(); if (r !== true) return r; const v = seilWeg(); F().ragna = 3; F().balkenSeil = true;
   return v + `Du führst das Seil an Deck über die Rolle, durch den Niedergang hinunter und zweimal um den Balken. Dann hängst du dich oben mit deinem ganzen Gewicht hinein. Der Block kreischt. Unten ruft Ragna: „Noch! Noch! Halt!“ Du belegst das Ende und rutschst die Stufen hinunter. Der Balken schwebt eine Handbreit über den Brettern, und ihr Bein liegt daneben.${seilRest()}
 
   Das Schienbein sieht schlimm aus. „Ich will es nicht sehen“, sagt sie. „Mach etwas darum. Dann sehen wir weiter.“`;
@@ -258,7 +261,7 @@ function BEIN(w) {
   if (F().ragna < 3) return 'Solange der Balken darauf liegt, kommst du nicht heran.'; if (F().ragna >= 4) return 'Der Verband sitzt.';
   if (w === 'moos' || (!w && hab('moos') && !hab('tuch') && !hab('schal'))) return 'Das Moos wäre gut für die Wunde. Aber es braucht etwas, das es hält: Tuch oder einen Schal.';
   w ??= hab('tuch') ? 'tuch' : hab('schal') ? 'schal' : null; if (!w) return 'Du hast nichts, was als Verband taugt. Tuch wäre gut, oder ein langer Schal.';
-  let v = ''; if (w === 'tuch') v = tuchWeg(); else { if (F().kopf === 'schal') { v = 'Du nimmst dir den Schal vom Kopf. '; F().kopf = 'moos'; } lege('schal', null); }
+  let v = ''; if (w === 'tuch') v = tuchWeg(); else { if (F().kopf === 'schal') { v = 'Du nimmst dir den Schal vom Kopf. '; F().kopf = 'schorf'; } lege('schal', null); }
   const m = hab('moos'); if (m) lege('moos', 'senke'); F().ragna = 4; F().bein = w;
   return v + `${m ? 'Du drückst das Moos auf die Wunde. „Wo hast du das denn her?“, fragt sie. „Aus der Senke“, sagst du. „Das hast du mir mal erzählt“, sagt sie. „Dass das hilft.“ ' : ''}Du legst ein Stück Bodenbrett an und wickelst ${w === 'tuch' ? 'das Tuch' : 'den Schal'} darum, fest, von unten nach oben.${w === 'tuch' ? tuchRest() : ''} Am Ende machst du einen Knoten. Sie betrachtet ihn.
 
@@ -278,7 +281,7 @@ function RAGNA_LOS() {
 const MIT_RAGNA = new Set(['deck', 'riff', 'tangfeld', 'kiesbucht', 'pfad', 'steinmann', 'huettenplatz', 'stube', 'anleger', 'friedhof', 'kajuete']);
 VORM_GEHEN.push((r, z) => F().ragna >= 5 && F().ragna < 6 && !MIT_RAGNA.has(z) ? '„Da nicht“, sagt Ragna. „Erst ein Ofen. Dann die Welt.“' : null);
 VORM_GEHEN.push((r, z) => F().ragna >= 2 && F().ragna < 5 && G.s.ort === 'kajuete' && !F().abschied ? (F().abschied = true, sag('„Du kommst wieder“, sagt sie. Es ist keine Frage. „Nimm dir die Zeit, die du brauchst. Ich laufe nicht weg.“'), null) : null);
-VORM_GEHEN.push((r, z) => (G.s.ort === 'wassersaal' && z === 'winterlager' || G.s.ort === 'winterlager' && z === 'wassersaal') ? (F().bohle ? (sag('Du gehst über die Bohle, einen Fuß vor den anderen. Sie wippt. Unter dir geht dein Licht noch einmal, kopfüber.'), null) : (F().watGewarnt ? (nassmachen(10), sag('Du hältst dein Licht hoch und watest hindurch. Das Wasser geht dir bis zur Hüfte und nimmt dir den Atem. Drüben stehst du auf und tropfst.'), null) : (F().watGewarnt = true, 'Du prüfst das Wasser mit der Hand. Es ist so kalt, dass es brennt. Hindurchwaten geht, aber dann bist du wieder nass. Wenn du es so machen willst, geh einfach noch einmal. Etwas Langes, Breites zum Drüberlegen wäre angenehmer.'))) : null);
+VORM_GEHEN.push((r, z) => (G.s.ort === 'wassersaal' && z === 'winterlager' || G.s.ort === 'winterlager' && z === 'wassersaal') ? (F().bohle ? (sag('Du gehst über die Bohle, einen Fuß vor den anderen. Sie wippt. Unter dir geht dein Licht noch einmal, kopfüber.'), null) : (F().watGewarnt ? (nassmachen(10), sag('Du hältst dein Licht hoch und watest hindurch. Das Wasser geht dir bis zur Hüfte und nimmt dir den Atem. Drüben steigst du heraus und tropfst.'), null) : (F().watGewarnt = true, 'Du prüfst das Wasser mit der Hand. Es ist so kalt, dass es brennt. Hindurchwaten geht, aber dann bist du wieder nass. Wenn du es so machen willst, geh einfach noch einmal. Etwas Langes, Breites zum Drüberlegen wäre angenehmer.'))) : null);
 VORM_GEHEN.push((r, z) => (G.s.ort === 'riff' && z === 'deck' || G.s.ort === 'deck' && z === 'riff') ? (sag(F().ragna === 5 ? 'Ihr geht hintereinander, das Seil in den Händen. Die dritte Welle kommt, ihr bleibt stehen und haltet euch fest, am Seil und aneinander. Dann ist sie vorbei.' : F().ueber ? 'Du ziehst dich am Seil hinüber.' : (F().ueber = true, 'Du gehst in die Rinne, das Seil in den Händen. Die erste Welle geht bis zum Knie, die zweite bis zur Hüfte. Die dritte nimmt dir die Beine weg. Das Seil hält. Du hängst einen Atemzug lang waagerecht im Meer, dann hast du wieder Fels unter den Füßen.')), F().ragna === 5 || wo('mantel') !== 'x' && (nassmachen(8), 1), null) : null);
 VORM_GEHEN.push((r, z) => (F().morgen && (G.s.ort === 'anleger')) ? (F().bootDa ? 'Enno wartet, der Motor läuft. „Fährst du mit?“, fragt er noch einmal. (STEIG EIN oder BLEIB)' : 'Jetzt nicht. Da draußen sucht jemand diesen Steg.') : null);
 VORM_GEHEN.push((r, z) => z === 'dachboden' && hab('riemen') ? 'Mit den langen Riemen unter dem Arm kommst du nicht die Leiter hinauf. Leg sie erst ab.' : null);
@@ -286,11 +289,11 @@ VORM_GEHEN.push((r, z) => z === 'dachboden' && hab('riemen') ? 'Mit den langen R
 takt((s) => {   // unterwegs mit Ragna, Ankunft in der Stube
   const f = F(); if (f.ragna !== 5) return;
   if (s.ort === 'stube') { if (f.ofen !== 'an') { if (!f.ofenBitte) { f.ofenBitte = true; sag('Ragna lässt sich auf den Stuhl fallen. „Kalt“, sagt sie. „Du hast nicht eingeheizt.“ Der Torf steht neben dem Ofen.'); } return; } ANKUNFT(); return; }
-  const w = { riff: '„Drei Schritte noch“, sagt Ragna. Sie sagt es bei jedem dritten Schritt.', kiesbucht: 'Ragna sieht auf den dunklen Fleck im Kies. „Da also“, sagt sie. Sonst nichts.', pfad: 'Dreiundsechzig Stufen. Auf der dreißigsten macht ihr Pause. „Als ich jung war“, sagt Ragna, „waren es weniger.“', steinmann: () => f.stein ? 'Ragna klopft im Vorbeigehen auf den Steinmann. „Da liegt ja ein neuer“, sagt sie.' : 'Der Nebel hat angefangen zu ziehen. Ragna hält das Gesicht in den Wind. „Nord“, sagt sie. „Endlich.“', friedhof: '„Abend, die Herren“, sagt Ragna zu den Kreuzen und humpelt weiter.', huettenplatz: 'Ragna sieht den Rauch und atmet aus, als hätte sie seit Stunden die Luft angehalten.', anleger: 'Ragna fasst im Vorbeigehen den Eisenring an, wie man jemandem auf die Schulter klopft.' }[s.ort];
+  const w = { riff: '„Drei Schritte noch“, sagt Ragna. Sie sagt es bei jedem dritten Schritt.', kiesbucht: 'Ragna sieht auf den dunklen Fleck im Kies. „Da also“, sagt sie. Sonst nichts.', pfad: 'Dreiundsechzig Stufen. Auf der dreißigsten macht ihr Pause. „Als ich jung war“, sagt Ragna, „waren es weniger.“', steinmann: () => f.stein ? 'Ragna klopft im Vorbeigehen auf den Steinmann. „Da liegt ja ein neuer“, sagt sie.' : 'Der Nebel hat angefangen zu ziehen. Ragna hält das Gesicht in den Wind. „Nord“, sagt sie. „Endlich.“', friedhof: '„Abend, die Herren“, sagt Ragna zu den Kreuzen und humpelt weiter.', huettenplatz: () => f.ofen !== 'an' ? 'Ragna sieht zum Schornstein hinauf und sagt nichts.' : 'Ragna sieht den Rauch und atmet aus, als hätte sie seit Stunden die Luft angehalten.', anleger: 'Ragna fasst im Vorbeigehen den Eisenring an, wie man jemandem auf die Schulter klopft.' }[s.ort];
   if (w && !(f.weg ??= {})[s.ort]) { f.weg[s.ort] = 1; sag(wert(w)); }
 });
 function ANKUNFT() {
-  const f = F(); f.ragna = 6; f.tide = 'steigend'; f.tideSeit = G.s.zug; f.nass = false; f.kalt = 0; if (f.dingi === 'wrack') f.dingi = 'weg';
+  const f = F(); f.ragna = 6; f.zeichen = true; f.tide = 'steigend'; f.tideSeit = G.s.zug; f.nass = false; f.kalt = 0; if (f.dingi === 'wrack') f.dingi = 'weg';
   // Was noch auf Riff, Wrack oder vor der Höhle lag, bringt die Flut in die Kiesbucht
   for (const id in G.s.o) if (['riff', 'deck', 'kajuete', 'hoehlenmund', 'vorhoehle', 'wassersaal', 'enge'].includes(G.s.o[id])) G.s.o[id] = 'kiesbucht';
   sag(`Du setzt Ragna auf den Stuhl am Ofen und schiebst ihr einen Holzklotz unter das Bein. Sie sagt eine Weile nichts, und das Zittern wird langsam kleiner. Draußen steigt das Wasser. Einmal, weit unten, hört ihr Holz auf Stein, ein langes Scharren. Dann nicht mehr.
@@ -303,7 +306,7 @@ function ANKUNFT() {
 
   Du siehst auf das Buch, auf die Schrift, die nach links kippt. Auf deine linke Hand. Es ist, als ginge in einem Zimmer, in dem du schon die ganze Zeit stehst, das Licht an.`}
 
-  „Also“, sagt sie nach einer Weile. „${f.signal ? 'Gerufen hast du, das habe ich bis aufs Riff gehört. Beim ersten Licht kommen sie.' : 'Wenn du sie rufst, kommen sie beim ersten Licht. Das alte Feuer oder die Glocke, dreimal und dreimal. Wenn nicht, kommen sie gegen Mittag von allein und schimpfen.'} Bis dahin haben wir einen Ofen.“
+  „Also“, sagt sie nach einer Weile. „${f.signal ? (f.signal === 'feuer' ? 'Gerufen hast du, der Nebel war bis zum Riff hinunter hell.' : 'Gerufen hast du, das habe ich bis aufs Riff gehört.') + ' Beim ersten Licht kommen sie.' : 'Wenn du sie rufst, kommen sie beim ersten Licht. Das alte Feuer oder die Glocke, dreimal und dreimal. Wenn nicht, kommen sie gegen Mittag von allein und schimpfen.'} Bis dahin haben wir einen Ofen.“
 
   (Wenn du so weit bist: WARTE BIS MORGEN.)`);
   if (!f.erkannt) f.erkannt = 'ragna';
@@ -312,19 +315,19 @@ function ANKUNFT() {
 // ── Gespräch ──
 const THEMEN = [
   [/knoten|leine|handgelenk|palstek/, () => F().ragna < 6 ? '„Den habe ich gemacht“, sagt sie. „Damit ich weiß, wo du bist.“ Sie zuckt mit den Schultern. „Die Leine war dann nicht so lang wie der Weg.“' : '„Zweimal zurückgesteckt“, sagt sie. „Einmal hält.“ Den zweiten Teil sagt sie nicht. Du weißt ihn.'],
-  [/\bbrief|umschlag/, () => ({ zu: hab('brief') ? 'Du hast den Umschlag bei dir. „R.“ steht darauf. Vielleicht solltest du nicht darüber reden, sondern ihn ihr geben.' : '„Welcher Brief?“, fragt sie, ein wenig zu schnell.', offen: '„Du hast mir geschrieben?“, sagt sie. „Du siehst mich alle zwei Wochen.“ Sie hält die Hand auf.', gegeben: 'Sie legt die Hand auf die Tasche, in der er steckt. „Der bleibt bei mir“, sagt sie.', verbrannt: '„Du wolltest mir etwas sagen, heute Nachmittag“, sagt sie. „Du hattest die Hand schon in der Tasche.“ Du siehst auf den Ofen. Sie folgt deinem Blick und fragt nicht.' }[F().brief] || '„Heute Nachmittag hattest du die ganze Zeit die Hand in der Manteltasche“, sagt sie. „Als wäre da etwas drin.“')],
+  [/\bbrief|umschlag/, () => ({ zu: hab('brief') ? 'Du hast den Umschlag bei dir. „R.“ steht darauf. Vielleicht solltest du nicht darüber reden, sondern ihn ihr geben.' : '„Welcher Brief?“, fragt sie, ein wenig zu schnell.', offen: '„Du hast mir geschrieben?“, sagt sie. „Du siehst mich alle zwei Wochen.“' + (F().ragna >= 6 ? ' Sie hält die Hand auf.' : ''), gegeben: 'Sie legt die Hand auf die Tasche, in der er steckt. „Der bleibt bei mir“, sagt sie.', verbrannt: '„Du wolltest mir etwas sagen, heute Nachmittag“, sagt sie. „Du hattest die Hand schon in der Tasche.“ ' + (da('ofen') ? 'Du siehst auf den Ofen. Sie folgt deinem Blick und fragt nicht.' : 'Du siehst weg. Sie fragt nicht.') }[F().brief] || '„Heute Nachmittag hattest du die ganze Zeit die Hand in der Manteltasche“, sagt sie. „Als wäre da etwas drin.“')],
   [/\b(ich|mich|mir|mein name|name|wer bin|heisse)\b|gedaechtnis|erinner/, () => F().ragna < 6 ? '„Du zählst Vögel“, sagt sie. „Und du kochst schlechten Tee. Den Rest erzähle ich dir, wenn mir warm ist.“' : 'Sie erzählt. Dass du im ersten Jahr alle Kisten falsch herum gestapelt hast. Dass du einer kranken Lumme eine Woche lang vorgelesen hast, aus dem Seewetterbericht. Dass du nie sagst, was du willst, sondern was die Vögel wollen. Sie sagt deinen Namen, mittendrin, ganz nebenbei. Er passt.'],
   [/streit|nachmittag|gestritten|passiert|unfall|geschehen|abend/, () => '„Du hast gesagt, du bleibst den Winter“, sagt sie. „Ich habe gefragt, warum. Du hast etwas von den Vögeln erzählt. Im Winter sind hier keine Vögel.“ Sie reibt sich die Hände. „Also bin ich gefahren. Bei Nebel, und wütend. So etwas macht man nicht. Dann waren da die Zähne, und dann warst du da, ohne Mantel, im Wasser. Ich weiß immer noch nicht, wie du so schnell unten warst.“'],
-  [/winter|bleiben|dableiben|kiste|vorraet|liste/, () => F().winterkiste ? '„Du hast die Kiste gefunden“, sagt sie und sieht in die Glut. „Die war für den Fall, dass du mir einen besseren Grund sagst als die Vögel.“ „Und wenn ich keinen gesagt hätte?“ „Dann hätte ich sie dir auch dagelassen. Aber ich hätte geschimpft.“' : '„Ein Winter hier ist lang“, sagt sie. „Vier Monate Wind, und kein Mensch.“ Dann, nach einer Pause: „Ich hatte dir eine Kiste gepackt. Die schwimmt jetzt irgendwo.“'],
+  [/winter|bleiben|dableiben|kiste|vorraet|liste/, () => F().winterkiste ? '„Du hast die Kiste gefunden“, sagt sie und sieht an dir vorbei. „Die war für den Fall, dass du mir einen besseren Grund sagst als die Vögel.“ „Und wenn ich keinen gesagt hätte?“ „Dann hätte ich sie dir auch dagelassen. Aber ich hätte geschimpft.“' : '„Ein Winter hier ist lang“, sagt sie. „Vier Monate Wind, und kein Mensch.“ Dann, nach einer Pause: „Ich hatte dir eine Kiste gepackt. Die schwimmt jetzt irgendwo.“'],
   [/lampe|licht|fenster|acht|leucht/, () => '„Zwei Abende kein Licht“, sagt sie. „Beim ersten denkt man, der Docht. Beim zweiten denkt man nicht mehr.“ Sie sieht auf ihre Hände. „Ich habe meins brennen lassen. Falls du es siehst.“'],
-  [/moewe|zoellnerin|vogel|voegel|lumme[n]?\b|loeffel/, (p) => /lummen|voegel/.test(p.thema) ? '„Über Vögel musst du mir nichts erzählen“, sagt sie. „Das hast du schon. Drei Jahre lang.“' : '„Die Zöllnerin“, sagt Ragna. „Einmal hat sie mir die Zündschlüssel zurückgebracht. Am nächsten Tag. Mit Quittung, wenn du verstehst.“ Sie denkt nach. „Sie nimmt alles. Aber wenn man wirklich etwas braucht, ist sie da. Ich sage nicht, dass sie es mit Absicht macht.“'],
+  [/moewe|zoellnerin|vogel|voegel|lummen\b|loeffel/, (p) => /lummen|voegel/.test(p.thema) ? '„Über Vögel musst du mir nichts erzählen“, sagt sie. „Das hast du schon. Drei Jahre lang.“' : '„Die Zöllnerin“, sagt Ragna. „Einmal hat sie mir die Zündschlüssel zurückgebracht. Am nächsten Tag. Mit Quittung, wenn du verstehst.“ Sie denkt nach. „Sie nimmt alles. Aber wenn man wirklich etwas braucht, ist sie da. Ich sage nicht, dass sie es mit Absicht macht.“'],
   [/boot|schiff|lumme|wrack|riff|zaehne/, () => '„Die Lumme“, sagt sie. „Du hast damals gelacht, dass ich mein Boot nach einem deiner Vögel genannt habe. Es hieß schon so, bevor du kamst. Das habe ich dir nie gesagt.“'],
   [/bein|schmerz|verletz|weh|geht es/, () => F().ragna < 3 ? '„Solange ich nicht hinsehe, geht es“, sagt sie. „Sieh du auch nicht so hin.“' : '„Es klopft“, sagt sie. „Aber jetzt klopft wenigstens nur noch das Bein.“'],
   [/pfeife/, () => '„Die habe ich dir im ersten Jahr gegeben. Wenn was ist, pfeif.“ Sie sieht auf deinen Hals. „Du hast sie nicht mehr.“ Du sagst: „Die Möwe.“ Sie nickt, als wäre das eine Behörde.'],
   [/hallvik|dorf|festland|drueben|hafen|enno/, () => '„Vierhundert Leute, zwei Bäcker, die sich nicht grüßen“, sagt sie. „Enno hat den großen Kutter. Wenn man ihn ruft, kommt er. Wenn man ihn nicht ruft, kommt er auch, aber er redet dann mehr.“'],
   [/grab|graeber|friedhof|tote|kreuz|namenlos/, () => '„Die hat das Meer gebracht“, sagt sie. „Meine Großmutter hat noch zwei davon mit hinaufgetragen. Einer hatte Musikerhände, hat sie gesagt. Mehr wusste man nicht.“'],
   [/hoehle|winterlager|petroleum|schacht/, () => '„Das Petroleum in die Höhle zu räumen, vor den Herbststürmen“, sagt sie. „Ich habe nichts gesagt. Ich habe nur geguckt. Man hätte mein Gucken beachten sollen.“'],
-  [/feuer|glocke|zeichen|rufen|signal|hilfe/, () => F().signal ? '„Ich habe es gehört“, sagt sie. „Bis auf den Knochen.“' : '„Dreimal, Pause, dreimal“, sagt sie. „Mit der Glocke oder mit dem Feuer. Aber du musst nicht. Gegen Mittag kommen sie sowieso, wenn ich nicht zurück bin.“'],
+  [/feuer|glocke|zeichen|rufen|signal|hilfe/, () => F().signal === 'feuer' ? '„Ich habe es gesehen“, sagt sie. „Der ganze Nebel war hell.“' : F().signal ? '„Ich habe es gehört“, sagt sie. „Bis in die Knochen.“' : '„Dreimal, Pause, dreimal“, sagt sie. „Mit der Glocke oder mit dem Feuer. Aber du musst nicht. Gegen Mittag kommen sie sowieso, wenn ich nicht zurück bin.“'],
   [/insel|skarven/, () => '„Jeder, der hierherkommt, wird ein bisschen anders“, sagt sie. „Du bist leiser geworden. Vorher warst du nur still.“'],
   [/tee|tasse|zucker|kaffee/, () => '„Du kochst den schlechtesten Tee nördlich von irgendwo“, sagt sie. „Ich habe nie einen stehen lassen. Nur heute.“'],
   [/nebel|wetter|wind|sturm|flut|ebbe|wasser|meer/, () => '„Wir wollten nicht über das Wetter reden“, sagt sie. „Glaube ich.“'],
@@ -345,15 +348,16 @@ function REDEN(p) {
   const t = ' ' + (p.thema || '').replace(/\bragna\b|\bfrau\b|^(frag|sag|sprich|rede|erzaehl|bericht)[a-z]*/g, ' ') + ' ';
   if (p.a !== 'fragen' && /ja\b/.test(t) && t.trim().length < 5) return 'Sie nickt.';
   for (const [r, a] of THEMEN) if (r.test(t)) return a(p);
-  if (!t.trim() || /^\s*(mit|zu|ueber|nach)?\s*$/.test(t)) return waehle(f.ragna < 6 ? ['„Red nur“, sagt sie. „Das hält wach.“ (Zum Beispiel: FRAGE NACH DEM KNOTEN, dem Streit, der Lampe.)', '„Reden können wir auch im Warmen“, sagt sie.'] : ['Ihr redet eine Weile, über nichts Bestimmtes. Es ist erstaunlich, wie viel darin steckt. (Zum Beispiel: FRAGE NACH DEM WINTER, der Möwe, nach mir.)', '„Frag ruhig“, sagt sie. „Ich habe heute nichts mehr vor.“']);
+  if (!t.trim() || /^\s*(mit|zu|ueber|nach)?\s*$/.test(t)) return waehle(f.ragna < 6 ? ['„Red nur“, sagt sie. „Das hält wach.“ (Zum Beispiel: FRAGE NACH DEM KNOTEN, dem Boot, der Lampe.)', '„Reden können wir auch im Warmen“, sagt sie.'] : ['Ihr redet eine Weile, über nichts Bestimmtes. Es ist erstaunlich, wie viel darin steckt. (Zum Beispiel: FRAGE NACH DEM WINTER, der Möwe, nach mir.)', '„Frag ruhig“, sagt sie. „Ich habe heute nichts mehr vor.“']);
   return waehle(['„Dazu fällt mir nichts ein“, sagt Ragna. „Und mir fällt sonst zu allem etwas ein.“', 'Sie überlegt und schüttelt den Kopf. „Frag mich etwas, das wehtut“, sagt sie. „Das lenkt ab.“', '„Weiß ich nicht“, sagt sie. „Das kommt selten vor. Schreib es in dein Buch.“']);
 }
 regel('geben zeigen', 'brief', 'ragna', (p) => {
   if (!hab('brief')) return undefined; if (F().ragna < 6) return `Du ziehst den Umschlag heraus. Sie sieht das „R.“ und dann dich. „Nicht hier“, sagt sie. „Nicht nass.“`;
   const zu = F().brief === 'zu'; F().brief = 'gegeben'; lege('brief', null); F().briefZu = zu;
-  return `Du legst ihr den Umschlag in den Schoß. ${zu ? 'Er ist noch zu. Sie sieht die Lasche an, dann dich. „Du hast ihn nicht gelesen“, sagt sie. „Du weißt gar nicht, was drinsteht.“ „Nein“, sagst du. „Aber es ist für dich.“' : 'Er ist offen. Sie sieht es und sagt nichts dazu.'}
+  const innen = G.s.ort === 'stube' && !F().morgen;
+  return `${innen ? 'Du legst ihr den Umschlag in den Schoß.' : 'Du gibst ihr den Umschlag.'} ${zu ? 'Er ist noch zu. Sie sieht die Lasche an, dann dich. „Du hast ihn nicht gelesen“, sagt sie. „Du weißt gar nicht, was drinsteht.“ „Nein“, sagst du. „Aber es ist für dich.“' : 'Er ist offen. Sie sieht es und sagt nichts dazu.'}
 
-  Sie liest langsam. Einmal hält sie das Blatt näher ans Feuer. Als sie fertig ist, liest sie es noch einmal von vorn, und dann sieht sie zum Fenster, wo die Lampe steht, und noch weiter, dorthin, wo bei klarer Sicht Hallvik wäre.
+  Sie liest langsam${innen ? '. Einmal hält sie das Blatt näher ans Feuer.' : ', das Blatt dicht vor den Augen.'} Als sie fertig ist, liest sie es noch einmal von vorn, und dann sieht sie ${innen ? 'zum Fenster, wo die Lampe steht, und noch weiter' : 'in den Nebel'}, dorthin, wo bei klarer Sicht Hallvik wäre.
 
   „Vögel“, sagt sie schließlich. „Du hast gesagt: Vögel.“ Sie faltet das Blatt und steckt es ein, dorthin, wo es trocken bleibt.`;
 });
@@ -430,20 +434,20 @@ function UEBERFAHRT() {
 const ENDEN = { hinueber: 'Hinüber', bleiben: 'Wintergast', tassen: 'Zwei Tassen', rudern: 'Vier Seemeilen', allein: 'Wer ist Ragna?' };
 function ENDE(e) {
   const f = F(), s = G.s, gab = f.brief === 'gegeben'; let t = '';
-  if (e === 'hinueber') t = `Du steigst ein. Enno sagt: „Na also“, und legt den Rückwärtsgang ein. Der Steg löst sich vom Boot, dann vom Nebel. Einen Augenblick lang siehst du die Insel noch: das Dach, den Steinmann, den krummen Baum. ${f.stein ? 'Dein Stein liegt obenauf. Man sieht ihn nicht, aber du weißt es.' : 'Dann ist sie fort, und du weißt noch immer, wo sie ist.'}
+  if (e === 'hinueber') t = `Du steigst ein. Enno sagt: „Na also“, und legt den Rückwärtsgang ein. Der Steg bleibt zurück und löst sich im Nebel auf. Einen Augenblick lang siehst du die Insel noch: das Dach, den Steinmann, den krummen Baum. ${f.stein ? 'Dein Stein liegt obenauf. Man sieht ihn nicht, aber du weißt es.' : 'Dann ist sie fort, und du weißt noch immer, wo sie ist.'}
 
   Die Möwe fliegt ein Stück mit. Auf halber Strecke dreht sie um. Sie hat zu tun.
 
   ${f.knotenAb ? 'An deinem Handgelenk ist ein heller Streifen, wo die Leine war. Du reibst ihn mit dem Daumen, dem mit der Narbe.' : 'Ragna greift nach deinem Handgelenk und prüft den Knoten, wie man eine Tür noch einmal prüft, obwohl man sie abgeschlossen hat. „Soll ich?“, fragt sie. „Später“, sagst du.'}
 
-  Am Abend steht ihr auf dem Kai von Hallvik, sie auf Krücken, du mit einer geliehenen Jacke. Es hat aufgeklart. Um acht seht ihr beide hinaus. Drüben ist es dunkel, und es dauert eine Weile, bis man aufhört, darauf zu warten.
+  Am Abend steht ihr auf dem Kai von Hallvik, sie auf Krücken, du ${wo('mantel') === 'an' ? 'in deinem Mantel' : 'in einer geliehenen Jacke'}. Es hat aufgeklart. Um acht seht ihr beide hinaus. Drüben ist es dunkel, und es dauert eine Weile, bis man aufhört, darauf zu warten.
 
   ${gab ? '„Morgen früh beim Bäcker“, sagt Ragna. „Wir müssen nicht über das Wetter reden.“' : '„Und?“, fragt Ragna. „Was machen die Vögel so, im Winter?“\n\n „Die sind nicht da“, sagst du.\n\n „Ich weiß“, sagt sie.'}`;
   if (e === 'bleiben') t = `„Ich bleibe“, sagst du.
 
-  Enno öffnet den Mund. Ragna sagt: „Enno“, und er schließt ihn wieder. ${f.winterkiste ? '„Die Kiste liegt im Tang“, sagst du zu ihr. „Es ist alles trocken geblieben.“ „Dann hat sie ja hingefunden“, sagt sie.' : '„In den Tangfelsen müsste eine Kiste liegen“, sagt sie zu dir. „Falls sie noch schwimmt. Da ist alles drin.“ Du fragst nicht, seit wann sie das weiß.'}
+  Enno öffnet den Mund. Ragna sagt: „Enno“, und er schließt ihn wieder. ${f.winterkiste ? '„Die Kiste liegt im Tang“, sagst du zu ihr. „Es ist alles trocken geblieben.“ „Dann hat sie ja hingefunden“, sagt sie.' : '„In den Tangfelsen müsste eine Kiste liegen“, sagt sie zu dir. „Falls sie noch da ist. Da ist alles drin.“ Du fragst nicht, seit wann sie das weiß.'}
 
-  ${f.knotenAb ? 'Sie hält die aufgewickelte Leine hoch, damit du siehst, dass sie sie noch hat.' : 'Sie zeigt auf dein Handgelenk. „Den lässt du dran“, sagt sie. Du lässt ihn dran.'} Dann wird der Kutter grau und dann ein Geräusch und dann nichts.
+  ${f.knotenSelbst ? 'Du hast die Leine noch in der Tasche. Du behältst sie.' : f.knotenAb ? 'Sie hält die aufgewickelte Leine hoch, damit du siehst, dass sie sie noch hat.' : 'Sie zeigt auf dein Handgelenk. „Den lässt du dran“, sagt sie. Du lässt ihn dran.'} Dann wird der Kutter grau und dann ein Geräusch und dann nichts.
 
   Du räumst auf. Du füllst die Lampe. Am ersten Abend antwortet drüben jemand, der es nicht kann, dreimal zu und einmal auf, das wird Enno sein. Am zweiten Abend regnet es.
 
@@ -454,7 +458,7 @@ function ENDE(e) {
   Du stehst am Fenster und winkst. Man kann das nicht sehen. Sie weiß es trotzdem.`;
   if (e === 'tassen') t = `Ihr ruft niemanden. Es wird Morgen, so langsam, dass keiner von euch sagen könnte, wann. Der Nebel hebt sich vom Wasser wie ein Tuch von einem Tisch.
 
-  ${f.teeZuZweit ? 'Du setzt noch einmal den Kessel auf.' : 'Du setzt den Kessel auf und spülst die beiden Tassen aus.'} Es gibt nur ein Problem, und das ist der Zucker, oder vielmehr der Löffel. Da klopft es ans Fenster. Draußen auf der Bank sitzt die Möwe. Als du öffnest, legt sie einen Teelöffel auf das Holz, dreht ihn mit dem Schnabel gerade und geht.
+  ${f.teeZuZweit ? 'Du setzt noch einmal den Kessel auf.' : 'Du setzt den Kessel auf und spülst die beiden Tassen aus.'} Es gibt nur ein Problem, und das ist der Zucker, oder vielmehr der ${wo('loeffel') === 'nest' ? 'Löffel' : 'zweite Löffel'}. Da klopft es ans Fenster. Draußen auf der Bank sitzt die Möwe. Als du öffnest, legt sie einen Teelöffel auf das Holz, dreht ihn mit dem Schnabel gerade und geht.
 
   „Nun sag bloß“, sagt Ragna.
 
@@ -484,7 +488,7 @@ function ENDE(e) {
 
   „Und Ragna?“, fragt er.
 
-  „Wer ist Ragna?“, sagst du.
+  ${f.brief === 'offen' ? '„Ragna“, sagst du. Der Name stand auf einem Brief. „Wer ist Ragna?“' : '„Wer ist Ragna?“, sagst du.'}
 
   Er hört auf zu lachen. Er sieht auf dein Handgelenk, auf den Knoten, und du siehst, dass er ihn kennt. Dann rennt er zurück an Bord.
 
@@ -505,7 +509,9 @@ function ENDE(e) {
 // ── Gedanken: was du weißt, ohne Verrat ──
 function GEDANKEN() {
   const f = F(), l = [];
-  if (f.ragna >= 6) l.push(f.erkannt ? 'Du weißt wieder, wer du bist, jedenfalls ungefähr. Ragna sitzt am Ofen.' : '', f.signal ? 'Beim ersten Licht kommen sie. Du kannst den Morgen abwarten.' : 'Du kannst Hallvik rufen, mit der Glocke oder dem alten Feuer. Du kannst es auch lassen und mit Ragna den Morgen abwarten.' + (f.dingi === 'wasser' ? ' Und unten am Steg liegt ein Boot, das schwimmt.' : ''), hab('brief') ? 'In deiner Tasche steckt noch ein Umschlag.' : '');
+  if (f.bootDa) l.push('Enno wartet. Mitfahren oder bleiben, beides geht.');
+  else if (f.morgen) l.push(G.s.ort === 'see' ? 'Drüben muss euch jemand hören. Ihr braucht ein Geräusch, das durch den Nebel geht.' : 'Draußen sucht euch jemand. Ihr braucht ein Geräusch, das durch den Nebel geht.');
+  else if (f.ragna >= 6) l.push(f.erkannt ? 'Du weißt wieder, wer du bist, jedenfalls ungefähr. Ragna sitzt am Ofen.' : '', f.signal ? 'Beim ersten Licht kommen sie. Du kannst den Morgen abwarten.' : 'Du kannst Hallvik rufen, mit der Glocke oder dem alten Feuer. Du kannst es auch lassen und mit Ragna den Morgen abwarten.' + (f.dingi === 'wasser' ? ' Und unten am Steg liegt ein Boot, das schwimmt.' : ''), hab('brief') ? 'In deiner Tasche steckt noch ein Umschlag.' : '');
   else if (f.ragna >= 5) l.push('Ragna muss ins Warme. In die Hütte, an den Ofen.');
   else if (f.ragna >= 4) l.push('Der Verband sitzt. Jetzt müsst ihr vom Wrack herunter, bevor die Flut kommt.');
   else if (f.ragna >= 3) l.push('Ragnas Bein ist frei. Es braucht einen Verband.');
@@ -517,11 +523,14 @@ function GEDANKEN() {
     if (f.tide === 'hoch') l.push('Das Wasser fällt.'); else l.push('Es ist Niedrigwasser.');
     if (G.s.gesehen.huettenplatz && !G.s.gesehen.stube) l.push('Die Hütte ist verschlossen. Irgendwie muss man hineinkommen.');
     if (G.s.gesehen.vorhoehle && !G.s.gesehen.enge) l.push('Für die Höhle brauchst du Licht.');
-    if (G.s.gesehen.riff && !f.riffseil) l.push('Auf dem Riff sitzt ein Boot. Ohne Leine kommst du nicht hinüber, ohne eigenes Boot auch nicht.');
+    if (G.s.gesehen.riff && !f.riffseil) l.push('Auf dem Riff sitzt ein Boot. Hinüber kommst du mit einer Leine oder mit einem eigenen Boot.');
     if (G.s.gesehen.stube && f.ofen !== 'an') l.push('Der Ofen in der Hütte hat noch Glut.');
     if (ahnungen() >= 4 && !f.erkannt) l.push('Und dann ist da noch etwas. Zu vieles hier passt dir zu gut. Du denkst den Gedanken nicht zu Ende.');
+    else if (f.erkannt) l.push('Das Haus, das Buch, der Mantel: Es ist alles deins. Nur der Name fehlt noch.');
     else if (G.s.lese && G.s.lese.wachbuch) l.push('Jemand hat hier gelebt und Buch geführt. Wo ist dieser Mensch jetzt?');
   }
   l.filter(Boolean).forEach(sag);
 }
 wortschatz();
+
+ORTE.kajuete.riech = 'Salz, Diesel, nasses Holz.';

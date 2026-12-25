@@ -1,6 +1,6 @@
 // ── Karte: wächst mit den Orten, die man gesehen hat. Einmal gezeichnet, einmal in Worten. ──
 const EBENE = ['Die Insel', 'Unter der Insel', 'Drinnen'];
-const NAME_KURZ = { felsplatten: 'Felsplatten', friedhof: 'Friedhof', feuerkeller: 'Keller', deck: 'Lumme, Deck' };
+const NAME_KURZ = { riff: 'Die Zähne', hoehlenmund: 'Vor der Höhle', felsplatten: 'Felsplatten', friedhof: 'Friedhof', feuerkeller: 'Keller', deck: 'Lumme, Deck' };
 function karte() {   // liefert { svg, text } als Zeichenketten
   const s = G.s, da = Object.keys(ORTE).filter((id) => s.gesehen[id] && id !== 'see'), esc = (t) => t.replace(/[&<>"]/g, (z) => `&#${z.charCodeAt(0)};`);
   const kurz = (id) => NAME_KURZ[id] || wert(ORTE[id].name).replace(/^(In|Im|Am|An|Auf|Beim|Vor|Unter|Zwischen) (der|dem|den)? ?/, '').replace(/ der Namenlosen| des Feuerhauses/, '').replace(/^./, (z) => z.toUpperCase());

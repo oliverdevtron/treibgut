@@ -27,7 +27,7 @@ Du brauchst einen Abend. Gerechnet ist mit zwei bis drei Stunden für das erste 
 | dich umsehen | `schau` · `was sehe ich?` |
 | etwas genau ansehen | `untersuche den Knoten` · `sieh dir mal die Narbe genauer an` · `schau unter das Bett` |
 | gehen | `n` · `geh nach Norden` · `klettere die Leiter hoch` · `geh zur Hütte` |
-| etwas tun | `heb die Latte auf` · `nimm alles außer dem Stein` · `binde das Seil an den Ring` |
+| etwas tun | `heb die Latte auf` · `nimm alles außer dem Stein` · `lege den Stein auf den Tisch` |
 | reden | `frage … nach …` · `zeig ihr den Knoten` |
 | wissen, was du weißt | `gedanken` |
 | es dir anders überlegen | `rückgängig`, bis zum Anfang, wenn du willst |

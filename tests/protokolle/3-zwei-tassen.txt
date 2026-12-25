@@ -37,7 +37,7 @@ Du steckst den Türstift ein.
 Da ist etwas. Unter dem Geräusch der Wellen klopft es. Holz auf Holz, dreimal. Dann nichts mehr. Als du genauer hinhörst, ist da nur noch das Meer.
 
 > öffne die Tür
-Der Stift passt in das viereckige Loch. Eine halbe Drehung, innen hebt sich der Riegel.
+Der Stift passt in das viereckige Loch. Eine halbe Drehung, innen hebt sich der Riegel. Du legst einen Stein in die Tür, sicher ist sicher.
 
 > rein
 
@@ -100,10 +100,10 @@ Die Leiter führt hinunter in die Stube.
 Auf einer Kiste steht eine alte Sturmlaterne.
 
 > nimm die Laterne
-Du steckst die Sturmlaterne ein.
+Du hebst die Sturmlaterne auf.
 
 > steck die Kerze in die Laterne
-Du drückst den Kerzenstummel auf den Dorn. Er sitzt. Jetzt fehlt nur noch eine Flamme. Die ist ja da. Du zündest die Kerze mit einem Streichholz an und lässt das Glas herunter. Ein kleines, gelbes, verlässliches Licht.
+Du drückst den Kerzenstummel auf den Dorn. Er sitzt. Du zündest die Kerze mit einem Streichholz an und lässt das Glas herunter. Ein kleines, gelbes, verlässliches Licht.
 
 > runter
 
@@ -238,7 +238,7 @@ Vor dir auf dem Grat geht die Möwe, zu Fuß, in der Mitte des Weges, als hätte
 > n
 
 == Am Kap ==
-Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+Die Nordspitze. Hier hört die Insel auf, ohne Übergang. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
 Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.
 
 > o
@@ -272,7 +272,7 @@ Ein trockener Raum im Fels, hoch genug zum Stehen. Hier hat jemand aufgeräumt: 
 Im Norden steigen Eisen in einen Schacht. Im Süden liegt Wasser.
 An einem Haken hängt ein aufgeschossenes Seil.
 An der Wand lehnt eine Eisenstange.
-Daneben stehen zwei Riemen aus Eschenholz.
+In der Ecke stehen zwei Riemen aus Eschenholz.
 Auf dem untersten Brett steht ein Kanister mit Petroleum.
 
 > nimm das Seil
@@ -362,7 +362,7 @@ Es klopft. Dreimal, ganz deutlich, draußen im Süden.
 
 == Auf den Zähnen ==
 Schwarze Zacken, einer hinter dem anderen, wie ein Unterkiefer. Das Wasser zieht zwischen ihnen hin und her und kann sich nicht entscheiden. Vorn ragt eine Felsnase auf, glatt gescheuert, als hätte dort oft eine Leine gelegen.
-Und dahinter, zwanzig Schritte weiter westlich: ein Boot. Es sitzt schief auf dem Fels, der Bug zeigt in den Himmel. Aus seinem Inneren klopft es. Zurück geht es nach Norden.
+Und dahinter, zehn Schritte weiter westlich: ein Boot. Es sitzt schief auf dem Fels, der Bug zeigt in den Himmel. Aus seinem Inneren klopft es. Zurück geht es nach Norden.
 
 > binde das Seil an die Felsnase
 Du schneidest das Seil in der Mitte durch. Du legst eine Bucht um die Felsnase und machst einen Knoten. Er wird hässlich, aber er hält. Das andere Ende bindest du dir um den Bauch. Eine Länge Seil bleibt dir noch.
@@ -388,7 +388,7 @@ Sie lässt den Hammer sinken.
 „Nein“, sagst du.
 Sie nickt langsam. „Du hast dir den Kopf gestoßen“, sagt sie. „Ich hab es gehört, bis hierher.“ Dann hält sie dir die Hand hin, förmlich, über den Balken hinweg. „Ragna. Angenehm. Zum zweiten Mal.“
 Du nimmst die Hand. Sie ist kälter als deine.
-„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“
+„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann geht die Lumme unter. Bis dahin wäre ich gern woanders.“
 
 > binde das Seil um den Balken
 Du führst das Seil an Deck über die Rolle, durch den Niedergang hinunter und zweimal um den Balken. Dann hängst du dich oben mit deinem ganzen Gewicht hinein. Der Block kreischt. Unten ruft Ragna: „Noch! Noch! Halt!“ Du belegst das Ende und rutschst die Stufen hinunter. Der Balken schwebt eine Handbreit über den Brettern, und ihr Bein liegt daneben. Damit ist das Seil verbraucht.
@@ -466,7 +466,7 @@ Gerufen hast du niemanden. „Von mir aus muss das nicht sein“, sagt Ragna. �
 
 > ja
 Ihr ruft niemanden. Es wird Morgen, so langsam, dass keiner von euch sagen könnte, wann. Der Nebel hebt sich vom Wasser wie ein Tuch von einem Tisch.
-Du setzt noch einmal den Kessel auf. Es gibt nur ein Problem, und das ist der Zucker, oder vielmehr der Löffel. Da klopft es ans Fenster. Draußen auf der Bank sitzt die Möwe. Als du öffnest, legt sie einen Teelöffel auf das Holz, dreht ihn mit dem Schnabel gerade und geht.
+Du setzt noch einmal den Kessel auf. Es gibt nur ein Problem, und das ist der Zucker, oder vielmehr der zweite Löffel. Da klopft es ans Fenster. Draußen auf der Bank sitzt die Möwe. Als du öffnest, legt sie einen Teelöffel auf das Holz, dreht ihn mit dem Schnabel gerade und geht.
 „Nun sag bloß“, sagt Ragna.
 Ihr redet. Über das Boot, über den Winter, einmal sogar über Vögel. Irgendwann sagst du es ihr einfach. Es ist ein kurzer Satz. Er kommt ohne Vögel aus.
 Gegen Mittag hört ihr einen Motor. Du willst aufstehen. Ragna legt dir die Hand auf den Arm.
