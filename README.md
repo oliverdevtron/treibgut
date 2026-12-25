@@ -72,6 +72,6 @@ npm test          # alle Prüfungen, etwa eine halbe Minute
 
 ## Woher es kommt
 
-Der Anstoß war die Erinnerung an ein englisches Textadventure aus der Kindheit, dessen Titel niemand mehr weiß. TREIBGUT ist kein Nachbau. Ort, Figuren, Rätsel und Texte sind neu erfunden.
+TREIBGUT ist eine Verbeugung vor den Textadventures der frühen Achtziger, aber kein Nachbau. Ort, Figuren, Rätsel und Texte sind neu erfunden.
 
 Ein Spiel von **Oliver Wissmann** und **Astra**, 2026. Lizenz: [MIT](LICENSE).
