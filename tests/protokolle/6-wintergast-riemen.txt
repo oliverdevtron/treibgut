@@ -1,0 +1,584 @@
+Kälte. Dann ein Geräusch, das kommt und geht, und erst nach einer Weile begreifst du, dass es das Meer ist.
+Du liegst mit dem Gesicht auf Kies. Als du die Augen öffnest, sieht dich aus zwei Handbreit Entfernung eine Möwe an, mit dem Ausdruck von jemandem, der bei der Arbeit gestört wird. Neben deiner Hand liegt etwas Blankes. Dann liegt dort nichts mehr, und die Möwe ist fort.
+Es ist Nacht. Dein Kopf dröhnt, deine Kleider sind schwer von Wasser. Du willst deinen Namen denken, nur zur Sicherheit. Wo er sein müsste, ist nichts.
+Um dein linkes Handgelenk ist ein Stück Leine geknotet. Der Knoten ist gut. Er ist nicht von dir.
+
+== Kiesbucht ==
+Eine schmale Bucht aus grobem Kies, eingeklemmt zwischen zwei Felsnasen. Der Nebel liegt so dicht auf dem Wasser, dass man die Wellen erst sieht, wenn sie schon da sind. Eine dunkle Linie im Kies zeigt, wie hoch das Wasser eben noch stand. Sie verläuft genau dort, wo du gelegen hast.
+Am Spülsaum liegt Treibholz. In der Klippe nach Norden sind Stufen geschlagen. Im Westen beginnt ein Feld aus tangbedeckten Felsen, im Osten liegen flache, helle Platten.
+(HILFE erklärt, wie man spielt. Fang an, wo du willst.)
+
+> nimm die Latte
+Du ziehst die Latte aus dem Haufen. Lang, flach, zäh. So etwas kann man immer brauchen.
+
+> n
+
+== Klippenpfad ==
+Die Stufen sind alt und in der Mitte ausgetreten, als hätte der Fels nachgegeben, um nett zu sein. Rechts läuft ein Handlauf aus rostigem Draht. Unter dir atmet das Meer. Sehen kannst du es nicht.
+Auf halber Höhe glitzern Scherben auf einer Stufe. Nach oben geht es nach Norden, hinunter nach Süden.
+
+> n
+
+== Am Steinmann ==
+Oben ist die Insel flach und kahl. Heidekraut, Felsrücken, dazwischen nasses Gras. Wo sich die Trampelpfade treffen, steht ein Steinmann, mannshoch, sorgfältig geschichtet. Der Nebel zieht so dicht vorbei, dass du ihn an den Wimpern spürst.
+Im Osten ahnst du ein Dach. Nach Westen fällt das Gelände in eine Senke, nach Norden steigt es an. Im Süden führen die Stufen zur Bucht.
+Etwas Weißes fällt aus dem Nebel und sitzt dir auf dem Stiefel. Eine große Möwe. Sie steckt den Schnabel in deine Hosentasche, sachlich, wie jemand, der das jeden Tag macht, und zieht einen kleinen Messingschlüssel heraus. Ein Blick, ein Flügelschlag. Sie fliegt nach Nordwesten.
+Du stehst da, die Hand an der leeren Tasche. Ein Schlüssel. Du hattest einen Schlüssel.
+
+> o
+
+== Vor der Hütte ==
+Eine niedrige Hütte aus Stein und geteertem Holz, mit dem Rücken zum Wetter gebaut. Aus dem Schornstein kommt ein dünner Faden Rauch. Du musst zweimal hinsehen, aber er ist da. Die Tür ist zu, und wo der Griff sein müsste, ist nur ein viereckiges Loch. Daneben ein Fenster, der Laden davor geschlossen.
+An der Wand stehen eine Regentonne und ein Holzstapel. Im weichen Boden vor der Schwelle sind Stiefelspuren. Wege führen nach Westen zum Steinmann und nach Osten.
+Im Hackklotz steckt eine Axt.
+
+> schieb die Latte in den Türspalt
+Du schiebst die Latte in den Spalt, bis sie an den Riegel stößt, und drückst nach oben. Einmal rutschst du ab. Beim zweiten Mal hebt sich drinnen etwas Schweres und fällt zur Seite. Die Tür geht auf.
+Warme Luft kommt dir entgegen. Du legst einen Stein in die Tür. Einmal ausgesperrt reicht.
+Da ist etwas. Unter dem Geräusch der Wellen klopft es. Holz auf Holz, dreimal. Dann nichts mehr. Als du genauer hinhörst, ist da nur noch das Meer.
+
+> geh hinein
+
+== In der Stube ==
+Ein einziger niedriger Raum, in dem alles seinen Platz hat. Aus dem eisernen Ofen kommt noch ein Rest Wärme. Jemand hat hier heute geheizt.
+Auf dem Tisch stehen zwei Tassen, eine davon umgekippt. Daneben liegt ein dickes Buch. Ein Regal, eine Wanduhr, ein totes Funkgerät. Auf der Fensterbank steht eine Lampe.
+Eine Tür führt nach Norden in eine Kammer, eine Leiter unters Dach. Hinaus geht es nach Süden.
+
+> mach Feuer
+Du schiebst die Asche zur Seite, legst Torf auf die Glut und bläst. Lange geschieht nichts. Dann läuft ein roter Faden durch die Sode, dann noch einer, und der Ofen fängt leise an zu brummen.
+Du bleibst davor sitzen, bis du deine Finger wieder einzeln spürst. Deine Kleider dampfen, und nach einer Weile sind sie beinahe trocken.
+
+> öffne die Tür
+Die Tür ist offen.
+
+> n
+
+== In der Kammer ==
+Ein Bett, ein Nachttisch, eine Seekiste. An einem Haken hängt ein dicker Mantel. Über dem Nachttisch hängt ein kleiner Spiegel. Das Bett ist gemacht, aber so, wie man es macht, wenn niemand kommt. Es riecht nach Seife und Wolle.
+Hinaus geht es nach Süden in die Stube.
+Über dem Bettpfosten hängt ein langer grauer Schal.
+Auf der Seekiste liegt ein Stapel trockener Kleider.
+Auf dem Nachttisch steht ein Kerzenstummel.
+
+> zieh die trockenen Sachen an
+Du schälst dich aus den nassen Sachen und ziehst die trockenen an. Pullover, Hose, Socken, alles passt. Der Pullover ist am linken Ärmel gestopft, und du steckst den Finger in die Stelle, ehe du sie gesehen hast. Was in deinen Taschen war, nimmst du mit.
+
+> zieh den Mantel an
+Du ziehst den Mantel an. Er passt. Nicht nur ungefähr: Die Ärmel hören genau an deinen Handgelenken auf, und der oberste Knopf fehlt genau da, wo du ihn nicht gebraucht hättest. In der Innentasche knistert Papier.
+
+> s
+
+== In der Stube ==
+Die Stube. Der Ofen brennt. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+
+> nimm den Talg
+Du nimmst den Talgtopf an dich.
+
+> s
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> w
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+
+> n
+
+== Beim Baum ==
+Es ist der einzige Baum der Insel, eine Kiefer, und der Wind hat ihr ganzes Leben lang auf sie eingeredet. Sie wächst waagerecht. Der Sturm hat ihr einen Ast abgebrochen, er hängt nur noch an der Rinde.
+Nach Süden geht es zum Steinmann, nach Westen zum Klippenrand, nach Norden auf einen Grat.
+
+> nimm den Ast
+Du drehst den Ast, bis die Rinde nachgibt. Er ist trocken und klebt vor Harz.
+
+> s
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+
+> o
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> o
+
+== Friedhof der Namenlosen ==
+Eine niedrige Mauer, die nur eines abhält, nämlich den Wind. Dahinter elf Kreuze aus Schiffsholz in zwei Reihen. Auf den meisten steht ein Datum und sonst nichts. Am Rand, etwas abseits, ist die Erde frisch aufgeworfen. Lang wie ein Mensch.
+Der Weg führt nach Westen zur Hütte und nach Osten hinunter zum Anleger.
+
+> o
+
+== Am Anleger ==
+Ein kurzer Steg aus schwarzen Bohlen auf der ruhigen Seite der Insel. Der Sturm hat zwei davon mitgenommen, der Rest knarrt. Am Kopf des Stegs ist ein Eisenring eingelassen, an dem noch ein Stück Tau hängt. Neben dem Steg läuft eine Rampe aus glattem Holz ins Wasser.
+Ein Weg führt nach Westen hinauf, im Süden steht ein Schuppen.
+Auf dem äußersten Pfahl sitzt die Möwe. Sie hat eine Reißzwecke im Schnabel und offenbar noch keine Verwendung dafür.
+
+> s
+
+== Im Bootsschuppen ==
+Vier Wände, von denen drei es ernst meinen. Durch die vierte sieht man den Nebel. Es riecht nach Teer und alten Netzen. In der Mitte liegt kieloben ein kleines Boot auf zwei Böcken. An den Wänden sind Haken, unter jedem ein Umriss aus Kreide: Seil, Stange, Riemen. Alle Haken sind leer.
+Zum Anleger geht es nach Norden.
+In der Ecke liegt ein Stück Segeltuch, zusammengefaltet und trocken.
+Neben den Böcken steht ein Topf mit Teer.
+
+> nimm das Segeltuch
+Du steckst das Segeltuch ein.
+
+> n
+
+== Am Anleger ==
+Der Anleger. Im Westen der Weg zur Hütte, im Süden der Schuppen.
+
+> w
+
+== Friedhof der Namenlosen ==
+Der Friedhof der Namenlosen. Im Westen die Hütte, im Osten der Anleger.
+
+> w
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+Wieder dieses Klopfen, weit unten, im Südwesten. Dreimal. Treibholz klopft nicht dreimal.
+
+> rein
+
+== In der Stube ==
+Die Stube. Der Ofen brennt. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+
+> wickle das Tuch um den Ast
+Du reißt das Tuch der Länge nach in zwei Bahnen. Du wickelst das Tuch fest um das Ende des Astes und verknotest es. Es sieht aus wie eine Fackel. Eine Bahn hast du noch.
+Du reibst den Talg tief in das Tuch, bis alles glänzt und nach Schaf riecht.
+
+> zünde die Fackel an
+Du zündest die Fackel an der Glut im Ofen an. Es rußt, es stinkt, und es wird hell. Zum ersten Mal in dieser Nacht hast du einen Schatten.
+
+> n
+
+== In der Kammer ==
+Die Kammer mit Bett, Nachttisch, Spiegel und Seekiste. Nach Süden geht es in die Stube.
+Über dem Bettpfosten hängt ein langer grauer Schal.
+Auf dem Nachttisch steht ein Kerzenstummel.
+
+> nimm den Schal
+Du steckst den Schal ein.
+
+> s
+
+== In der Stube ==
+Die Stube. Der Ofen brennt. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+
+> s
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> w
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+
+> w
+
+== In der Senke ==
+Hier unten ist es windstill, und der Nebel liegt wie in einer Schüssel. Dickes Moos federt unter den Füßen, Wollgras steht in Büscheln. In der Mitte ein Teich, schwarz und ohne Rand, als hätte jemand ein Loch in den Boden geschnitten. Am Ufer liegen ein paar weiße Steine.
+Nach Osten geht es hinauf zum Steinmann, nach Norden auf einen Felsrücken.
+
+> nimm Moos
+Du rupfst eine Handvoll und drückst das Wasser heraus.
+
+> o
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+
+> o
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> rein
+
+== In der Stube ==
+Die Stube. Der Ofen brennt. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+
+> hoch
+
+== Unter dem Dach ==
+Man kann hier nur in der Mitte stehen. Durch eine Luke im Giebel kommt gerade so viel Schein, dass die Dinge Umrisse haben. In den dicken Querbalken sind Kerben geschnitten, viele, in ordentlichen Gruppen. Dazwischen hängen getrocknete Kräuter, und irgendwo im Stroh wohnt etwas Kleines, das gerade den Atem anhält.
+Die Leiter führt hinunter in die Stube.
+Über einem Balken hängt ein altes Fischernetz, grob geknüpft und schwer.
+Auf einer Kiste steht eine alte Sturmlaterne.
+
+> nimm das Netz
+Du ziehst das Netz vom Balken und wirfst es dir über die Schulter. Staub, Salz, ein vertrocknetes Seepferdchen.
+
+> runter
+
+== In der Stube ==
+Die Stube. Der Ofen brennt. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+
+> s
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+Weit unten klopft es. Dreimal, wie vorhin.
+
+> w
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+
+> n
+
+== Beim Baum ==
+Die krumme Kiefer. Im Süden der Steinmann, im Westen der Vogelfelsen, im Norden der Grat.
+
+> n
+
+== Auf dem Grat ==
+Der Grat ist schmal, aber jemand hat Steine auf die Kante gesetzt, damit man ihn auch im Nebel findet. Links und rechts ist nichts, und zwar viel davon. Du setzt einen Fuß vor den anderen.
+Im Norden steht etwas Hohes. Nach Süden geht es zurück.
+Vor dir auf dem Grat geht die Möwe, zu Fuß, in der Mitte des Weges, als hättet ihr zufällig dieselbe Richtung. Einmal bleibt sie stehen und wartet, bis du nachkommst.
+
+> n
+
+== Am Kap ==
+Die Nordspitze. Hier hört die Insel auf, und zwar entschieden. Am Rand steht ein eisernes Gestell, das über den Abgrund ragt, und ganz außen hängt eine Glocke, so groß wie ein Eimer. Daneben ein gedrungener Turm mit einem gläsernen Kopf: das Feuerhaus.
+Die Tür des Feuerhauses ist im Osten. Nach Süden führt der Grat zurück.
+
+> o
+
+== Im Feuerhaus ==
+Ein runder Raum, weiß gekalkt, sauber gefegt. Ein Hocker, ein Haken, eine Tafel an der Wand, eine Kerbe im Türrahmen für jeden Winter. Das Feuer brennt hier seit Jahren nur noch, wenn jemand es braucht. Im Boden ist eine Klappe.
+Eine Wendeltreppe führt hinauf in die Laterne. Hinaus geht es nach Westen.
+
+> öffne die Klappe
+Du hebst die Klappe am Ring und lehnst sie gegen die Wand. Darunter führt eine Stiege in einen Keller. Kalte Luft kommt herauf, sie riecht nach Meer.
+
+> geh hinunter
+
+== Im Keller des Feuerhauses ==
+Ein Kohlenkeller ohne Kohlen. In einer Ecke fällt ein gemauerter Schacht senkrecht ab. Kalte Luft kommt herauf, sie riecht nach Meer. Über dem Schacht liegt ein Eisenträger. Die obersten Klettereisen in der Schachtwand sind nur noch rostige Stümpfe.
+Eine Stiege führt hinauf.
+
+> häng das Netz in den Schacht
+Du schlingst das Netz um den Eisenträger, steckst Masche durch Masche und lässt den Rest in den Schacht fallen. Es reicht bis zu den gesunden Eisen. Du hängst dich probeweise mit beiden Händen daran. Der Träger sagt nichts, das Netz auch nicht. Gut.
+
+> runter
+
+== Im Schacht ==
+Du hängst zwischen oben und unten, die Füße auf einem Klettereisen, den Rücken am nassen Fels. Irgendwo tropft es, in großen Abständen, als müsste jemand nachdenken.
+Hinauf in den Keller, hinunter in die Höhle.
+
+> runter
+
+== Im Winterlager ==
+Ein trockener Raum im Fels, hoch genug zum Stehen. Hier hat jemand aufgeräumt: Bretter als Regale, alles beschriftet, in einer Schrift, die nach links kippt. An der Wand sind Haken mit Kreideumrissen, dieselben wie im Schuppen.
+Im Norden steigen Eisen in einen Schacht. Im Süden liegt Wasser.
+An einem Haken hängt ein aufgeschossenes Seil.
+An der Wand lehnt eine Eisenstange.
+Daneben stehen zwei Riemen aus Eschenholz.
+Auf dem untersten Brett steht ein Kanister mit Petroleum.
+
+> nimm die Riemen
+Du klemmst dir die Riemen unter den Arm. In der Enge wird das eine Freude.
+
+> n
+
+== Im Schacht ==
+Im Schacht. Hinauf oder hinunter.
+
+> hoch
+
+== Im Keller des Feuerhauses ==
+Der Keller des Feuerhauses mit dem Schacht. Das Netz hängt. Die Stiege führt hinauf.
+
+> hoch
+
+== Im Feuerhaus ==
+Das Feuerhaus. Hinauf zur Laterne, hinunter in den Keller, nach Westen hinaus.
+
+> w
+
+== Am Kap ==
+Das Kap mit der Nebelglocke. Im Osten das Feuerhaus, im Süden der Grat.
+
+> s
+
+== Auf dem Grat ==
+Der Grat. Im Norden das Kap, im Süden der Baum.
+
+> s
+
+== Beim Baum ==
+Die krumme Kiefer. Im Süden der Steinmann, im Westen der Vogelfelsen, im Norden der Grat.
+
+> s
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+Das Meer klingt auf einmal weiter weg. Wo eben noch Brandung war, tropft es nur noch. Niedrigwasser. Riff und Höhle müssten jetzt frei liegen.
+Im Nebel klopft es. Eine Pause. Dann noch einmal, schwächer.
+
+> o
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> o
+
+== Friedhof der Namenlosen ==
+Der Friedhof der Namenlosen. Im Westen die Hütte, im Osten der Anleger.
+
+> o
+
+== Am Anleger ==
+Der Anleger. Im Westen der Weg zur Hütte, im Süden der Schuppen.
+
+> s
+
+== Im Bootsschuppen ==
+Der Bootsschuppen. Auf den Böcken liegt das Dingi. Nach Norden zum Anleger.
+Neben den Böcken steht ein Topf mit Teer.
+
+> nimm den Teertopf
+Du nimmst den Teertopf.
+
+> n
+
+== Am Anleger ==
+Der Anleger. Im Westen der Weg zur Hütte, im Süden der Schuppen.
+
+> w
+
+== Friedhof der Namenlosen ==
+Der Friedhof der Namenlosen. Im Westen die Hütte, im Osten der Anleger.
+
+> w
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> rein
+
+== In der Stube ==
+Die Stube. Der Ofen brennt. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+
+> stell den Teertopf auf den Ofen
+Du stellst den Topf auf die Ofenplatte und rührst mit einem Span. Langsam wird aus dem Stein ein Brei und aus dem Brei etwas Glänzendes. Der dicke Topf wird die Wärme eine ganze Weile halten.
+
+> s
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> o
+
+== Friedhof der Namenlosen ==
+Der Friedhof der Namenlosen. Im Westen die Hütte, im Osten der Anleger.
+
+> o
+
+== Am Anleger ==
+Der Anleger. Im Westen der Weg zur Hütte, im Süden der Schuppen.
+
+> s
+
+== Im Bootsschuppen ==
+Der Bootsschuppen. Auf den Böcken liegt das Dingi. Nach Norden zum Anleger.
+
+> flicke das Dingi mit dem Tuch
+Du streichst Teer um das Loch, legst das Tuch doppelt darüber und streichst noch einmal, bis nichts mehr nach Loch aussieht. Er zieht schnell an in der Kälte. Mehr Tuch hast du nicht.
+
+> schieb das Boot ins Wasser
+Du kippst das Dingi von den Böcken, drehst es um und schiebst es Ruck für Ruck hinaus auf die Rampe. Das letzte Stück läuft es von allein. Du erwischst gerade noch die Leine. Es schwimmt. Du siehst eine ganze Weile auf den Flicken. Es schwimmt immer noch.
+Du stehst wieder am Anleger, neben deinem Boot.
+
+> rudere zum Wrack
+Du setzt dich mit dem Rücken zur Fahrt, wie man das beim Rudern tut, und siehst zu, wie der Steg im Nebel verschwindet. Danach siehst du nichts mehr. Aber du hörst etwas. Es klopft. Du ruderst dem Klopfen nach, um die Südspitze herum, und immer wenn du zweifelst, klopft es wieder.
+Etwas Großes, Schräges taucht auf. Du bindest das Dingi an die Klampe und ziehst dich über die Bordwand.
+
+== An Deck der „Lumme“ ==
+Das Deck steht so schräg, dass du dich an allem festhältst, was angeschraubt ist. Ein kleines, breites Arbeitsboot. LUMME steht am Steuerhaus, darunter die Nummer. Am kurzen Mast baumelt ein Block mit eiserner Rolle. Eine Leine ist an der Klampe belegt und endet nach zwei Metern, ausgefranst. Unter deinen Füßen klopft es, dreimal, ganz nah.
+Ein Niedergang führt hinunter in die Kajüte. Das Dingi liegt längsseits. (RUDERE ZUM ANLEGER)
+Dreimal Holz auf Holz. Du könntest schwören, dass es ungeduldig klingt.
+
+> geh hinunter
+
+== In der Kajüte ==
+Ein Raum, kaum größer als ein Bett, und alles darin liegt in der tieferen Ecke. Ein Bullauge, schwarz. Wasser schwappt um deine Knöchel und klopft gegen die Bordwand. Die Bodenbretter sind aufgebrochen, ein Balken liegt quer, darauf ein Haufen Ballasteisen. Und darunter ein Bein. Das Bein gehört zu einer Frau in Ölzeug, die auf der Kante der Koje sitzt, einen Hammer in der Hand hält und dich ansieht.
+Der Niedergang führt hinauf an Deck.
+Sie lässt den Hammer sinken.
+„Das hat gedauert“, sagt sie. Ihre Stimme ist heiser. Sie sieht auf dein Handgelenk, auf den Knoten, und nickt, als wäre damit etwas bewiesen. Dann sieht sie dir ins Gesicht, länger.
+„Du guckst mich an wie die Post“, sagt sie. „Dabei bin ich die Post.“ Eine Pause. Das Wasser klopft an die Bordwand. „Weißt du, wer ich bin?“
+
+> nein
+„Nein“, sagst du.
+Sie nickt langsam. „Du hast dir den Kopf gestoßen“, sagt sie. „Ich hab es gehört, bis hierher.“ Dann hält sie dir die Hand hin, förmlich, über den Balken hinweg. „Ragna. Angenehm. Zum zweiten Mal.“
+Du nimmst die Hand. Sie ist kälter als deine.
+„Ich sitze hier fest“, sagt sie. „Das Bein. Gegen Morgen kommt die Flut und hebt uns vom Riff, und dann sinkt sie. Bis dahin wäre ich gern woanders.“
+
+> stemm den Balken mit dem Riemen hoch
+Du schiebst einen Riemen unter den Balken und stemmst die Schulter darunter. Er biegt sich, er knackt, er hält. Ragna zieht das Bein heraus. Danach betrachtet ihr beide den Riemen mit Hochachtung.
+Sie lehnt sich zurück und atmet. Das Schienbein sieht schlimm aus. „Ich will es nicht sehen“, sagt sie. „Mach etwas darum. Dann sehen wir weiter.“
+
+> wickle den Schal um ihr Bein
+Du drückst das Moos auf die Wunde. „Wo hast du das denn her?“, fragt sie. „Aus der Senke“, sagst du. „Das hast du mir mal erzählt“, sagt sie. „Dass das hilft.“ Du legst ein Stück Bodenbrett an und wickelst den Schal darum, fest, von unten nach oben. Am Ende machst du einen Knoten. Sie betrachtet ihn.
+„Der ist furchtbar“, sagt sie. Dann, leiser: „Aber zweimal zurückgesteckt.“
+Jetzt könnt ihr los. (HILF RAGNA AUF)
+
+> hilf Ragna auf
+Du ziehst sie hoch. Sie steht auf einem Bein, hält sich an dir fest, und einen Moment lang bewegt sich keiner von euch.
+„Gut“, sagt sie. „In die Hütte. Du hast hoffentlich eingeheizt.“ Das Dingi liegt längsseits. Sie bleibt dicht hinter dir.
+
+> hoch
+
+== An Deck der „Lumme“ ==
+An Deck. Hinunter in die Kajüte, längsseits das Dingi.
+
+> rudere zum Anleger
+Du hilfst Ragna über die Bordwand. Sie setzt sich ins Heck, legt das Bein auf die Ruderbank und sagt: „Nicht so tief eintauchen.“ Dann sagt sie lange nichts. Du ruderst um die Südspitze, den Klippen nach, bis das Wasser ruhig wird.
+
+== Am Anleger ==
+Der Anleger. Das Dingi liegt an der Rampe. Im Westen der Weg zur Hütte, im Süden der Schuppen.
+Ragna fasst im Vorbeigehen den Eisenring an, wie man jemandem auf die Schulter klopft.
+
+> w
+
+== Friedhof der Namenlosen ==
+Der Friedhof der Namenlosen. Im Westen die Hütte, im Osten der Anleger.
+„Abend, die Herren“, sagt Ragna zu den Kreuzen und humpelt weiter.
+
+> w
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+Ragna sieht den Rauch und atmet aus, als hätte sie seit Stunden die Luft angehalten.
+
+> rein
+
+== In der Stube ==
+Die Stube. Der Ofen brennt. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+Du setzt Ragna auf den Stuhl am Ofen und schiebst ihr einen Holzklotz unter das Bein. Sie sagt eine Weile nichts, und das Zittern wird langsam kleiner. Draußen steigt das Wasser. Einmal, weit unten, hört ihr Holz auf Stein, ein langes Scharren. Dann nicht mehr.
+„Das war sie“, sagt Ragna. „Einundzwanzig Jahre.“ Sie wischt sich mit dem Ärmel über das Gesicht. „Ein Boot ist ein Boot.“
+Ihr Blick bleibt an den beiden Tassen hängen. Dann an dir.
+„Du weißt es wirklich nicht“, sagt sie. „Du siehst dich um, als wärst du zu Besuch. Das ist dein Haus. Das ist deine Tasse, die mit dem Henkel auf der falschen Seite. Du wohnst hier seit April. Du hast mich heute Nachmittag angeschrien, soweit du das kannst. Es war ein sehr höfliches Anschreien.“
+Du siehst auf das Buch, auf die Schrift, die nach links kippt. Auf deine linke Hand. Es ist, als ginge in einem Zimmer, in dem du schon die ganze Zeit stehst, das Licht an.
+„Also“, sagt sie nach einer Weile. „Wenn du sie rufst, kommen sie beim ersten Licht. Das alte Feuer oder die Glocke, dreimal und dreimal. Wenn nicht, kommen sie gegen Mittag von allein und schimpfen. Bis dahin haben wir einen Ofen.“
+(Wenn du so weit bist: WARTE BIS MORGEN.)
+
+> s
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> w
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+
+> n
+
+== Beim Baum ==
+Die krumme Kiefer. Im Süden der Steinmann, im Westen der Vogelfelsen, im Norden der Grat.
+
+> n
+
+== Auf dem Grat ==
+Der Grat. Im Norden das Kap, im Süden der Baum.
+
+> n
+
+== Am Kap ==
+Das Kap mit der Nebelglocke. Im Osten das Feuerhaus, im Süden der Grat.
+
+> läute die Glocke mit dem Riemen
+Wie oft? Irgendwo auf der Insel müsste stehen, was man hier läutet.
+
+> 3
+Du schiebst einen Riemen über das Geländer, so weit deine Arme reichen, und stößt gegen den Klöppel. Drei Schläge. Du zählst bis zehn. Noch drei. Der Ton geht hinaus, tief und langsam, und du stellst dir vor, wie er über das Wasser läuft.
+Lange nichts. Dann, von weit drüben, so leise, dass du es dir auch einbilden könntest, ein Ton. Dreimal. Pause. Dreimal.
+Jemand hat dich gehört. Im Nebel fährt heute Nacht keiner mehr hinaus. Aber sobald es hell wird, kommen sie.
+
+> s
+
+== Auf dem Grat ==
+Der Grat. Im Norden das Kap, im Süden der Baum.
+
+> s
+
+== Beim Baum ==
+Die krumme Kiefer. Im Süden der Steinmann, im Westen der Vogelfelsen, im Norden der Grat.
+
+> s
+
+== Am Steinmann ==
+Der Steinmann in der Mitte der Insel. Im Osten die Hütte, im Westen die Senke, im Norden der Hang, im Süden die Stufen zur Bucht.
+
+> o
+
+== Vor der Hütte ==
+Vor der Hütte. Die Tür ist offen. Wege nach Westen und Osten.
+Im Hackklotz steckt eine Axt.
+
+> rein
+
+== In der Stube ==
+Die Stube. Ragna sitzt am Ofen. Nach Norden die Kammer, hinauf der Dachboden, nach Süden hinaus.
+
+> schlafe
+Irgendwann schlaft ihr beide, sie im Stuhl, du auf dem Boden daneben. Als du aufwachst, ist das Fenster grau, und Ragna steht schon, auf einem Bein, die Hand am Türrahmen.
+„Komm“, sagt sie. „Bei dem Nebel finden die den Steg nie.“
+Ihr geht zusammen hinunter, ihr Arm um deine Schulter. An den Kreuzen vorbei, sehr langsam.
+
+== Am Anleger ==
+Ein kurzer Steg aus schwarzen Bohlen auf der ruhigen Seite der Insel. Der Sturm hat zwei davon mitgenommen, der Rest knarrt. Am Kopf des Stegs ist ein Eisenring eingelassen, an dem noch ein Stück Tau hängt. Neben dem Steg läuft eine Rampe aus glattem Holz ins Wasser. Dort liegt das Dingi, vertäut und erstaunlich trocken.
+Ein Weg führt nach Westen hinauf, im Süden steht ein Schuppen.
+Irgendwo im Nebel brummt ein Motor. Er kommt näher, wird leiser, kommt von der anderen Seite. „Er sucht“, sagt Ragna. „Er sieht nichts. Er traut sich nicht näher heran wegen der Felsen. Mach ihm ein Geräusch.“
+
+> warte
+Etwas Weißes kommt aus dem Weiß. Die Möwe landet zwei Schritte vor dir auf dem Steg. Sie hat etwas im Schnabel. Sie sieht dich an, lange, wie jemand, der eine Akte schließt.
+Dann legt sie es hin. Eine kleine, blanke Bootsmannspfeife. Sie schiebt sie mit dem Schnabel ein Stück in deine Richtung.
+„Ich sage nicht, dass sie es mit Absicht macht“, sagt Ragna sehr leise.
+
+> warte
+Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
+
+> warte
+Der Motor ist fast nicht mehr zu hören. Die Möwe schiebt die Pfeife noch ein Stück näher an deinen Fuß.
+
+> nimm die Pfeife
+Du nimmst die Pfeife an dich.
+
+> pfeife
+Du setzt die Pfeife an die Lippen. Der Ton ist hoch und dünn und geht durch den Nebel wie eine Nadel durch Stoff. Noch einmal. Noch einmal.
+Der Motor stockt. Dann dreht er, wird lauter, und aus dem Grau schiebt sich ein breiter, blauer Bug. Ein Mann mit Mütze steht im Steuerhaus und schüttelt schon von Weitem den Kopf.
+„Ragna“, ruft er. „Wo ist dein Boot?“ – „Unterwegs“, sagt sie. – „Das ist Enno“, sagt sie zu dir. „Du magst ihn.“
+Enno hilft ihr über die Bordwand, setzt sie auf eine Kiste und legt ihr seine Jacke um. Dann sieht er dich an. Der Motor läuft. Ragna sagt nichts. Sie sieht auf ihre Hände.
+„Und du?“, fragt Enno. „Fährst du mit?“
+(STEIG EIN oder BLEIB. Beides ist richtig.)
+
+> ich bleibe hier
+„Ich bleibe“, sagst du.
+Enno öffnet den Mund. Ragna sagt: „Enno“, und er schließt ihn wieder. „In den Tangfelsen müsste eine Kiste liegen“, sagt sie zu dir. „Falls sie noch schwimmt. Da ist alles drin.“ Du fragst nicht, seit wann sie das weiß.
+Sie zeigt auf dein Handgelenk. „Den lässt du dran“, sagt sie. Du lässt ihn dran. Dann wird der Kutter grau und dann ein Geräusch und dann nichts.
+Du räumst auf. Du füllst die Lampe. Am ersten Abend antwortet drüben jemand, der es nicht kann, dreimal zu und einmal auf, das wird Enno sein. Am zweiten Abend regnet es.
+Am dritten Abend ist die Luft klar bis zum Rand. Um acht stellst du die Lampe ins Fenster, genau auf den hellen Kreis, und wartest. Den Grund hast du ihr nicht gesagt. Vielleicht muss man ihn auch nicht sagen, vielleicht sieht man ihn von drüben.
+Dann geht ein Licht an. Zweimal zu, zweimal auf.
+Du stehst am Fenster und winkst. Man kann das nicht sehen. Sie weiß es trotzdem.
+*** Wintergast ***
+ENDE. RÜCKGÄNGIG bringt dich einen Zug zurück, NEUSTART an den Anfang. Die Nacht kann auch anders ausgehen.

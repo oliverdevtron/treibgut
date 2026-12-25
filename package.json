@@ -1,0 +1,17 @@
+{
+  "name": "treibgut",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TREIBGUT – ein deutsches Textadventure in einer HTML-Datei. Eine Insel im Nebel, eine Nacht, ein Knoten.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tests/regression.mjs",
+    "test:schnell": "node tests/regression.mjs schnell",
+    "parser": "node tests/parser.mjs",
+    "durchspielen": "node tests/durchspielen.mjs",
+    "protokolle": "node tests/durchspielen.mjs protokolle",
+    "sackgassen": "node tests/sackgassen.mjs"
+  }
+}

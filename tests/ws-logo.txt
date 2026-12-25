@@ -1,0 +1,29 @@
+// wsLogo(t) liefert für das Bild t (50 pro Sekunde) ein Raster aus [Zeichen, Farbe].
+const WS_FARBEN = { w:'#70a4b2', s:'#b8c76f', s2:'#ffffff', t:'#ffffff', d:'#959595' };
+function wsLogo(t){
+  const B=40,H=25,g=Array.from({length:H},()=>Array(B).fill(null));
+  const setz=(x,y,z,f)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<B&&y>=0&&y<H)g[y][x]=z===' '?null:[z,f];};
+  // W: vier Balken, baut sich von oben auf
+  const P=[[3,2],[11,18],[19.5,5],[28,18],[36,1]], bisY=1+t/4;
+  for(let i=0;i<4;i++){const[a,b]=P[i],[c,d]=P[i+1];
+    for(let y=Math.min(b,d);y<=Math.max(b,d);y++){ if(y>bisY)continue;
+      const x=a+(c-a)*(y-b)/(d-b); for(let k=-1;k<=1;k++)setz(x+k,y,'W',WS_FARBEN.w);}}
+  // S: zwei Bögen, schlängelt sich von unten nach oben, mal vor, mal hinter dem W
+  const N=400, s=[];
+  for(let i=0;i<=N;i++){const u=i/N; let a,cy;
+    if(u<.5){a=(-155+u*2*245)*Math.PI/180;cy=11.5;}else{a=(270-(u-.5)*2*245)*Math.PI/180;cy=5;}
+    s.push([19.5+5.5*Math.cos(a),cy-3.25*Math.sin(a),u]);}
+  const kopf=(t-70)/110, vorn=u=>Math.floor(u*4+.5)%2===0, W=g.map(r=>r.slice());
+  const licht=((t-200)%150)/60;
+  for(const[x,y,u]of s){ if(u>kopf||!vorn(u))continue; for(let k=-2;k<=3;k++)setz(x+k,y,' '); }
+  for(const[x,y,u]of s){ if(u>kopf)continue;
+    for(let k=0;k<=1;k++){const X=Math.round(x+k),Y=Math.round(y);
+      if(!vorn(u)&&W[Y]&&W[Y][X])continue;
+      setz(X,Y,'S',t>200&&Math.abs(u-licht)<.05?WS_FARBEN.s2:WS_FARBEN.s);}}
+  // Schrift, Zeichen für Zeichen. Der C64 hatte ab Werk kein ß.
+  const zeile=(txt,y,ab,f)=>{const n=Math.floor((t-ab)/3);[...txt].forEach((z,i)=>{if(i<n)setz(Math.floor((B-txt.length)/2)+i,y,z,f);});
+    if(n>=0&&n<=txt.length)setz(Math.floor((B-txt.length)/2)+n,y,'█',f);};
+  zeile('W I S S M A N N   S O F T',21,190,WS_FARBEN.t);
+  zeile('PRÄSENTIERT',23,275,WS_FARBEN.d);
+  return g;
+}
